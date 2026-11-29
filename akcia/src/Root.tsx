@@ -7,8 +7,9 @@ import {Reel} from './Reel';
 const v = {width: 1080, height: 1920, fps: 30, durationInFrames: 135};
 export const Root: React.FC = () => (
   <>
-    <Composition id="Reel" component={Reel} {...v} durationInFrames={654} defaultProps={{hook: 'B' as const}} />
-    <Composition id="ReelA" component={Reel} {...v} durationInFrames={654} defaultProps={{hook: 'A' as const}} />
+    <Composition id="Reel" component={Reel} {...v} durationInFrames={654} defaultProps={{hook: 'A' as const, icons: '3d' as const, music: true}} />
+    <Composition id="ReelObj" component={Reel} {...v} durationInFrames={654} defaultProps={{hook: 'A' as const, icons: 'obj' as const, music: true}} />
+    <Composition id="ReelLine" component={Reel} {...v} durationInFrames={654} defaultProps={{hook: 'A' as const, icons: 'line' as const, music: true}} />
     <Composition id="OpeningA" component={OpeningA} {...v} durationInFrames={262} />
     <Composition id="OpeningB" component={OpeningB} {...v} durationInFrames={262} />
     <Composition id="Hook1" component={Hook1} {...v} />

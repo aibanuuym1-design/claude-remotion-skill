@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
-import {C, Footage, Pill, Sfx, clamp, useFonts, useSpring} from './core';
+import {C, Footage, Pill, PopIcon, Sfx, clamp, useFonts, useSpring} from './core';
 
 // word times (frames @30): Қазақстанның 0 · гинекологиясын 25 · жарып 52 · жатқан 68 · СО2 81 · сужение 100
 // омоложение 116 · процедурасы 134 · біздің 165 · клиникада 185 · 50 200 · жеңілдікпен 230
@@ -221,25 +221,39 @@ export const Emo: React.FC<{at: number; x: number; y: number; rot?: number; size
     fontFamily: 'Noto Color Emoji', transform: `scale(${p}) rotate(${rot * p}deg)`}}>{children}</div>;
 };
 
+export const PriceCard: React.FC<{at: number; scale?: number}> = ({at, scale = 1}) => {
+  const f = useCurrentFrame();
+  const p = useSpring(at, {damping: 12, stiffness: 190, mass: 0.7});
+  if (f < at) return null;
+  return (
+    <div style={{display: 'inline-flex', alignItems: 'center', gap: 22 * scale, background: C.white, borderRadius: 30 * scale,
+      padding: `${12 * scale}px ${26 * scale}px ${12 * scale}px ${40 * scale}px`,
+      transform: `scale(${(0.5 + 0.5 * p) * scale}) rotate(${-4 * (1 - p)}deg)`, opacity: Math.min(1, p * 2), transformOrigin: 'center'}}>
+      <span style={{font: '700 52px Mont', color: C.blue}}>небәрі</span>
+      <span style={{font: '900 92px/1.05 Mont', color: C.navy, letterSpacing: -2}}>35.000 тг</span>
+      <span style={{position: 'relative', width: 100, height: 100, display: 'inline-block'}}><PopIcon at={at + 5} x={50} y={50} kind="shock" size={100} rot={8} /></span>
+    </div>
+  );
+};
+
 export const PhaseOffer: React.FC = () => {
   const f = useCurrentFrame();
-  const ex = useExit(252);
+  const ex = useExit(254);
   if (f < 199 || ex.gone) return null;
   return (
     <div style={ex.style}>
-      <LaserReveal at={200} top={1060} h={330} dur={14} seed="offer">
-        <Center top={1060}>
-          <div style={{font: '900 330px/1 Mont', color: C.navy, letterSpacing: -16}}>−50<span style={{color: C.blue}}>%</span></div>
+      <LaserReveal at={200} top={1040} h={300} dur={14} seed="offer">
+        <Center top={1040}>
+          <div style={{font: '900 300px/1 Mont', color: C.navy, letterSpacing: -14}}>−50<span style={{color: C.blue}}>%</span></div>
         </Center>
       </LaserReveal>
-      <Center top={985}><Pill at={212} bg={C.blue} size={54}>АКЦИЯ</Pill></Center>
-      <Center top={1410}><Pill at={230} bg={C.yellow} color={C.navy} size={64}>ЖЕҢІЛДІКПЕН</Pill></Center>
-      <Emo at={238} x={150} y={1450} rot={-12} size={120}>😱</Emo>
-      <Emo at={244} x={930} y={1450} rot={10} size={120}>😍</Emo>
+      <Center top={960}><Pill at={212} bg={C.blue} size={54}>АКЦИЯ</Pill></Center>
+      <Center top={1335}><Pill at={228} bg={C.yellow} color={C.navy} size={58}>ЖЕҢІЛДІКПЕН</Pill></Center>
+      <Center top={1440}><PriceCard at={234} /></Center>
       <Sfx at={199} src="zap.wav" vol={0.16} />
       <Sfx at={213} src="impact.wav" vol={0.18} />
-      <Sfx at={230} src="pop.wav" />
-      <Sfx at={238} src="pop.wav" /><Sfx at={244} src="pop.wav" />
+      <Sfx at={228} src="pop.wav" />
+      <Sfx at={234} src="impact.wav" vol={0.12} />
     </div>
   );
 };

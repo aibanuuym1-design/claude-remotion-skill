@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  AbsoluteFill, OffthreadVideo, Audio, Sequence, continueRender, delayRender,
+  AbsoluteFill, OffthreadVideo, Img, Audio, Sequence, continueRender, delayRender,
   interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing,
 } from 'remotion';
 
@@ -85,5 +85,50 @@ export const Pill: React.FC<{at: number; children: React.ReactNode; bg?: string;
       transform: `scale(${p}) translateY(${(1 - p) * 40}px)`, opacity: o * Math.min(1, p * 2),
       letterSpacing: 1,
     }}>{children}</span>
+  );
+};
+
+/* ---------- Icons: three selectable styles ---------- */
+export type IconStyle = '3d' | 'obj' | 'line';
+export type IconKind = 'shock' | 'gift' | 'pin' | 'love';
+const FILE3D: Record<IconKind, string> = {shock: 'shock', love: 'love', gift: 'gift', pin: 'pin'};
+const FILEOBJ: Record<IconKind, string> = {shock: 'fire', love: 'sparkles', gift: 'gift', pin: 'pin'};
+
+const LinePath: Record<IconKind, React.ReactNode> = {
+  pin: <><path d="M12 21s-6-5.6-6-10.5A6 6 0 0 1 18 10.5C18 15.4 12 21 12 21z" /><circle cx="12" cy="10.5" r="2.2" /></>,
+  gift: <><rect x="4" y="9" width="16" height="11" rx="1.5" /><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-3.6-5-1.4C7 9 12 9 12 9zM12 9c1.5-3 5-3.6 5-1.4C17 9 12 9 12 9z" /></>,
+  shock: <><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7z" /></>,
+  love: <><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></>,
+};
+
+export const IconCtx = React.createContext<IconStyle>('3d');
+export const Icon: React.FC<{kind: IconKind; style?: IconStyle; size: number}> = ({kind, style: st, size}) => {
+  const ctx = React.useContext(IconCtx);
+  const style = st ?? ctx;
+  if (style === 'line') {
+    return (
+      <div style={{width: size, height: size, borderRadius: '50%', background: C.blue, display: 'inline-flex',
+        alignItems: 'center', justifyContent: 'center', verticalAlign: 'middle'}}>
+        <svg width={size * 0.58} height={size * 0.58} viewBox="0 0 24 24" fill="none" stroke={C.white} strokeWidth={1.8}
+          strokeLinecap="round" strokeLinejoin="round">{LinePath[kind]}</svg>
+      </div>
+    );
+  }
+  const file = (style === '3d' ? FILE3D : FILEOBJ)[kind];
+  return <Img src={staticFile(`icons/${file}.png`)} style={{width: size, height: size, verticalAlign: 'middle'}} />;
+};
+
+/** Icon that pops in and floats gently */
+export const PopIcon: React.FC<{at: number; x: number; y: number; kind: IconKind; style?: IconStyle; size?: number; rot?: number}> = ({
+  at, x, y, kind, style, size = 130, rot = 0,
+}) => {
+  const f = useCurrentFrame();
+  const p = useSpring(at, {damping: 9, stiffness: 200, mass: 0.6});
+  if (f < at) return null;
+  const bob = Math.sin((f - at) / 8) * 7;
+  return (
+    <div style={{position: 'absolute', left: x - size / 2, top: y - size / 2 + bob, transform: `scale(${p}) rotate(${rot * p}deg)`}}>
+      <Icon kind={kind} style={style} size={size} />
+    </div>
   );
 };

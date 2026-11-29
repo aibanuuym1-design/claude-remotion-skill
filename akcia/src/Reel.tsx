@@ -1,8 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
-import {C, Footage, Pill, Sfx, clamp, useFonts, useSpring} from './core';
+import {C, Footage, Icon, IconCtx, IconStyle, Pill, PopIcon, Sfx, clamp, useFonts, useSpring} from './core';
 import {
-  Card, Center, Emo, LaserReveal, PhaseClinic, PhaseHookA, PhaseHookB, PhaseOffer, PhaseProcedures, Shock, SideChip, useExit,
+  Card, Center, LaserReveal, PriceCard, PhaseClinic, PhaseHookA, PhaseHookB, PhaseOffer, PhaseProcedures, Shock, SideChip, useExit,
 } from './Opening';
 
 // part 2 word times (frames): жақсыларым 265 · 2027 297 · сочный 337 · мощный 361 · целочка 378 · боп 395
@@ -16,7 +16,7 @@ const Location: React.FC = () => {
       <span style={{display: 'inline-flex', alignItems: 'center', gap: 10, font: '800 56px Mont', color: C.navy,
         background: 'rgba(255,255,255,.92)', padding: '14px 40px 14px 28px', borderRadius: 999,
         transform: `translateY(${(1 - p) * -60}px)`, opacity: p}}>
-        <span style={{fontFamily: 'Noto Color Emoji', fontSize: 52}}>📍</span>Астана
+        <Icon kind="pin" size={58} />Астана
       </span>
     </Center>
   );
@@ -78,38 +78,43 @@ const PhaseWishes: React.FC = () => {
     <div style={ex.style}>
       <SideChip at={337} top={1010} fromLeft bg={C.navy} color={C.white}>сочный</SideChip>
       <SideChip at={361} top={1135} fromLeft={false} bg={C.blue} color={C.white}>мощный</SideChip>
-      <SideChip at={378} top={1260} fromLeft bg={C.white} color={C.navy}>целочка</SideChip>
-      <Center top={1405}><Card at={395} bg={C.yellow} color={C.navy} size={50}>БОП КІРГІЛЕРІҢІЗ КЕЛСЕ</Card></Center>
+      <Center top={1280}><Card at={393} bg={C.yellow} color={C.navy} size={56}>БОП КІРГІЛЕРІҢІЗ КЕЛСЕ</Card></Center>
       <Sfx at={336} src="whoosh.wav" vol={0.1} /><Sfx at={360} src="whoosh.wav" vol={0.1} />
-      <Sfx at={377} src="whoosh.wav" vol={0.1} /><Sfx at={395} src="pop.wav" />
+      <Sfx at={393} src="pop.wav" />
     </div>
   );
 };
 
 const PhaseOffer2: React.FC = () => {
   const f = useCurrentFrame();
-  const ex = useExit(548);
+  const ex = useExit(560);
+  const exChips = useExit(476);
   if (f < 426 || ex.gone) return null;
   return (
     <div style={ex.style}>
-      <Center top={950}><Card at={429} bg={C.white} color={C.navy} size={58}>ОНДА</Card></Center>
-      <Center top={1075}>
-        <Pill at={437} bg={C.navy} size={52}>СО2</Pill>
-        <Pill at={448} size={52}>сужение</Pill>
-        <Pill at={464} bg={C.white} color={C.navy} size={52}>омоложение</Pill>
-      </Center>
-      <LaserReveal at={482} top={1180} h={270} dur={12} seed="o2">
-        <Center top={1180}>
+      {!exChips.gone && (
+        <div style={exChips.style}>
+          <Center top={1000}><Card at={429} bg={C.white} color={C.navy} size={64}>ОНДА</Card></Center>
+          <Center top={1110}>
+            <Pill at={437} bg={C.navy} size={58}>СО2</Pill>
+            <Pill at={448} size={58}>сужение</Pill>
+            <Pill at={464} bg={C.white} color={C.navy} size={58}>омоложение</Pill>
+          </Center>
+        </div>
+      )}
+      <LaserReveal at={482} top={990} h={270} dur={12} seed="o2">
+        <Center top={990}>
           <div style={{font: '900 280px/1 Mont', color: C.navy, letterSpacing: -12}}>50<span style={{color: C.blue}}>%</span></div>
         </Center>
       </LaserReveal>
-      <Center top={1470}>
-        <Pill at={504} bg={C.yellow} color={C.navy} size={52}>ЖЕҢІЛДІКПЕН</Pill>
-        <Pill at={540} bg={C.blue} size={52}>АЛЫҢЫЗ</Pill>
+      <Center top={1270}>
+        <Pill at={504} bg={C.yellow} color={C.navy} size={56}>ЖЕҢІЛДІКПЕН</Pill>
+        <Pill at={540} bg={C.blue} size={56}>АЛЫҢЫЗ</Pill>
       </Center>
+      <Center top={1385}><PriceCard at={512} /></Center>
       <Sfx at={437} src="pop.wav" /><Sfx at={448} src="pop.wav" /><Sfx at={464} src="pop.wav" />
       <Sfx at={481} src="zap.wav" vol={0.15} /><Sfx at={495} src="impact.wav" vol={0.15} />
-      <Sfx at={504} src="pop.wav" /><Sfx at={540} src="pop.wav" />
+      <Sfx at={504} src="pop.wav" /><Sfx at={512} src="impact.wav" vol={0.12} /><Sfx at={540} src="pop.wav" />
     </div>
   );
 };
@@ -122,7 +127,7 @@ const PhaseGift: React.FC = () => {
       <Center top={1010}><Card at={554} bg={C.white} color={C.navy} size={58}>ЖӘНЕ ДЕ</Card></Center>
       <Center top={1110}><Card at={567} bg={C.blue} color={C.white} size={96}>ПЛАЗМОТЕРАПИЯ</Card></Center>
       <Center top={1265}><Pill at={601} bg={C.yellow} color={C.navy} size={64}>ПОДАРОК</Pill></Center>
-      <Emo at={604} x={820} y={1345} rot={12} size={130}>🎁</Emo>
+      <PopIcon at={604} x={835} y={1335} rot={10} size={130} kind="gift" />
       <Sparkle at={603} cx={540} cy={1310} n={22} seed="gift" />
       <Center top={1400}><Card at={619} bg={C.navy} color={C.white} size={56}>БЕРІЛЕДІ</Card></Center>
       <Sfx at={554} src="pop.wav" /><Sfx at={566} src="whoosh.wav" vol={0.12} />
@@ -131,12 +136,14 @@ const PhaseGift: React.FC = () => {
   );
 };
 
-export const Reel: React.FC<{hook?: 'A' | 'B'}> = ({hook = 'B'}) => {
+export const Reel: React.FC<{hook?: 'A' | 'B'; icons?: IconStyle; music?: boolean}> = ({hook = 'A', icons = '3d', music = true}) => {
   useFonts();
   return (
+    <IconCtx.Provider value={icons}>
     <AbsoluteFill style={{background: '#000'}}>
+      {music && <Audio src={staticFile('music/bed.wav')} volume={(f) => interpolate(f, [0, 10, 630, 654], [0, 0.11, 0.11, 0], clamp)} />}
       <Footage
-        punches={[[51, 0.07], [116, 0.04], [213, 0.07], [298, 0.07], [378, 0.04], [495, 0.06], [601, 0.05]]}
+        punches={[[51, 0.07], [116, 0.04], [213, 0.07], [298, 0.07], [393, 0.04], [495, 0.06], [601, 0.05]]}
         shakeAt={hook === 'A' ? [53, 214, 298] : [64, 214, 298]}
       />
       <Audio src={staticFile('media/v01.mp4')} />
@@ -150,5 +157,6 @@ export const Reel: React.FC<{hook?: 'A' | 'B'}> = ({hook = 'B'}) => {
       <PhaseGift />
       <Location />
     </AbsoluteFill>
+    </IconCtx.Provider>
   );
 };

@@ -1,0 +1,11 @@
+{
+  "name": "akcia-reel",
+  "private": true,
+  "scripts": { "studio": "remotion studio src/index.ts" },
+  "dependencies": {
+    "@remotion/cli": "4.0.290",
+    "remotion": "4.0.290",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}

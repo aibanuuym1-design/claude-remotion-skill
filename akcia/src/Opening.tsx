@@ -5,19 +5,19 @@ import {C, Footage, Pill, Sfx, clamp, useFonts, useSpring} from './core';
 // word times (frames @30): Қазақстанның 0 · гинекологиясын 25 · жарып 52 · жатқан 68 · СО2 81 · сужение 100
 // омоложение 116 · процедурасы 134 · біздің 165 · клиникада 185 · 50 200 · жеңілдікпен 230
 
-const Center: React.FC<{top: number; children: React.ReactNode; style?: React.CSSProperties}> = ({top, children, style}) => (
+export const Center: React.FC<{top: number; children: React.ReactNode; style?: React.CSSProperties}> = ({top, children, style}) => (
   <div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', ...style}}>{children}</div>
 );
 
 /** exit helper: fly up + blur between [a, a+8] */
-const useExit = (a: number) => {
+export const useExit = (a: number) => {
   const f = useCurrentFrame();
   const e = interpolate(f, [a, a + 8], [0, 1], clamp);
   return {style: {position: 'absolute' as const, inset: 0, opacity: 1 - e, transform: `translateY(${-90 * e}px)`, filter: `blur(${12 * e}px)`}, gone: f > a + 8};
 };
 
 /** Solid card with a blur-in pop */
-const Card: React.FC<{at: number; bg: string; color: string; size: number; children: React.ReactNode; accent?: string}> = ({
+export const Card: React.FC<{at: number; bg: string; color: string; size: number; children: React.ReactNode; accent?: string}> = ({
   at, bg, color, size, children,
 }) => {
   const f = useCurrentFrame();
@@ -32,13 +32,13 @@ const Card: React.FC<{at: number; bg: string; color: string; size: number; child
 };
 
 /** Laser beam line */
-const Beam: React.FC<{y: number; o: number; x0?: number; x1?: number; vertical?: boolean}> = ({y, o, x0 = -40, x1 = 1120}) => (
+export const Beam: React.FC<{y: number; o: number; x0?: number; x1?: number; vertical?: boolean}> = ({y, o, x0 = -40, x1 = 1120}) => (
   <div style={{position: 'absolute', left: x0, width: Math.max(0, x1 - x0), top: y - 3, height: 6, opacity: o,
     background: C.white, borderRadius: 6,
     boxShadow: `0 0 12px 4px ${C.white}, 0 0 40px 14px ${C.blue}, 0 0 90px 30px rgba(47,111,228,.55)`}} />
 );
 
-const Sparks: React.FC<{at: number; dur: number; y0: number; y1: number; seed: string; n?: number}> = ({at, dur, y0, y1, seed, n = 22}) => {
+export const Sparks: React.FC<{at: number; dur: number; y0: number; y1: number; seed: string; n?: number}> = ({at, dur, y0, y1, seed, n = 22}) => {
   const f = useCurrentFrame();
   return (
     <>
@@ -57,7 +57,7 @@ const Sparks: React.FC<{at: number; dur: number; y0: number; y1: number; seed: s
 };
 
 /** Laser scans top→bottom and "burns in" its children */
-const LaserReveal: React.FC<{at: number; top: number; h: number; dur?: number; children: React.ReactNode; seed: string}> = ({
+export const LaserReveal: React.FC<{at: number; top: number; h: number; dur?: number; children: React.ReactNode; seed: string}> = ({
   at, top, h, dur = 12, children, seed,
 }) => {
   const f = useCurrentFrame();
@@ -99,7 +99,7 @@ function useSpringSafe(t: number) {
   return Math.min(1.08, k);
 }
 
-const Shock: React.FC<{at: number; cy: number}> = ({at, cy}) => {
+export const Shock: React.FC<{at: number; cy: number}> = ({at, cy}) => {
   const f = useCurrentFrame();
   return (
     <>
@@ -123,7 +123,7 @@ const Shock: React.FC<{at: number; cy: number}> = ({at, cy}) => {
   );
 };
 
-const PhaseHookA: React.FC = () => {
+export const PhaseHookA: React.FC = () => {
   const f = useCurrentFrame();
   const ex = useExit(76);
   const flash = interpolate(f, [52, 54, 62], [0, 0.55, 0], clamp);
@@ -147,7 +147,7 @@ const PhaseHookA: React.FC = () => {
 };
 
 /* ---------------- Opening B: laser writes each word ---------------- */
-const PhaseHookB: React.FC = () => {
+export const PhaseHookB: React.FC = () => {
   const ex = useExit(76);
   if (ex.gone) return null;
   const line = (txt: string, color: string, size: number) => (
@@ -169,7 +169,7 @@ const PhaseHookB: React.FC = () => {
 };
 
 /* ---------------- shared: procedures → clinic → −50% reveal ---------------- */
-const SideChip: React.FC<{at: number; top: number; fromLeft: boolean; children: React.ReactNode; bg: string; color: string}> = ({
+export const SideChip: React.FC<{at: number; top: number; fromLeft: boolean; children: React.ReactNode; bg: string; color: string}> = ({
   at, top, fromLeft, children, bg, color,
 }) => {
   const f = useCurrentFrame();
@@ -183,13 +183,13 @@ const SideChip: React.FC<{at: number; top: number; fromLeft: boolean; children: 
   );
 };
 
-const PhaseProcedures: React.FC = () => {
+export const PhaseProcedures: React.FC = () => {
   const ex = useExit(158);
   const f = useCurrentFrame();
   if (f < 80 || ex.gone) return null;
   return (
     <div style={ex.style}>
-      <SideChip at={81} top={1000} fromLeft bg={C.navy} color={C.white}>CO₂ лазер</SideChip>
+      <SideChip at={81} top={1000} fromLeft bg={C.navy} color={C.white}>СО2</SideChip>
       <SideChip at={100} top={1125} fromLeft={false} bg={C.blue} color={C.white}>сужение</SideChip>
       <SideChip at={116} top={1250} fromLeft bg={C.white} color={C.navy}>омоложение</SideChip>
       <Center top={1395}><Card at={134} bg={C.yellow} color={C.navy} size={56}>ПРОЦЕДУРАСЫ</Card></Center>
@@ -199,7 +199,7 @@ const PhaseProcedures: React.FC = () => {
   );
 };
 
-const PhaseClinic: React.FC = () => {
+export const PhaseClinic: React.FC = () => {
   const ex = useExit(196);
   const f = useCurrentFrame();
   if (f < 163 || ex.gone) return null;
@@ -212,22 +212,35 @@ const PhaseClinic: React.FC = () => {
   );
 };
 
-const PhaseOffer: React.FC = () => {
+export const Emo: React.FC<{at: number; x: number; y: number; rot?: number; size?: number; children: React.ReactNode}> = ({at, x, y, rot = 0, size = 150, children}) => {
   const f = useCurrentFrame();
-  if (f < 199) return null;
+  const p = useSpring(at, {damping: 9, stiffness: 200, mass: 0.6});
+  if (f < at) return null;
+  const bob = Math.sin((f - at) / 7) * 8;
+  return <div style={{position: 'absolute', left: x - size / 2, top: y - size / 2 + bob, fontSize: size, lineHeight: 1,
+    fontFamily: 'Noto Color Emoji', transform: `scale(${p}) rotate(${rot * p}deg)`}}>{children}</div>;
+};
+
+export const PhaseOffer: React.FC = () => {
+  const f = useCurrentFrame();
+  const ex = useExit(252);
+  if (f < 199 || ex.gone) return null;
   return (
-    <>
+    <div style={ex.style}>
       <LaserReveal at={200} top={1060} h={330} dur={14} seed="offer">
         <Center top={1060}>
           <div style={{font: '900 330px/1 Mont', color: C.navy, letterSpacing: -16}}>−50<span style={{color: C.blue}}>%</span></div>
         </Center>
       </LaserReveal>
       <Center top={985}><Pill at={212} bg={C.blue} size={54}>АКЦИЯ</Pill></Center>
-      <Center top={1410}><Pill at={230} bg={C.yellow} color={C.navy} size={64}>ЖЕҢІЛДІК</Pill></Center>
+      <Center top={1410}><Pill at={230} bg={C.yellow} color={C.navy} size={64}>ЖЕҢІЛДІКПЕН</Pill></Center>
+      <Emo at={238} x={150} y={1450} rot={-12} size={120}>😱</Emo>
+      <Emo at={244} x={930} y={1450} rot={10} size={120}>😍</Emo>
       <Sfx at={199} src="zap.wav" vol={0.16} />
       <Sfx at={213} src="impact.wav" vol={0.18} />
       <Sfx at={230} src="pop.wav" />
-    </>
+      <Sfx at={238} src="pop.wav" /><Sfx at={244} src="pop.wav" />
+    </div>
   );
 };
 

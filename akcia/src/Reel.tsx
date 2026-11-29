@@ -5,7 +5,7 @@ import {
   Card, Center, LaserReveal, PriceCard, PhaseClinic, PhaseHookA, PhaseHookB, PhaseOffer, PhaseProcedures, Shock, SideChip, useExit,
 } from './Opening';
 
-// part 2 word times (frames): жақсыларым 265 · 2027 297 · сочный 337 · мощный 361 · целочка 378 · боп 395
+// part 2 word times (frames): жақсыларым 265 · 2027 297
 // онда 429 · СО2 437 · сужение 448 · омоложение 464 · 50 484 · жеңілдікпен 504 · алыңыз 542
 // және 554 · плазма 568 · подарок 602 · беріледі 619 · end 654
 
@@ -45,9 +45,9 @@ const Sparkle: React.FC<{at: number; cx: number; cy: number; n?: number; seed: s
 const Phase2027: React.FC = () => {
   const f = useCurrentFrame();
   const ex1 = useExit(291);
-  const ex2 = useExit(331);
+  const ex2 = useExit(420);
   const big = useSpring(297, {damping: 10, stiffness: 170, mass: 0.7});
-  if (f < 262 || f > 340) return null;
+  if (f < 262 || f > 430) return null;
   return (
     <>
       {!ex1.gone && <div style={ex1.style}><Center top={1150}><Card at={265} bg={C.white} color={C.navy} size={100}>ЖАҚСЫЛАРЫМ</Card></Center></div>}
@@ -56,7 +56,7 @@ const Phase2027: React.FC = () => {
           <Shock at={297} cy={1240} />
           <Center top={1080}>
             <div style={{font: '900 330px/1 Mont', color: C.navy, letterSpacing: -12,
-              transform: `scale(${2.4 - 1.4 * big})`, filter: `blur(${Math.max(0, 1 - big) * 20}px)`, opacity: Math.min(1, big * 3)}}>
+              transform: `scale(${(2.4 - 1.4 * big) * (1 + 0.04 * interpolate(f, [310, 420], [0, 1], clamp))}) translateY(${Math.sin(f / 14) * 6}px)`, filter: `blur(${Math.max(0, 1 - big) * 20}px)`, opacity: Math.min(1, big * 3)}}>
               20<span style={{color: C.blue}}>27</span>
             </div>
           </Center>
@@ -67,21 +67,6 @@ const Phase2027: React.FC = () => {
       <Sfx at={295} src="whoosh.wav" vol={0.12} />
       <Sfx at={298} src="impact.wav" vol={0.2} />
     </>
-  );
-};
-
-const PhaseWishes: React.FC = () => {
-  const f = useCurrentFrame();
-  const ex = useExit(422);
-  if (f < 334 || ex.gone) return null;
-  return (
-    <div style={ex.style}>
-      <SideChip at={337} top={1010} fromLeft bg={C.navy} color={C.white}>сочный</SideChip>
-      <SideChip at={361} top={1135} fromLeft={false} bg={C.blue} color={C.white}>мощный</SideChip>
-      <Center top={1280}><Card at={393} bg={C.yellow} color={C.navy} size={56}>БОП КІРГІЛЕРІҢІЗ КЕЛСЕ</Card></Center>
-      <Sfx at={336} src="whoosh.wav" vol={0.1} /><Sfx at={360} src="whoosh.wav" vol={0.1} />
-      <Sfx at={393} src="pop.wav" />
-    </div>
   );
 };
 
@@ -143,7 +128,7 @@ export const Reel: React.FC<{hook?: 'A' | 'B'; icons?: IconStyle; music?: boolea
     <AbsoluteFill style={{background: '#000'}}>
       {music && <Audio src={staticFile('music/bed.wav')} volume={(f) => interpolate(f, [0, 10, 630, 654], [0, 0.11, 0.11, 0], clamp)} />}
       <Footage
-        punches={[[51, 0.07], [116, 0.04], [213, 0.07], [298, 0.07], [393, 0.04], [495, 0.06], [601, 0.05]]}
+        punches={[[51, 0.07], [116, 0.04], [213, 0.07], [298, 0.07], [495, 0.06], [601, 0.05]]}
         shakeAt={hook === 'A' ? [53, 214, 298] : [64, 214, 298]}
       />
       <Audio src={staticFile('media/v01.mp4')} />
@@ -152,7 +137,6 @@ export const Reel: React.FC<{hook?: 'A' | 'B'; icons?: IconStyle; music?: boolea
       <PhaseClinic />
       <PhaseOffer />
       <Phase2027 />
-      <PhaseWishes />
       <PhaseOffer2 />
       <PhaseGift />
       <Location />

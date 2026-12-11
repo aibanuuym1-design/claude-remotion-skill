@@ -61,7 +61,7 @@ const Captions: React.FC = () => {
   if (!ch) return null;
   const p = prog(f, ch.start, ch.start + 6);
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1330, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1470, display: "flex", justifyContent: "center" }}>
       <div style={{ padding: "16px 30px 18px", borderRadius: 18, background: "rgba(255,255,255,0.62)",
         backdropFilter: "blur(18px)", WebkitBackdropFilter: "blur(18px)", border: "1px solid rgba(255,255,255,0.85)",
         opacity: p, transform: `translateY(${(1 - p) * 14}px) scale(${0.97 + 0.03 * p})`,
@@ -402,7 +402,6 @@ export const Reel: React.FC<{ hook: HookKind }> = ({ hook }) => {
         );
       })}
       <HookOverlay kind={hook} />
-      <Captions />
       <Grain />
       {hook !== "slam" && <Sequence from={0} durationInFrames={s(2)}><Audio src={staticFile("audio/tr6.wav")} volume={0.35} /></Sequence>}
       {hook === "slam" && <Sequence from={0} durationInFrames={s(2)}><Audio src={staticFile("audio/tr4.wav")} volume={0.3} /></Sequence>}

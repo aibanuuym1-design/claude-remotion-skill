@@ -37,3 +37,23 @@ export const OVARIES: [number, number][] = [[42, 74], [198, 74]];
 
 // Sparkle/check for reassurance, viewBox 0 0 100 100
 export const CHECK = "M18 54 L40 74 L84 26";
+
+// viewBox 0 0 200 200 for all below
+export const MOTHER = [
+  "M100 50 A20 20 0 1 1 99.9 50",          // mother head (centre 80,50)
+  "M66 68 C44 92 40 140 52 182",           // back
+  "M94 66 C108 78 118 90 126 100",         // neck → shoulder
+  "M58 122 C80 152 132 150 152 118",       // cradling arm
+  "M144 104 A14 14 0 1 1 143.9 104",       // baby head (centre 130,104)
+  "M118 114 C100 126 82 128 68 124",       // baby body
+];
+export const HOURGLASS = [
+  "M58 28 L142 28", "M58 172 L142 172",
+  "M68 28 C68 80 98 88 98 100 C98 112 68 120 68 172",
+  "M132 28 C132 80 102 88 102 100 C102 112 132 120 132 172",
+];
+export const RINGS = ["M120 100 A40 40 0 1 1 119.9 100", "M160 100 A40 40 0 1 1 159.9 100"];
+export const SOAP = "M40 112 Q40 92 60 92 L140 92 Q160 92 160 112 L160 142 Q160 162 140 162 L60 162 Q40 162 40 142 Z";
+export const SOAP_LINE = "M62 112 L138 112";
+export const BUBBLES: [number, number, number][] = [[70, 70, 10], [96, 52, 14], [128, 66, 8], [112, 30, 7], [80, 34, 6]];
+export const STRIKE = "M28 178 L172 40";

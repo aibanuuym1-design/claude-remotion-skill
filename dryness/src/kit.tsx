@@ -50,13 +50,13 @@ export const Words: React.FC<{
 };
 
 /** Source footage with slow push-in and optional punch-ins [frame, scale][] */
-export const Footage: React.FC<{ from: number; punches?: [number, number][]; origin?: string }> = ({ from, punches = [], origin = "50% 45%" }) => {
+export const Footage: React.FC<{ from: number; punches?: [number, number][]; origin?: string; muted?: boolean }> = ({ from, punches = [], origin = "50% 45%", muted }) => {
   const f = useCurrentFrame();
   let scale = 1 + f * 0.0003;
   for (const [at, sc] of punches) scale *= interpolate(f, [at, at + 8], [1, sc], { ...clamp, easing: theme.ease.out });
   return (
     <AbsoluteFill style={{ transform: `scale(${scale})`, transformOrigin: origin }}>
-      <OffthreadVideo src={staticFile("media/v.mp4")} startFrom={s(from)} />
+      <OffthreadVideo src={staticFile("media/v.mp4")} startFrom={s(from)} muted={muted} />
     </AbsoluteFill>
   );
 };

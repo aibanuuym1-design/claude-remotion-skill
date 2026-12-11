@@ -6,6 +6,11 @@ const fonts: [string, string, string][] = [
   ["Cormorant", "fonts/CG.ttf", "normal"],
   ["Cormorant", "fonts/CGi.ttf", "italic"],
   ["Montserrat", "fonts/MS.ttf", "normal"],
+  ["Lora", "fonts/LO.ttf", "normal"],
+  ["Lora", "fonts/LOi.ttf", "italic"],
+  ["Onest", "fonts/ON.ttf", "normal"],
+  ["Ysabeau", "fonts/YS.ttf", "normal"],
+  ["Ysabeau", "fonts/YSi.ttf", "italic"],
 ];
 if (typeof window !== "undefined") {
   const h = delayRender("fonts");

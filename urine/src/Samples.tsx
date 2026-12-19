@@ -28,8 +28,8 @@ const useSpring = (at: number, cfg = { damping: 16, stiffness: 140, mass: 0.9 })
 
 /** bold words popping in one by one (scale + blur + rise) */
 export const Pop: React.FC<{ words: W[]; size: number; color: string; weight?: number; caps?: boolean; br?: number[];
-  hl?: number[]; hlBg?: string; hlColor?: string; align?: "left" | "center" | "right"; lh?: number; tracking?: number }> =
-  ({ words, size, color, weight = 800, caps, br = [], hl = [], hlBg = C.teal, hlColor = C.white, align = "left", lh = 1.12, tracking = 0 }) => {
+  hl?: number[]; hlBg?: string; hlColor?: string; align?: "left" | "center" | "right"; lh?: number; tracking?: number; marker?: boolean }> =
+  ({ words, size, color, weight = 800, caps, br = [], hl = [], hlBg = C.teal, hlColor = C.white, align = "left", lh = 1.12, tracking = 0, marker }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
@@ -44,8 +44,8 @@ export const Pop: React.FC<{ words: W[]; size: number; color: string; weight?: n
           <React.Fragment key={i}>
             <span style={{ display: "inline-block", position: "relative", opacity: o,
               transform: `translateY(${(1 - p) * size * 0.35}px) scale(${0.82 + 0.18 * p})`, filter: `blur(${(1 - o) * 5}px)`,
-              color: isHl ? hlColor : color, padding: isHl ? `0 ${size * 0.16}px` : 0, margin: isHl ? `0 ${-size * 0.04}px` : 0 }}>
-              {isHl && <span style={{ position: "absolute", left: 0, top: size * 0.08, bottom: size * 0.02, width: `${bg * 100}%`,
+              color: isHl ? hlColor : color, padding: isHl && !marker ? `0 ${size * 0.16}px` : 0, margin: isHl && !marker ? `0 ${-size * 0.04}px` : 0 }}>
+              {isHl && <span style={{ position: "absolute", left: 0, top: marker ? size * 0.6 : size * 0.08, bottom: marker ? size * 0.12 : size * 0.02, width: `${bg * 100}%`,
                 background: hlBg, borderRadius: size * 0.16, zIndex: -1 }} />}
               <span style={{ position: "relative" }}>{caps ? t.toUpperCase() : t}</span>
             </span>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INVIVO — клиника женского здоровья</title>
+<meta name="description" content="INVIVO — сеть клиник гинекологии и женского здоровья. Приём гинеколога, УЗИ, ведение беременности, лазерная гинекология, анализы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2A2338;        /* основной тёмный */
+  --plum:#5B3A5E;       /* фирменный глубокий */
+  --rose:#B5657E;       /* акцент */
+  --rose-d:#9A4F68;
+  --blush:#F6ECEE;      /* мягкий фон */
+  --ivory:#FBF8F5;
+  --line:#EADFE2;
+  --muted:#7A7083;
+  --white:#fff;
+  --r:18px;
+  --shadow:0 10px 30px rgba(42,35,56,.07);
+  --serif:'Lora',Georgia,serif;
+  --sans:'Onest',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1200px,92%);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--ink)}
+h2{font-size:clamp(28px,3.2vw,40px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-d);font-weight:600}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--rose)}
+.sec{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.sec-head p{color:var(--muted);max-width:460px}
+.link-arrow{color:var(--rose-d);font-weight:500;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.link-arrow:hover{gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:var(--sans)}
+.btn-primary{background:var(--plum);color:#fff}
+.btn-primary:hover{background:var(--ink)}
+.btn-ghost{border-color:var(--line);background:#fff;color:var(--ink)}
+.btn-ghost:hover{border-color:var(--rose)}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-rose:hover{background:var(--rose-d)}
+svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* top bar */
+.topbar{background:var(--ink);color:#E7DDE6;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
+.topbar .l{display:flex;gap:24px}
+.topbar .r{display:flex;gap:18px;align-items:center}
+.topbar a:hover{color:#fff}
+.lang{display:flex;gap:2px;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px}
+.lang button{background:none;border:0;color:#cbbfcb;font:inherit;font-size:12px;padding:2px 10px;border-radius:99px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--ink)}
+
+/* header */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:42px;height:42px;border-radius:50%;background:var(--plum);display:grid;place-items:center}
+.logo-mark svg{width:24px;height:24px}
+.logo b{font-family:var(--serif);font-size:24px;letter-spacing:.14em;font-weight:600;display:block;line-height:1}
+.logo small{font-size:11px;color:var(--muted);letter-spacing:.08em}
+nav.menu{display:flex;gap:30px;font-size:15px}
+nav.menu a{color:#4a4256;position:relative}
+nav.menu a:hover,nav.menu a.on{color:var(--plum)}
+nav.menu a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--rose);border-radius:2px}
+.burger{display:none;background:none;border:0;cursor:pointer}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--blush) 0%,var(--ivory) 100%);overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:600px;padding:56px 0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:13px;color:var(--plum);margin-bottom:26px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--rose);display:block}
+.hero h1{font-size:clamp(40px,5.2vw,66px);margin-bottom:22px;font-weight:500}
+.hero h1 em{font-style:italic;color:var(--rose-d)}
+.hero p.lead{font-size:18px;color:#5d5468;max-width:480px;margin-bottom:34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.stats{display:flex;gap:44px;flex-wrap:wrap}
+.stat b{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--plum);display:block;line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+.hero-visual{position:relative;height:540px}
+.arch{position:absolute;right:0;bottom:-56px;width:86%;height:560px;border-radius:300px 300px 0 0;background:linear-gradient(160deg,#E9CBD3 0%,#C99AAC 55%,#8E5E7C 100%);overflow:hidden}
+.arch .photo-ph{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:70px;color:rgba(255,255,255,.85);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.arch svg.silhouette{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:78%;opacity:.35}
+.float-card{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;display:flex;gap:12px;align-items:center;font-size:14px}
+.float-card .fi{width:42px;height:42px;border-radius:12px;background:var(--blush);color:var(--rose-d);display:grid;place-items:center;flex:none}
+.float-card b{display:block;font-weight:600}
+.float-card span{color:var(--muted);font-size:13px}
+.fc1{left:0;top:110px}
+.fc2{right:-10px;top:300px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:#fff;transition:.25s;display:flex;flex-direction:column}
+.svc:hover{border-color:transparent;box-shadow:var(--shadow);transform:translateY(-3px)}
+.svc .ico{width:56px;height:56px;border-radius:16px;background:var(--blush);color:var(--plum);display:grid;place-items:center;margin-bottom:22px}
+.svc .ico svg{width:28px;height:28px}
+.svc h3{font-size:21px;margin-bottom:10px}
+.svc p{color:var(--muted);font-size:15px;flex:1}
+.svc .more{margin-top:18px;font-size:14px;color:var(--rose-d);font-weight:500}
+
+/* about */
+.about{background:var(--ivory)}
+.about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.about-img{height:460px;border-radius:24px;background:linear-gradient(135deg,#EFE2E5,#D8B9C4);position:relative;overflow:hidden}
+.ph-label{position:absolute;inset:0;display:grid;place-items:center;color:rgba(91,58,94,.55);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:20px}
+.about-img .badge{position:absolute;left:24px;bottom:24px;background:#fff;border-radius:16px;padding:18px 22px;box-shadow:var(--shadow)}
+.about-img .badge b{font-family:var(--serif);font-size:30px;color:var(--plum);display:block;line-height:1}
+.about-img .badge span{font-size:13px;color:var(--muted)}
+.about h2{margin:14px 0 18px}
+.about p{color:#5d5468;margin-bottom:26px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-bottom:34px;list-style:none}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A4F68' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* doctors */
+.doctors{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.doc{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.doc .ph{height:300px;background:linear-gradient(180deg,#F3E7EA,#E3CBD3);position:relative}
+.doc .ph .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:56px;color:rgba(91,58,94,.25)}
+.doc .ph .exp{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border-radius:99px;font-size:12px;padding:5px 12px;color:var(--plum)}
+.doc .info{padding:20px 22px 24px}
+.doc h3{font-size:19px;margin-bottom:4px}
+.doc .role{font-size:14px;color:var(--muted);margin-bottom:16px}
+.doc .btn{padding:10px 18px;font-size:14px;width:100%}
+
+/* trio */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:96px}
+.tile{border-radius:var(--r);padding:32px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.tile h3{font-size:22px;margin-bottom:10px}
+.tile p{font-size:15px;opacity:.85;margin-bottom:20px}
+.t1{background:var(--blush)}
+.t2{background:var(--plum);color:#fff}.t2 h3{color:#fff}
+.t2 .phone{font-family:var(--serif);font-size:28px}
+.t3{background:var(--ivory);border:1px solid var(--line)}
+
+/* booking + packages */
+.book-sec{background:var(--ivory)}
+.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
+.card{background:#fff;border-radius:22px;padding:36px;box-shadow:var(--shadow)}
+.card h2{font-size:30px;margin-bottom:6px}
+.card .sub{color:var(--muted);font-size:15px;margin-bottom:26px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--ivory);color:var(--ink);outline:none;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rose);background:#fff}
+.field textarea{min-height:96px;resize:vertical}
+form .btn{width:100%;margin-top:6px}
+.note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.pk-title{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.pk-title h2{font-size:30px}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pk{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 24px;position:relative;display:flex;flex-direction:column}
+.pk.hot{border:1.5px solid var(--rose);box-shadow:var(--shadow)}
+.pk .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--rose);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:99px;white-space:nowrap}
+.pk h3{font-size:18px;margin-bottom:12px}
+.pk .price{font-family:var(--serif);font-size:32px;color:var(--plum);margin-bottom:4px}
+.pk .price small{font-size:15px;color:var(--muted);font-family:var(--sans)}
+.pk ul{list-style:none;margin:18px 0 24px;flex:1}
+.pk li{font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line);color:#4a4256}
+.pk .btn{padding:11px 18px;font-size:14px}
+
+/* reviews/articles/faq */
+.three{display:grid;grid-template-columns:.9fr 1.3fr 1fr;gap:28px}
+.three h3.h{font-size:24px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:baseline}
+.review{background:var(--blush);border-radius:20px;padding:30px}
+.review .q{font-family:var(--serif);font-size:54px;line-height:.6;color:var(--rose)}
+.review p{font-family:var(--serif);font-style:italic;font-size:18px;margin:14px 0 22px;color:var(--ink)}
+.review .who{display:flex;gap:12px;align-items:center;font-size:14px}
+.review .av{width:44px;height:44px;border-radius:50%;background:#E2C6CF;display:grid;place-items:center;font-weight:600;color:var(--plum)}
+.stars{color:#C9963B;letter-spacing:2px;font-size:13px}
+.dots{display:flex;gap:6px;margin-top:20px}.dots i{width:8px;height:8px;border-radius:50%;background:#E2C6CF}.dots i:first-child{background:var(--rose);width:22px;border-radius:4px}
+.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.art .im{height:130px;border-radius:14px;margin-bottom:12px}
+.art:nth-child(1) .im{background:linear-gradient(135deg,#F1DDE2,#D9AFBD)}
+.art:nth-child(2) .im{background:linear-gradient(135deg,#EDE4EE,#BFA4C4)}
+.art:nth-child(3) .im{background:linear-gradient(135deg,#F5E9E2,#D9B8A6)}
+.art h4{font-size:15px;font-weight:600;line-height:1.35;margin-bottom:6px}
+.art span{font-size:12px;color:var(--muted)}
+.faq details{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
+.faq summary{list-style:none;cursor:pointer;padding:16px 18px;font-size:15px;font-weight:500;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--rose-d);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 18px 16px;font-size:14px;color:var(--muted)}
+
+/* franchise */
+.franchise{background:var(--ink);color:#E9E1EA;border-radius:28px;padding:64px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;position:relative;overflow:hidden}
+.franchise::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 60px rgba(255,255,255,.02),0 0 0 120px rgba(255,255,255,.02)}
+.franchise h2{color:#fff;margin:14px 0 16px}
+.franchise .eyebrow{color:#E3B2C2}.franchise .eyebrow::before{background:#E3B2C2}
+.franchise p{opacity:.8;margin-bottom:28px}
+.fr-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative;z-index:1}
+.fr-stats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px}
+.fr-stats b{font-family:var(--serif);font-size:32px;color:#fff;display:block;line-height:1.1}
+.fr-stats span{font-size:14px;opacity:.7}
+
+/* cities */
+.cities{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.cities span{border:1px solid var(--line);border-radius:99px;padding:9px 20px;font-size:14px;color:#4a4256;background:#fff}
+
+/* contacts strip */
+.contacts{background:var(--plum);color:#fff}
+.contacts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px 0}
+.ct{display:flex;gap:14px}
+.ct .ci{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;flex:none}
+.ct b{display:block;font-weight:600;margin-bottom:4px}
+.ct span{font-size:14px;opacity:.8;display:block}
+
+/* newsletter + footer */
+.news .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:44px 0;flex-wrap:wrap}
+.news h3{font-size:24px}
+.news p{color:var(--muted);font-size:14px}
+.news form{display:flex;gap:10px;flex:1;max-width:520px}
+.news input{flex:1;padding:14px 18px;border:1px solid var(--line);border-radius:99px;font:inherit;font-size:15px;outline:none}
+footer{background:var(--ink);color:#C9BFCB;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:32px;padding:64px 0 44px}
+footer h5{color:#fff;font-size:15px;font-weight:600;margin-bottom:16px}
+footer ul{list-style:none}
+footer li{margin-bottom:9px}
+footer a:hover{color:#fff}
+footer .logo b{color:#fff}
+footer .about-f{margin:18px 0 20px;max-width:280px}
+.soc{display:flex;gap:10px}
+.soc a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center}
+.soc a:hover{background:rgba(255,255,255,.08)}
+.soc svg{width:18px;height:18px}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;justify-content:space-between;font-size:13px;opacity:.7;flex-wrap:wrap;gap:10px}
+
+/* responsive */
+@media (max-width:1024px){
+  nav.menu{display:none}
+  .burger{display:block}
+  nav.menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:#fff;padding:20px 4%;border-bottom:1px solid var(--line);gap:16px}
+  .hero .wrap,.about .wrap,.book-grid,.franchise{grid-template-columns:1fr}
+  .hero-visual{height:440px}
+  .services,.trio{grid-template-columns:1fr 1fr}
+  .doctors{grid-template-columns:1fr 1fr}
+  .three{grid-template-columns:1fr}
+  .contacts .wrap{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .header-cta{display:none}
+}
+@media (max-width:640px){
+  .topbar .l span.hide-m{display:none}
+  .sec{padding:64px 0}
+  .services,.trio,.doctors,.packages,.articles,.checks,.contacts .wrap,footer .cols,form .row,.fr-stats{grid-template-columns:1fr}
+  .franchise{padding:36px 24px}
+  .stats{gap:26px}
+  .fc2{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="l">
+      <a href="tel:+77000000000">+7 (700) 000-00-00</a>
+      <span class="hide-m">Пн–Сб 08:00–20:00, Вс 09:00–15:00</span>
+    </div>
+    <div class="r">
+      <a href="#franchise">Франшиза</a>
+      <div class="lang"><button class="on">RU</button><button>KZ</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg>
+      </span>
+      <span><b>INVIVO</b><small>клиника женского здоровья</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#" class="on">Главная</a>
+      <a href="#services">Услуги</a>
+      <a href="#doctors">Врачи</a>
+      <a href="#prices">Цены</a>
+      <a href="#articles">Статьи</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#book" class="btn btn-primary header-cta">Записаться на приём</a>
+    <button class="burger" aria-label="Меню" onclick="document.getElementById('menu').classList.toggle('open')">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pill"><i></i>Гинекология и женское здоровье</div>
+      <h1>Забота о женщине<br><em>на каждом этапе</em> жизни</h1>
+      <p class="lead">Бережный приём гинеколога, точная диагностика и современные методики лечения — в спокойной атмосфере, где вас слышат.</p>
+      <div class="cta">
+        <a href="#book" class="btn btn-primary">Записаться на приём</a>
+        <a href="#services" class="btn btn-ghost">Наши услуги →</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10+</b><span>лет опыта</span></div>
+        <div class="stat"><b>15 000+</b><span>пациенток</span></div>
+        <div class="stat"><b>20+</b><span>врачей</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="arch">
+        <svg class="silhouette" viewBox="0 0 200 260" fill="#fff"><circle cx="100" cy="70" r="42"/><path d="M20 260c0-60 36-112 80-112s80 52 80 112z"/></svg>
+        <div class="photo-ph">фото врача / пациентки</div>
+      </div>
+      <div class="float-card fc1">
+        <span class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+        <div><b>Запись онлайн</b><span>приём уже сегодня</span></div>
+      </div>
+      <div class="float-card fc2">
+        <span class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span>
+        <div><b>Конфиденциально</b><span>деликатно и бережно</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Направления</span><h2 style="margin-top:12px">Наши услуги</h2></div>
+      <a href="#" class="link-arrow">Все услуги →</a>
+    </div>
+    <div class="services">
+      <a href="#" class="svc">
+        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg></span>
+        <h3>Приём гинеколога</h3>
+        <p>Консультация, осмотр, профилактический чек-ап, подбор контрацепции.</p>
+        <span class="more">Подробнее →</span>
+      </a>
+      <a href="#" class="svc">
+        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.5"/></svg></span>
+        <h3>УЗИ-диагностика</h3>
+        <p>УЗИ органов малого таза, молочных желёз, щитовидной железы, фолликулометрия.</p>
+        <span class="more">Подробнее →</span>
+      </a>
+      <a href="#" class="svc">
+        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M8 21v-5a4 4 0 0 1 4-4 4 4 0 0 1 4 5.5V21"/><circle cx="13.5" cy="16" r="2.5"/></svg></span>
+        <h3>Ведение беременности</h3>
+        <p>Наблюдение с первых недель до родов, скрининги и анализы по программе.</p>
+        <span class="more">Подробнее →</span>
+      </a>
+      <a href="#" class="svc">
+        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+        <h3>Лазерная гинекология</h3>
+        <p>CO₂-лазер: интимное омоложение, сужение, лечение недержания.</p>
+        <span class="more">Подробнее →</span>
+      </a>
+      <a href="#" class="svc">
+        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></span>
+        <h3>Плазмотерапия</h3>
+        <p>Восстановление слизистой, лечение сухости и хронических воспалений.</p>
+        <span class="more">Подробнее →</span>
+      </a>
+      <a href="#" class="svc">
+        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
+        <h3>Анализы</h3>
+        <p>Мазки, ПЦР на инфекции, гормоны, онкоцитология — результаты онлайн.</p>
+        <span class="more">Подробнее →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec about">
+  <div class="wrap">
+    <div class="about-img">
+      <div class="ph-label">фото интерьера клиники</div>
+      <div class="badge"><b>12</b><span>клиник в сети INVIVO</span></div>
+    </div>
+    <div>
+      <span class="eyebrow">О клинике</span>
+      <h2>Пространство, где женщине спокойно</h2>
+      <p>INVIVO — сеть клиник женского здоровья. Мы соединяем доказательную медицину, современное оборудование и деликатный подход: каждая пациентка получает понятный план обследования и лечения.</p>
+      <ul class="checks">
+        <li>Врачи с опытом от 7 лет</li>
+        <li>Экспертное УЗИ-оборудование</li>
+        <li>Единые протоколы сети</li>
+        <li>Анализы в день обращения</li>
+        <li>Полная конфиденциальность</li>
+        <li>Приём на казахском и русском</li>
+      </ul>
+      <a href="#" class="btn btn-primary">Подробнее о нас →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="sec" id="doctors">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Команда</span><h2 style="margin-top:12px">Наши врачи</h2></div>
+      <a href="#" class="link-arrow">Все врачи →</a>
+    </div>
+    <div class="doctors">
+      <div class="doc"><div class="ph"><span class="exp">Стаж 15 лет</span><span class="ini">АА</span></div><div class="info"><h3>Имя Фамилия</h3><div class="role">Акушер-гинеколог, к.м.н.</div><a href="#book" class="btn btn-ghost">Записаться</a></div></div>
+      <div class="doc"><div class="ph"><span class="exp">Стаж 11 лет</span><span class="ini">ББ</span></div><div class="info"><h3>Имя Фамилия</h3><div class="role">Гинеколог-эндокринолог</div><a href="#book" class="btn btn-ghost">Записаться</a></div></div>
+      <div class="doc"><div class="ph"><span class="exp">Стаж 9 лет</span><span class="ini">ВВ</span></div><div class="info"><h3>Имя Фамилия</h3><div class="role">Врач УЗИ-диагностики</div><a href="#book" class="btn btn-ghost">Записаться</a></div></div>
+      <div class="doc"><div class="ph"><span class="exp">Стаж 8 лет</span><span class="ini">ГГ</span></div><div class="info"><h3>Имя Фамилия</h3><div class="role">Гинеколог, лазерная терапия</div><a href="#book" class="btn btn-ghost">Записаться</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIO -->
+<div class="wrap trio">
+  <div class="tile t1">
+    <div><h3>Чек-ап за один визит</h3><p>Осмотр, УЗИ и анализы за 1,5 часа — без повторных приездов.</p></div>
+    <a href="#prices" class="link-arrow">Смотреть программы →</a>
+  </div>
+  <div class="tile t2">
+    <div><h3>Вопрос врачу</h3><p>Ответим в WhatsApp в течение 15 минут в рабочее время.</p></div>
+    <a href="https://wa.me/77000000000" class="phone">+7 700 000 00 00</a>
+  </div>
+  <div class="tile t3">
+    <div><h3>Результаты онлайн</h3><p>Анализы и заключения — в личном кабинете и на почте.</p></div>
+    <a href="#" class="link-arrow">Личный кабинет →</a>
+  </div>
+</div>
+
+<!-- BOOKING + PRICES -->
+<section class="sec book-sec" id="prices">
+  <div class="wrap book-grid">
+    <div class="card" id="book">
+      <h2>Запись на приём</h2>
+      <p class="sub">Администратор перезвонит в течение 10 минут</p>
+      <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Заявка отправлена ✓'">
+        <div class="field"><input placeholder="Ваше имя" required></div>
+        <div class="field"><input type="tel" placeholder="+7 (___) ___-__-__" required></div>
+        <div class="row">
+          <div class="field"><select><option>Город</option><option>Астана</option><option>Алматы</option><option>Шымкент</option></select></div>
+          <div class="field"><select><option>Услуга</option><option>Приём гинеколога</option><option>УЗИ</option><option>Ведение беременности</option><option>CO₂-лазер</option><option>Анализы</option></select></div>
+        </div>
+        <div class="field"><textarea placeholder="Комментарий (необязательно)"></textarea></div>
+        <button class="btn btn-rose">Записаться</button>
+        <p class="note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+      </form>
+    </div>
+    <div>
+      <div class="pk-title"><div><span class="eyebrow">Программы</span><h2 style="margin-top:10px">Чек-ап программы</h2></div></div>
+      <div class="packages">
+        <div class="pk">
+          <h3>Базовый осмотр</h3>
+          <div class="price">15 000 <small>₸</small></div>
+          <ul><li>Консультация гинеколога</li><li>Осмотр на кресле</li><li>Мазок на флору</li><li>Рекомендации</li></ul>
+          <a href="#book" class="btn btn-ghost">Записаться</a>
+        </div>
+        <div class="pk hot">
+          <span class="tag">Популярное</span>
+          <h3>Женский чек-ап</h3>
+          <div class="price">35 000 <small>₸</small></div>
+          <ul><li>Консультация гинеколога</li><li>УЗИ малого таза</li><li>Онкоцитология</li><li>ПЦР на инфекции</li><li>Заключение врача</li></ul>
+          <a href="#book" class="btn btn-primary">Записаться</a>
+        </div>
+        <div class="pk">
+          <h3>Расширенный чек-ап</h3>
+          <div class="price">59 000 <small>₸</small></div>
+          <ul><li>Всё из «Женского чек-апа»</li><li>УЗИ молочных желёз</li><li>Гормональная панель</li><li>Кольпоскопия</li></ul>
+          <a href="#book" class="btn btn-ghost">Записаться</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS / ARTICLES / FAQ -->
+<section class="sec" id="articles">
+  <div class="wrap three">
+    <div>
+      <h3 class="h">Отзывы</h3>
+      <div class="review">
+        <div class="q">“</div>
+        <p>Впервые за много лет я не боялась идти к гинекологу. Всё объяснили спокойно и подробно.</p>
+        <div class="who"><span class="av">А</span><div><b>Айгерим</b><div class="stars">★★★★★</div></div></div>
+        <div class="dots"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="h">Статьи <a href="#" class="link-arrow">Все статьи →</a></h3>
+      <div class="articles">
+        <a href="#" class="art"><div class="im"></div><h4>Как часто нужно ходить к гинекологу</h4><span>12 декабря 2026</span></a>
+        <a href="#" class="art"><div class="im"></div><h4>Сухость: причины и современное лечение</h4><span>5 декабря 2026</span></a>
+        <a href="#" class="art"><div class="im"></div><h4>Подготовка к беременности: чек-лист</h4><span>28 ноября 2026</span></a>
+      </div>
+    </div>
+    <div class="faq">
+      <h3 class="h">Частые вопросы</h3>
+      <details><summary>Как подготовиться к приёму?</summary><p>За 2 дня исключите половые контакты и местные средства. Лучший период — 5–12 день цикла.</p></details>
+      <details><summary>Можно ли прийти во время менструации?</summary><p>Для консультации — да. Для осмотра и мазков лучше перенести визит.</p></details>
+      <details><summary>Сколько ждать результаты анализов?</summary><p>Большинство анализов — 1–3 рабочих дня, результаты придут онлайн.</p></details>
+      <details><summary>Есть ли приём на казахском языке?</summary><p>Да, все врачи ведут приём на казахском и русском языках.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FRANCHISE -->
+<section class="wrap" id="franchise" style="padding-bottom:96px">
+  <div class="franchise">
+    <div>
+      <span class="eyebrow">Франшиза INVIVO</span>
+      <h2>Откройте клинику INVIVO в своём городе</h2>
+      <p>Готовая модель клиники женского здоровья: стандарты лечения, обучение врачей, маркетинг и поддержка управляющей компании на каждом этапе.</p>
+      <a href="#book" class="btn btn-rose">Получить презентацию</a>
+    </div>
+    <div class="fr-stats">
+      <div><b>12</b><span>клиник в сети</span></div>
+      <div><b>6</b><span>городов</span></div>
+      <div><b>от 14 мес.</b><span>окупаемость</span></div>
+      <div><b>24/7</b><span>поддержка партнёров</span></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:44px">
+    <span class="eyebrow" style="justify-content:center">Мы в городах</span>
+    <div class="cities" style="margin-top:16px"><span>Астана</span><span>Алматы</span><span>Шымкент</span><span>Караганда</span><span>Актобе</span><span>Атырау</span></div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>Адрес</b><span>г. Астана, ул. Примерная, 1</span></div></div>
+    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Телефон</b><span>+7 (700) 000-00-00</span></div></div>
+    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>Почта</b><span>info@invivo.kz</span></div></div>
+    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Часы работы</b><span>Пн–Сб 08:00–20:00</span><span>Вс 09:00–15:00</span></div></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="news">
+  <div class="wrap">
+    <div><h3>Советы о женском здоровье</h3><p>Раз в месяц — полезные статьи и акции клиники</p></div>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Готово ✓'"><input type="email" placeholder="Ваш e-mail" required><button class="btn btn-primary">Подписаться</button></form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark" style="background:var(--rose)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></span><span><b>INVIVO</b></span></a>
+        <p class="about-f">Сеть клиник женского здоровья. Бережно, точно, конфиденциально.</p>
+        <div class="soc">
+          <a href="#" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a>
+          <a href="#" aria-label="Telegram"><svg class="ic" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Клиника</h5><ul><li><a href="#">О нас</a></li><li><a href="#doctors">Врачи</a></li><li><a href="#prices">Цены</a></li><li><a href="#articles">Статьи</a></li><li><a href="#contacts">Контакты</a></li></ul></div>
+      <div><h5>Услуги</h5><ul><li><a href="#">Приём гинеколога</a></li><li><a href="#">УЗИ</a></li><li><a href="#">Беременность</a></li><li><a href="#">CO₂-лазер</a></li><li><a href="#">Анализы</a></li></ul></div>
+      <div><h5>Пациентам</h5><ul><li><a href="#">Подготовка</a></li><li><a href="#">Вопросы</a></li><li><a href="#">Политика</a></li><li><a href="#franchise">Франшиза</a></li></ul></div>
+      <div><h5>Контакты</h5><ul><li>г. Астана, ул. Примерная, 1</li><li>+7 (700) 000-00-00</li><li>info@invivo.kz</li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 INVIVO. Все права защищены.</span><span>Имеются противопоказания. Необходима консультация специалиста.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

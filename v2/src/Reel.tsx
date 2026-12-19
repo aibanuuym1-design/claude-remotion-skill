@@ -111,6 +111,8 @@ export const Reel: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
     <OffthreadVideo src={staticFile("media/v.mp4")} muted />
     <Audio src={staticFile("media/voice.wav")} />
+    {/* quiet original ambient bed, ~17 dB under the voice */}
+    <Audio src={staticFile("music/bed_n.wav")} volume={0.25} />
 
     {/* 0–6: intro → УТИЛИЗАЦИЯ, одноразовый */}
     <Pill ws={[["Қыздар,", 0.0], ["бізде", 0.96], ["шыққан", 1.8], ["қара", 2.12], ["қыздар", 2.4]]} hl={[3, 4]} at={0} out={s(3.25)} top={470} />

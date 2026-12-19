@@ -30,8 +30,8 @@ const E3: W[] = [["жіберіңіз", 22.9]];
 const SFX: [string, number, number][] = [
   ["whoosh", 0, 0.1], ["whoosh", 1.25, 0.07], ["whoosh", 2.55, 0.07], ["whoosh", 3.0, 0.09], ["pop", 4.35, 0.1],
   ["whoosh", 5.05, 0.1], ["pop", 5.3, 0.08], ["whoosh", 6.75, 0.08], ["whoosh", 8.5, 0.09], ["whoosh", 9.3, 0.08], ["ding", 10.5, 0.08],
-  ["whoosh", 11.0, 0.08], ["whoosh", 13.7, 0.09], ["pop", 15.4, 0.1], ["whoosh", 16.35, 0.08], ["whoosh", 17.15, 0.09],
-  ["whoosh", 18.5, 0.09], ["pop", 18.7, 0.08], ["whoosh", 20.45, 0.08], ["whoosh", 22.2, 0.08], ["whoosh", 22.9, 0.1], ["ding", 23.2, 0.08],
+  ["whoosh", 11.0, 0.08], ["whoosh", 13.7, 0.09], ["pop", 15.4, 0.1], ["whoosh", 16.35, 0.08], ["whoosh", 17.15, 0.07],
+  ["whoosh", 18.5, 0.09], ["whoosh", 20.45, 0.08], ["whoosh", 22.2, 0.08], ["whoosh", 22.85, 0.08],
 ];
 
 /** 10–15 min timer: arc runs, then gets crossed out on "қажеті жоқ" */
@@ -67,48 +67,6 @@ const Timer: React.FC<{ at: number; strike: number; out: number; left: number; t
   );
 };
 
-/** free-floating PNG (no frame) */
-const Floater: React.FC<{ src: string; at: number; out: number; left: number; top: number; w: number; rot?: number }> = ({ src, at, out, left, top, w, rot = 0 }) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const p = spring({ frame: f - at, fps, config: { damping: 13, stiffness: 110, mass: 1 } });
-  const ex = prog(f, out, out + 10, theme.ease.in);
-  if (f < at - 1 || ex >= 1) return null;
-  return (
-    <div style={{ position: "absolute", left, top: top + breathe(f, 7, 0.05), width: w,
-      opacity: Math.min(1, p * 1.5) * (1 - ex), filter: `blur(${(1 - Math.min(1, p * 1.2)) * 10 + ex * 8}px) drop-shadow(0 14px 26px rgba(20,48,74,0.28))`,
-      transform: `translateY(${(1 - p) * 60}px) scale(${0.6 + 0.4 * p - ex * 0.2}) rotate(${rot + (1 - p) * -25 + Math.sin(f * 0.05) * 3}deg)` }}>
-      <Img src={staticFile(src)} style={{ width: "100%" }} />
-    </div>
-  );
-};
-
-/** "send" button: paper plane flies away, then a check */
-const Send: React.FC<{ at: number; fly: number; left: number; top: number; d: number }> = ({ at, fly, left, top, d }) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const p = spring({ frame: f - at, fps, config: { damping: 13, stiffness: 120 } });
-  if (f < at - 1) return null;
-  const fl = prog(f, fly, fly + 16, theme.ease.in);
-  const press = 1 - 0.08 * Math.sin(Math.PI * prog(f, fly - 6, fly + 4, theme.ease.inOut));
-  const trail = prog(f, fly, fly + 14, theme.ease.draw);
-  return (
-    <div style={{ position: "absolute", left, top: top + breathe(f, 5, 0.045), width: d, height: d, opacity: Math.min(1, p * 1.5) * (1 - prog(f, fly + 14, fly + 26)),
-      transform: `scale(${(0.6 + 0.4 * p) * press})` }}>
-      <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: `linear-gradient(150deg, #34A9BC, ${C.tealDeep})`,
-        border: "6px solid #fff", boxShadow: "0 18px 44px rgba(20,48,74,0.25)" }} />
-      <svg width={d} height={d} viewBox="0 0 100 100" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-        <path d="M30 70 Q 60 55 120 -10" stroke="rgba(255,255,255,0.8)" strokeWidth={2.5} strokeDasharray="4 5" fill="none" opacity={trail * (1 - prog(f, fly + 14, fly + 24))}
-          pathLength={1} />
-        <g transform={`translate(${fl * 70} ${fl * -70}) scale(${1 - fl * 0.4})`} opacity={1 - prog(f, fly + 10, fly + 16)}>
-          <path d="M28 50 L74 30 L60 74 L50 56 Z" fill="#fff" />
-          <path d="M50 56 L74 30" stroke={C.tealDeep} strokeWidth={3} />
-        </g>
-      </svg>
-    </div>
-  );
-};
-
 export const makeReel = (layout: "shoulder" | "side") => {
   const Comp: React.FC = () => {
     const f = useCurrentFrame();
@@ -121,7 +79,6 @@ export const makeReel = (layout: "shoulder" | "side") => {
     const bac = side ? { left: 770, top: 1150, size: 290 } : { left: 790, top: 1270, size: 250 };
     const outQ = ANS - 6, outA = s(4.95), outC = s(6.6), outB = s(9.25), outI = s(10.95), outM = s(16.2), outP = s(18.4), outZ = s(20.35);
     const Q1 = Q.slice(0, 2) as W[], Q2 = Q.slice(2, 5) as W[], Q3 = Q.slice(5) as W[];
-    const testPos = side ? { left: 860, top: 1090, w: 200 } : { left: 830, top: 720, w: 200 };
     return (
       <AbsoluteFill style={{ background: "#000" }}>
         <Footage from={0} muted origin="50% 35%" push={0} />
@@ -180,30 +137,27 @@ export const makeReel = (layout: "shoulder" | "side") => {
         <Timer at={s(13.7)} strike={s(15.4)} out={outM} left={pic.left} top={side ? pic.top : pic.top} d={pic.d} />
         {/* 16–18 does not protect from pregnancy */}
         {f >= s(16.3) && f < outP + 14 && (
-          <div style={col(RT, true)}>
-            <Ribbon at={s(16.4)} out={outP} from={1} rot={1.5} bg={WHITE} x={side ? 0 : -50}><Pop words={P1} size={42} color={C.navy} weight={900} caps /></Ribbon>
-            <Ribbon at={s(17.15)} out={outP + 2} from={-1} rot={-1.2} bg={C.teal} x={side ? 10 : 30}><Pop words={P2} size={side ? 38 : 42} color="#fff" weight={900} caps /></Ribbon>
+          <div style={col(RT)}>
+            <Ribbon at={s(16.4)} out={outP} from={1} rot={1.5} bg={WHITE} x={-50}><Pop words={P1} size={42} color={C.navy} weight={900} caps /></Ribbon>
+            <Ribbon at={s(17.15)} out={outP + 2} from={-1} rot={-1.2} bg={C.teal} x={30}><Pop words={P2} size={42} color="#fff" weight={900} caps /></Ribbon>
           </div>
         )}
-        <Floater src="img/ptest.png" at={s(17.1)} out={outP} left={testPos.left} top={testPos.top} w={testPos.w} rot={8} />
         {/* 18.5–20.4 prevents cystitis */}
-        <PicCircle at={s(18.5)} out={outZ} d={pic.d} left={pic.left} top={pic.top} src="img/bladder.jpg" />
         {f >= s(18.45) && f < outZ + 14 && (
-          <div style={col(RT, true)}>
-            <Ribbon at={s(18.5)} out={outZ} from={-1} rot={-1.5} bg={C.teal} x={side ? 0 : -20}>
-              <Pop words={Z1} size={side ? 32 : 40} color="#fff" weight={900} caps />
+          <div style={col(RT)}>
+            <Ribbon at={s(18.5)} out={outZ} from={-1} rot={-1.5} bg={C.teal} x={-20}>
+              <Pop words={Z1} size={40} color="#fff" weight={900} caps />
             </Ribbon>
           </div>
         )}
         {/* 20.5–end share */}
         {f >= s(20.4) && (
-          <div style={col(1170, true)}>
-            <Ribbon at={s(20.48)} from={1} rot={1.5} bg={WHITE} x={side ? 0 : -60}><Pop words={E1} size={42} color={C.navy} weight={900} caps /></Ribbon>
-            <Ribbon at={s(21.65)} from={-1} rot={-1.2} bg={C.teal} x={side ? 10 : 40}><Pop words={E2} size={side ? 31 : 40} color="#fff" weight={900} caps /></Ribbon>
-            <Ribbon at={s(22.85)} from={1} rot={-1.8} bg={C.navy} x={side ? -60 : -10}><Pop words={E3} size={44} color="#fff" weight={900} caps /></Ribbon>
+          <div style={col(1170)}>
+            <Ribbon at={s(20.48)} from={1} rot={1.5} bg={WHITE} x={-60}><Pop words={E1} size={42} color={C.navy} weight={900} caps /></Ribbon>
+            <Ribbon at={s(21.65)} from={-1} rot={-1.2} bg={C.teal} x={40}><Pop words={E2} size={40} color="#fff" weight={900} caps /></Ribbon>
+            <Ribbon at={s(22.85)} from={1} rot={-1.8} bg={C.navy} x={-10}><Pop words={E3} size={44} color="#fff" weight={900} caps /></Ribbon>
           </div>
         )}
-        <Send at={s(20.5)} fly={s(23.0)} left={pic.left} top={pic.top} d={pic.d} />
       </AbsoluteFill>
     );
   };

@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { B1Marker, B2Ribbons, B3Glass } from "./Samples2";
+import { B2Pics, SAMPLE3_LEN } from "./Samples3";
 import { SampleChat, SampleCaps, SampleCard, SAMPLE_LEN } from "./Samples";
 
 export const Root: React.FC = () => (
@@ -11,5 +12,6 @@ export const Root: React.FC = () => (
     <Composition id="B1Marker" component={B1Marker} durationInFrames={SAMPLE_LEN} fps={30} width={1080} height={1920} />
     <Composition id="B2Ribbons" component={B2Ribbons} durationInFrames={SAMPLE_LEN} fps={30} width={1080} height={1920} />
     <Composition id="B3Glass" component={B3Glass} durationInFrames={SAMPLE_LEN} fps={30} width={1080} height={1920} />
+    <Composition id="B2Pics" component={B2Pics} durationInFrames={SAMPLE3_LEN} fps={30} width={1080} height={1920} />
   </>
 );

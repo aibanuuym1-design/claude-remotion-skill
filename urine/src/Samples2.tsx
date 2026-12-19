@@ -14,7 +14,7 @@ const useSp = (at: number, cfg = { damping: 17, stiffness: 130, mass: 0.9 }) => 
 const ANS = s(3.05);
 
 /** thin hand-drawn check in a circle */
-const Check: React.FC<{ at: number; size?: number; color?: string }> = ({ at, size = 54, color = "#fff" }) => {
+export const Check: React.FC<{ at: number; size?: number; color?: string }> = ({ at, size = 54, color = "#fff" }) => {
   const f = useCurrentFrame();
   const c = prog(f, at, at + 14, theme.ease.draw);
   const k = prog(f, at + 8, at + 20, theme.ease.draw);
@@ -27,7 +27,7 @@ const Check: React.FC<{ at: number; size?: number; color?: string }> = ({ at, si
 };
 
 /** small shield icon, drawn */
-const Shield: React.FC<{ at: number; size?: number; color?: string }> = ({ at, size = 40, color = C.teal }) => {
+export const Shield: React.FC<{ at: number; size?: number; color?: string }> = ({ at, size = 40, color = C.teal }) => {
   const f = useCurrentFrame();
   const p = prog(f, at, at + 16, theme.ease.draw);
   const k = prog(f, at + 10, at + 22, theme.ease.draw);
@@ -91,7 +91,7 @@ export const B1Marker: React.FC = () => {
 };
 
 /* ============ B2 — stacked ribbons from alternating sides ============ */
-const Ribbon: React.FC<{ at: number; out?: number; from: 1 | -1; rot: number; bg: string; children: React.ReactNode; x?: number }> = ({ at, out, from, rot, bg, children, x = 0 }) => {
+export const Ribbon: React.FC<{ at: number; out?: number; from: 1 | -1; rot: number; bg: string; children: React.ReactNode; x?: number }> = ({ at, out, from, rot, bg, children, x = 0 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: f - at, fps, config: { damping: 15, stiffness: 120, mass: 0.9 } });

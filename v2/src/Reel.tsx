@@ -1,6 +1,6 @@
 // Full reel — style 3 (big word on a light band + rotating round badge), plain fonts only.
 import React from "react";
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, OffthreadVideo, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { s, theme } from "./theme";
 import { prog, breathe } from "./kit";
 
@@ -107,18 +107,10 @@ const RoundBadge: React.FC<{ at: number; out: number; text: string; d: number; l
   );
 };
 
-const SFX: [string, number, number][] = [
-  ["whoosh", 0, 0.08], ["whoosh", 3.4, 0.1], ["pop", 4.8, 0.08], ["whoosh", 6.2, 0.07], ["whoosh", 8.55, 0.1], ["pop", 8.9, 0.07],
-  ["whoosh", 10.7, 0.07], ["whoosh", 14.3, 0.1], ["whoosh", 15.8, 0.07], ["whoosh", 20.0, 0.07], ["whoosh", 23.2, 0.1], ["whoosh", 24.6, 0.1], ["pop", 25.2, 0.08],
-];
-
 export const Reel: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
     <OffthreadVideo src={staticFile("media/v.mp4")} muted />
     <Audio src={staticFile("media/voice.wav")} />
-    {SFX.map(([file, at, vol], i) => (
-      <Sequence key={i} from={Math.max(0, s(at) - 1)} durationInFrames={s(1.2)}><Audio src={staticFile(`sfx/${file}.wav`)} volume={vol} /></Sequence>
-    ))}
 
     {/* 0–6: intro → УТИЛИЗАЦИЯ, одноразовый */}
     <Pill ws={[["Қыздар,", 0.0], ["бізде", 0.96], ["шыққан", 1.8], ["қара", 2.12], ["қыздар", 2.4]]} hl={[3, 4]} at={0} out={s(3.25)} top={470} />
@@ -142,8 +134,5 @@ export const Reel: React.FC = () => (
     <Pill ws={[["Екінші", 20.04], ["адамға,", 20.94], ["екінші", 21.5], ["пациентке", 22.22], ["мүлдем", 22.8]]} hl={[4]} at={s(20.0)} out={s(23.15)} top={470} size={44} />
     <Band word="ҚОЛДАНБАЙДЫ" at={s(23.26)} out={s(24.5)} />
 
-    {/* 24.6–end: closing */}
-    <Band word="БІР РЕТТІК" at={s(24.7)} out={s(99)} accentFrom={4} />
-    <RoundBadge at={s(25.2)} out={s(99)} text="БІР ПАЦИЕНТ • БІР РЕТ • " d={200} left={830} top={680} />
   </AbsoluteFill>
 );

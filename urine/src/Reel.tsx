@@ -4,8 +4,8 @@ import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, us
 import { s, theme } from "./theme";
 import { Footage, prog, breathe } from "./kit";
 import { Pop, C, Q, A1, A2 } from "./Samples";
-import { Ribbon, Check, Shield } from "./Samples2";
-import { PicCircle, Bacteria, ShieldBurst } from "./Samples4";
+import { Ribbon } from "./Samples2";
+import { PicCircle, Bacteria } from "./Samples4";
 
 type W = [string, number];
 export const REEL_LEN = s(24.1);
@@ -83,22 +83,6 @@ const Floater: React.FC<{ src: string; at: number; out: number; left: number; to
   );
 };
 
-/** small teal badge with a shield, pinned to a picture */
-const Badge: React.FC<{ at: number; out: number; left: number; top: number }> = ({ at, out, left, top }) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const p = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 160 } });
-  const ex = prog(f, out, out + 8, theme.ease.in);
-  if (f < at || ex >= 1) return null;
-  return (
-    <div style={{ position: "absolute", left, top, width: 96, height: 96, borderRadius: "50%", background: C.teal, border: "5px solid #fff",
-      display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 24px rgba(20,48,74,0.25)",
-      opacity: (1 - ex), transform: `scale(${p * (1 - ex * 0.4)})` }}>
-      <Shield at={at + 4} size={54} color="#fff" />
-    </div>
-  );
-};
-
 /** "send" button: paper plane flies away, then a check */
 const Send: React.FC<{ at: number; fly: number; left: number; top: number; d: number }> = ({ at, fly, left, top, d }) => {
   const f = useCurrentFrame();
@@ -109,7 +93,7 @@ const Send: React.FC<{ at: number; fly: number; left: number; top: number; d: nu
   const press = 1 - 0.08 * Math.sin(Math.PI * prog(f, fly - 6, fly + 4, theme.ease.inOut));
   const trail = prog(f, fly, fly + 14, theme.ease.draw);
   return (
-    <div style={{ position: "absolute", left, top: top + breathe(f, 5, 0.045), width: d, height: d, opacity: Math.min(1, p * 1.5),
+    <div style={{ position: "absolute", left, top: top + breathe(f, 5, 0.045), width: d, height: d, opacity: Math.min(1, p * 1.5) * (1 - prog(f, fly + 14, fly + 26)),
       transform: `scale(${(0.6 + 0.4 * p) * press})` }}>
       <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: `linear-gradient(150deg, #34A9BC, ${C.tealDeep})`,
         border: "6px solid #fff", boxShadow: "0 18px 44px rgba(20,48,74,0.25)" }} />
@@ -121,7 +105,6 @@ const Send: React.FC<{ at: number; fly: number; left: number; top: number; d: nu
           <path d="M50 56 L74 30" stroke={C.tealDeep} strokeWidth={3} />
         </g>
       </svg>
-      {f >= fly + 12 && <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}><Check at={fly + 12} size={d * 0.5} /></div>}
     </div>
   );
 };
@@ -141,7 +124,7 @@ export const makeReel = (layout: "shoulder" | "side") => {
     const testPos = side ? { left: 860, top: 1090, w: 200 } : { left: 830, top: 720, w: 200 };
     return (
       <AbsoluteFill style={{ background: "#000" }}>
-        <Footage from={0} muted origin="50% 35%" punches={[[ANS, 1.025], [s(11.06), 1.02], [s(16.4), 1.02], [s(20.48), 1.02]]} />
+        <Footage from={0} muted origin="50% 35%" push={0} />
         <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, transparent 62%, rgba(10,30,45,0.14) 100%)" }} />
         <Audio src={staticFile("media/voice.wav")} />
         {SFX.map(([file, at, vol], i) => (
@@ -160,7 +143,7 @@ export const makeReel = (layout: "shoulder" | "side") => {
         {f >= ANS && f < outA + 14 && (
           <div style={col(1200)}>
             <Ribbon at={ANS + 2} out={outA} from={1} rot={-1.5} bg={C.teal} x={-30}>
-              <div style={{ display: "flex", alignItems: "center", gap: 16 }}><Check at={s(4.3)} size={48} /><Pop words={A1} size={46} color="#fff" weight={900} caps /></div>
+              <Pop words={A1} size={46} color="#fff" weight={900} caps />
             </Ribbon>
           </div>
         )}
@@ -169,7 +152,7 @@ export const makeReel = (layout: "shoulder" | "side") => {
         {f >= s(5.1) && f < outC + 14 && (
           <div style={col(RT, true)}>
             <Ribbon at={s(5.2)} out={outC} from={-1} rot={-1.2} bg={WHITE} x={side ? 0 : 10}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}><Shield at={s(5.35)} size={38} /><Pop words={A2} size={40} color={C.navy} weight={900} caps /></div>
+              <Pop words={A2} size={40} color={C.navy} weight={900} caps />
             </Ribbon>
           </div>
         )}
@@ -180,7 +163,6 @@ export const makeReel = (layout: "shoulder" | "side") => {
           </div>
         )}
         <Bacteria at={s(8.45)} gone={s(10.42)} left={bac.left} top={bac.top} size={bac.size} />
-        <ShieldBurst at={s(10.46)} out={outI} cx={bac.left + bac.size / 2} cy={bac.top + bac.size / 2} />
         {f >= s(9.3) && f < outI + 14 && (
           <div style={col(RT, true)}>
             <Ribbon at={s(9.4)} out={outI} from={-1} rot={-1.5} bg={C.teal} x={side ? 0 : -40}><Pop words={B3} size={42} color="#fff" weight={900} caps /></Ribbon>
@@ -206,11 +188,10 @@ export const makeReel = (layout: "shoulder" | "side") => {
         <Floater src="img/ptest.png" at={s(17.1)} out={outP} left={testPos.left} top={testPos.top} w={testPos.w} rot={8} />
         {/* 18.5–20.4 prevents cystitis */}
         <PicCircle at={s(18.5)} out={outZ} d={pic.d} left={pic.left} top={pic.top} src="img/bladder.jpg" />
-        <Badge at={s(18.75)} out={outZ} left={pic.left + pic.d - 80} top={pic.top + pic.d - 90} />
         {f >= s(18.45) && f < outZ + 14 && (
           <div style={col(RT, true)}>
             <Ribbon at={s(18.5)} out={outZ} from={-1} rot={-1.5} bg={C.teal} x={side ? 0 : -20}>
-              <div style={{ display: "flex", alignItems: "center", gap: 14 }}><Check at={s(18.7)} size={44} /><Pop words={Z1} size={side ? 32 : 40} color="#fff" weight={900} caps /></div>
+              <Pop words={Z1} size={side ? 32 : 40} color="#fff" weight={900} caps />
             </Ribbon>
           </div>
         )}

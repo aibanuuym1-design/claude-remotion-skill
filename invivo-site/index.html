@@ -18,6 +18,8 @@
   --ivory:#FBF8F5;
   --line:#EADFE2;
   --muted:#7A7083;
+  --ink2:#5d5468;
+  --g1:#E9CBD3;--g2:#C99AAC;--g3:#8E5E7C;
   --white:#fff;
   --r:18px;
   --shadow:0 10px 30px rgba(42,35,56,.07);
@@ -49,13 +51,13 @@ h2{font-size:clamp(28px,3.2vw,40px)}
 svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* top bar */
-.topbar{background:var(--ink);color:#E7DDE6;font-size:13px}
+.topbar{background:var(--ink);color:rgba(255,255,255,.85);font-size:13px}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
 .topbar .l{display:flex;gap:24px}
 .topbar .r{display:flex;gap:18px;align-items:center}
 .topbar a:hover{color:#fff}
 .lang{display:flex;gap:2px;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px}
-.lang button{background:none;border:0;color:#cbbfcb;font:inherit;font-size:12px;padding:2px 10px;border-radius:99px;cursor:pointer}
+.lang button{background:none;border:0;color:rgba(255,255,255,.7);font:inherit;font-size:12px;padding:2px 10px;border-radius:99px;cursor:pointer}
 .lang button.on{background:#fff;color:var(--ink)}
 
 /* header */
@@ -67,7 +69,7 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .logo b{font-family:var(--serif);font-size:24px;letter-spacing:.14em;font-weight:600;display:block;line-height:1}
 .logo small{font-size:11px;color:var(--muted);letter-spacing:.08em}
 nav.menu{display:flex;gap:30px;font-size:15px}
-nav.menu a{color:#4a4256;position:relative}
+nav.menu a{color:var(--ink2);position:relative}
 nav.menu a:hover,nav.menu a.on{color:var(--plum)}
 nav.menu a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--rose);border-radius:2px}
 .burger{display:none;background:none;border:0;cursor:pointer}
@@ -79,13 +81,13 @@ nav.menu a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;hei
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--rose);display:block}
 .hero h1{font-size:clamp(40px,5.2vw,66px);margin-bottom:22px;font-weight:500}
 .hero h1 em{font-style:italic;color:var(--rose-d)}
-.hero p.lead{font-size:18px;color:#5d5468;max-width:480px;margin-bottom:34px}
+.hero p.lead{font-size:18px;color:var(--ink2);max-width:480px;margin-bottom:34px}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
 .stats{display:flex;gap:44px;flex-wrap:wrap}
 .stat b{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--plum);display:block;line-height:1.1}
 .stat span{font-size:14px;color:var(--muted)}
 .hero-visual{position:relative;height:540px}
-.arch{position:absolute;right:0;bottom:-56px;width:86%;height:560px;border-radius:300px 300px 0 0;background:linear-gradient(160deg,#E9CBD3 0%,#C99AAC 55%,#8E5E7C 100%);overflow:hidden}
+.arch{position:absolute;right:0;bottom:-56px;width:86%;height:560px;border-radius:300px 300px 0 0;background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%);overflow:hidden}
 .arch .photo-ph{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:70px;color:rgba(255,255,255,.85);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .arch svg.silhouette{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:78%;opacity:.35}
 .float-card{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;display:flex;gap:12px;align-items:center;font-size:14px}
@@ -108,22 +110,22 @@ nav.menu a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;hei
 /* about */
 .about{background:var(--ivory)}
 .about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
-.about-img{height:460px;border-radius:24px;background:linear-gradient(135deg,#EFE2E5,#D8B9C4);position:relative;overflow:hidden}
-.ph-label{position:absolute;inset:0;display:grid;place-items:center;color:rgba(91,58,94,.55);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:20px}
+.about-img{height:460px;border-radius:24px;background:linear-gradient(135deg,var(--blush),var(--g1));position:relative;overflow:hidden}
+.ph-label{position:absolute;inset:0;display:grid;place-items:center;color:var(--plum);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:20px}
 .about-img .badge{position:absolute;left:24px;bottom:24px;background:#fff;border-radius:16px;padding:18px 22px;box-shadow:var(--shadow)}
 .about-img .badge b{font-family:var(--serif);font-size:30px;color:var(--plum);display:block;line-height:1}
 .about-img .badge span{font-size:13px;color:var(--muted)}
 .about h2{margin:14px 0 18px}
-.about p{color:#5d5468;margin-bottom:26px}
+.about p{color:var(--ink2);margin-bottom:26px}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-bottom:34px;list-style:none}
 .checks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A4F68' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
 
 /* doctors */
 .doctors{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .doc{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line)}
-.doc .ph{height:300px;background:linear-gradient(180deg,#F3E7EA,#E3CBD3);position:relative}
-.doc .ph .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:56px;color:rgba(91,58,94,.25)}
+.doc .ph{height:300px;background:linear-gradient(180deg,var(--blush),var(--g1));position:relative}
+.doc .ph .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:56px;color:var(--g2)}
 .doc .ph .exp{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border-radius:99px;font-size:12px;padding:5px 12px;color:var(--plum)}
 .doc .info{padding:20px 22px 24px}
 .doc h3{font-size:19px;margin-bottom:4px}
@@ -163,7 +165,7 @@ form .btn{width:100%;margin-top:6px}
 .pk .price{font-family:var(--serif);font-size:32px;color:var(--plum);margin-bottom:4px}
 .pk .price small{font-size:15px;color:var(--muted);font-family:var(--sans)}
 .pk ul{list-style:none;margin:18px 0 24px;flex:1}
-.pk li{font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line);color:#4a4256}
+.pk li{font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line);color:var(--ink2)}
 .pk .btn{padding:11px 18px;font-size:14px}
 
 /* reviews/articles/faq */
@@ -173,14 +175,14 @@ form .btn{width:100%;margin-top:6px}
 .review .q{font-family:var(--serif);font-size:54px;line-height:.6;color:var(--rose)}
 .review p{font-family:var(--serif);font-style:italic;font-size:18px;margin:14px 0 22px;color:var(--ink)}
 .review .who{display:flex;gap:12px;align-items:center;font-size:14px}
-.review .av{width:44px;height:44px;border-radius:50%;background:#E2C6CF;display:grid;place-items:center;font-weight:600;color:var(--plum)}
+.review .av{width:44px;height:44px;border-radius:50%;background:var(--g1);display:grid;place-items:center;font-weight:600;color:var(--plum)}
 .stars{color:#C9963B;letter-spacing:2px;font-size:13px}
-.dots{display:flex;gap:6px;margin-top:20px}.dots i{width:8px;height:8px;border-radius:50%;background:#E2C6CF}.dots i:first-child{background:var(--rose);width:22px;border-radius:4px}
+.dots{display:flex;gap:6px;margin-top:20px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--g1)}.dots i:first-child{background:var(--rose);width:22px;border-radius:4px}
 .articles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .art .im{height:130px;border-radius:14px;margin-bottom:12px}
-.art:nth-child(1) .im{background:linear-gradient(135deg,#F1DDE2,#D9AFBD)}
-.art:nth-child(2) .im{background:linear-gradient(135deg,#EDE4EE,#BFA4C4)}
-.art:nth-child(3) .im{background:linear-gradient(135deg,#F5E9E2,#D9B8A6)}
+.art:nth-child(1) .im{background:linear-gradient(135deg,var(--blush),var(--g1))}
+.art:nth-child(2) .im{background:linear-gradient(135deg,var(--g1),var(--g2))}
+.art:nth-child(3) .im{background:linear-gradient(135deg,var(--ivory),var(--g1))}
 .art h4{font-size:15px;font-weight:600;line-height:1.35;margin-bottom:6px}
 .art span{font-size:12px;color:var(--muted)}
 .faq details{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
@@ -190,20 +192,9 @@ form .btn{width:100%;margin-top:6px}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding:0 18px 16px;font-size:14px;color:var(--muted)}
 
-/* franchise */
-.franchise{background:var(--ink);color:#E9E1EA;border-radius:28px;padding:64px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;position:relative;overflow:hidden}
-.franchise::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 60px rgba(255,255,255,.02),0 0 0 120px rgba(255,255,255,.02)}
-.franchise h2{color:#fff;margin:14px 0 16px}
-.franchise .eyebrow{color:#E3B2C2}.franchise .eyebrow::before{background:#E3B2C2}
-.franchise p{opacity:.8;margin-bottom:28px}
-.fr-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative;z-index:1}
-.fr-stats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px}
-.fr-stats b{font-family:var(--serif);font-size:32px;color:#fff;display:block;line-height:1.1}
-.fr-stats span{font-size:14px;opacity:.7}
-
 /* cities */
 .cities{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-.cities span{border:1px solid var(--line);border-radius:99px;padding:9px 20px;font-size:14px;color:#4a4256;background:#fff}
+.cities span{border:1px solid var(--line);border-radius:99px;padding:9px 20px;font-size:14px;color:var(--ink2);background:#fff}
 
 /* contacts strip */
 .contacts{background:var(--plum);color:#fff}
@@ -219,7 +210,7 @@ form .btn{width:100%;margin-top:6px}
 .news p{color:var(--muted);font-size:14px}
 .news form{display:flex;gap:10px;flex:1;max-width:520px}
 .news input{flex:1;padding:14px 18px;border:1px solid var(--line);border-radius:99px;font:inherit;font-size:15px;outline:none}
-footer{background:var(--ink);color:#C9BFCB;font-size:14px}
+footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:14px}
 footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:32px;padding:64px 0 44px}
 footer h5{color:#fff;font-size:15px;font-weight:600;margin-bottom:16px}
 footer ul{list-style:none}
@@ -238,7 +229,7 @@ footer .about-f{margin:18px 0 20px;max-width:280px}
   nav.menu{display:none}
   .burger{display:block}
   nav.menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:#fff;padding:20px 4%;border-bottom:1px solid var(--line);gap:16px}
-  .hero .wrap,.about .wrap,.book-grid,.franchise{grid-template-columns:1fr}
+  .hero .wrap,.about .wrap,.book-grid{grid-template-columns:1fr}
   .hero-visual{height:440px}
   .services,.trio{grid-template-columns:1fr 1fr}
   .doctors{grid-template-columns:1fr 1fr}
@@ -250,8 +241,7 @@ footer .about-f{margin:18px 0 20px;max-width:280px}
 @media (max-width:640px){
   .topbar .l span.hide-m{display:none}
   .sec{padding:64px 0}
-  .services,.trio,.doctors,.packages,.articles,.checks,.contacts .wrap,footer .cols,form .row,.fr-stats{grid-template-columns:1fr}
-  .franchise{padding:36px 24px}
+  .services,.trio,.doctors,.packages,.articles,.checks,.contacts .wrap,footer .cols,form .row{grid-template-columns:1fr}
   .stats{gap:26px}
   .fc2{display:none}
 }
@@ -267,7 +257,6 @@ footer .about-f{margin:18px 0 20px;max-width:280px}
       <span class="hide-m">Пн–Сб 08:00–20:00, Вс 09:00–15:00</span>
     </div>
     <div class="r">
-      <a href="#franchise">Франшиза</a>
       <div class="lang"><button class="on">RU</button><button>KZ</button></div>
     </div>
   </div>
@@ -510,26 +499,10 @@ footer .about-f{margin:18px 0 20px;max-width:280px}
   </div>
 </section>
 
-<!-- FRANCHISE -->
-<section class="wrap" id="franchise" style="padding-bottom:96px">
-  <div class="franchise">
-    <div>
-      <span class="eyebrow">Франшиза INVIVO</span>
-      <h2>Откройте клинику INVIVO в своём городе</h2>
-      <p>Готовая модель клиники женского здоровья: стандарты лечения, обучение врачей, маркетинг и поддержка управляющей компании на каждом этапе.</p>
-      <a href="#book" class="btn btn-rose">Получить презентацию</a>
-    </div>
-    <div class="fr-stats">
-      <div><b>12</b><span>клиник в сети</span></div>
-      <div><b>6</b><span>городов</span></div>
-      <div><b>от 14 мес.</b><span>окупаемость</span></div>
-      <div><b>24/7</b><span>поддержка партнёров</span></div>
-    </div>
-  </div>
-  <div style="text-align:center;margin-top:44px">
-    <span class="eyebrow" style="justify-content:center">Мы в городах</span>
-    <div class="cities" style="margin-top:16px"><span>Астана</span><span>Алматы</span><span>Шымкент</span><span>Караганда</span><span>Актобе</span><span>Атырау</span></div>
-  </div>
+<!-- CITIES -->
+<section class="wrap" style="padding-bottom:96px;text-align:center">
+  <span class="eyebrow" style="justify-content:center">Мы в городах</span>
+  <div class="cities" style="margin-top:16px"><span>Астана</span><span>Алматы</span><span>Шымкент</span><span>Караганда</span><span>Актобе</span><span>Атырау</span></div>
 </section>
 
 <!-- CONTACTS -->
@@ -565,7 +538,7 @@ footer .about-f{margin:18px 0 20px;max-width:280px}
       </div>
       <div><h5>Клиника</h5><ul><li><a href="#">О нас</a></li><li><a href="#doctors">Врачи</a></li><li><a href="#prices">Цены</a></li><li><a href="#articles">Статьи</a></li><li><a href="#contacts">Контакты</a></li></ul></div>
       <div><h5>Услуги</h5><ul><li><a href="#">Приём гинеколога</a></li><li><a href="#">УЗИ</a></li><li><a href="#">Беременность</a></li><li><a href="#">CO₂-лазер</a></li><li><a href="#">Анализы</a></li></ul></div>
-      <div><h5>Пациентам</h5><ul><li><a href="#">Подготовка</a></li><li><a href="#">Вопросы</a></li><li><a href="#">Политика</a></li><li><a href="#franchise">Франшиза</a></li></ul></div>
+      <div><h5>Пациентам</h5><ul><li><a href="#">Подготовка</a></li><li><a href="#">Вопросы</a></li><li><a href="#">Политика</a></li></ul></div>
       <div><h5>Контакты</h5><ul><li>г. Астана, ул. Примерная, 1</li><li>+7 (700) 000-00-00</li><li>info@invivo.kz</li></ul></div>
     </div>
     <div class="copy"><span>© 2026 INVIVO. Все права защищены.</span><span>Имеются противопоказания. Необходима консультация специалиста.</span></div>

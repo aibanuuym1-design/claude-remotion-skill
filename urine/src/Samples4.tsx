@@ -16,7 +16,7 @@ const B2: W[] = [["бактериялардан,", 8.52]];
 const B3: W[] = [["инфекциялардан", 9.48]];
 const B4: W[] = [["сақтайды", 10.46]];
 
-const PicCircle: React.FC<{ at: number; out: number; d: number; left: number; top: number; src: string; pos?: string }> = ({ at, out, d, left, top, src, pos = "50% 35%" }) => {
+export const PicCircle: React.FC<{ at: number; out: number; d: number; left: number; top: number; src: string; pos?: string }> = ({ at, out, d, left, top, src, pos = "50% 35%" }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: f - at, fps, config: { damping: 14, stiffness: 120, mass: 0.9 } });
@@ -42,7 +42,7 @@ const PicCircle: React.FC<{ at: number; out: number; d: number; left: number; to
 };
 
 /** transparent 3D bacteria: float in, drift, then dissolve when protected */
-const Bacteria: React.FC<{ at: number; gone: number; left: number; top: number; size: number }> = ({ at, gone, left, top, size }) => {
+export const Bacteria: React.FC<{ at: number; gone: number; left: number; top: number; size: number }> = ({ at, gone, left, top, size }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: f - at, fps, config: { damping: 13, stiffness: 100, mass: 1 } });
@@ -59,10 +59,11 @@ const Bacteria: React.FC<{ at: number; gone: number; left: number; top: number; 
 };
 
 /** teal shield pulse that appears where the bacteria dissolve */
-const ShieldBurst: React.FC<{ at: number; cx: number; cy: number }> = ({ at, cx, cy }) => {
+export const ShieldBurst: React.FC<{ at: number; cx: number; cy: number; out?: number }> = ({ at, cx, cy, out = 99999 }) => {
   const f = useCurrentFrame();
-  if (f < at) return null;
-  const p = prog(f, at, at + 16);
+  const ex = prog(f, out, out + 10, theme.ease.in);
+  if (f < at || ex >= 1) return null;
+  const p = prog(f, at, at + 16) * (1 - ex);
   const ring = prog(f, at, at + 26);
   return (
     <>

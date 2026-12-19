@@ -3,280 +3,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>INVIVO — әйел денсаулығы клиникасы</title>
-<meta name="description" content="INVIVO — гинекология және әйел денсаулығы клиникалары. Гинеколог қабылдауы, УДЗ, жүктілікті бақылау, лазерлік гинекология, талдаулар.">
+<title>INVIVO — Астанадағы гинекология</title>
+<meta name="description" content="Астанадағы гинеколог: check-up бағдарламалары, CO₂-лазер, плазмотерапия, гирудотерапия, УДЗ және талдаулар. Роза Бағланова к-сі, 4.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Mulish:wght@400;500;600;700&family=Bad+Script&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#2A2338;        /* основной тёмный */
-  --plum:#5B3A5E;       /* фирменный глубокий */
-  --rose:#B5657E;       /* акцент */
-  --rose-d:#9A4F68;
-  --blush:#F6ECEE;      /* мягкий фон */
-  --ivory:#FBF8F5;
-  --line:#EADFE2;
-  --muted:#7A7083;
-  --ink2:#5d5468;
-  --g1:#E9CBD3;--g2:#C99AAC;--g3:#8E5E7C;
-  --white:#fff;
-  --r:18px;
-  --shadow:0 10px 30px rgba(42,35,56,.07);
-  --serif:'Lora',Georgia,serif;
-  --sans:'Onest',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --wine:#7B2340;      /* фирменный бордовый */
+  --wine-d:#5E1830;
+  --rose:#B8566F;      /* акцент */
+  --blush:#F8EAEE;     /* нежно-розовый фон */
+  --blush-2:#F2DCE3;
+  --ivory:#FDF9F9;
+  --ink:#3A1A26;
+  --ink2:#644853;
+  --muted:#8C727C;
+  --line:#EFDCE2;
+  --r:20px;
+  --shadow:0 14px 40px rgba(123,35,64,.08);
+  --serif:'Prata',Georgia,serif;
+  --sans:'Mulish',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --script:'Bad Script',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{width:min(1200px,92%);margin:0 auto}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--ink)}
-h2{font-size:clamp(28px,3.2vw,40px)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-d);font-weight:600}
-.eyebrow::before{content:"";width:22px;height:1px;background:var(--rose)}
-.sec{padding:96px 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
-.sec-head p{color:var(--muted);max-width:460px}
-.link-arrow{color:var(--rose-d);font-weight:500;font-size:15px;display:inline-flex;gap:6px;align-items:center}
-.link-arrow:hover{gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:var(--sans)}
-.btn-primary{background:var(--plum);color:#fff}
-.btn-primary:hover{background:var(--ink)}
-.btn-ghost{border-color:var(--line);background:#fff;color:var(--ink)}
-.btn-ghost:hover{border-color:var(--rose)}
-.btn-rose{background:var(--rose);color:#fff}
-.btn-rose:hover{background:var(--rose-d)}
-svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.2;color:var(--ink)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--rose)}
+.sec{padding:100px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head h2{margin-top:12px}
+.sec-head p{color:var(--muted);max-width:440px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:var(--sans)}
+.btn-primary{background:var(--wine);color:#fff}
+.btn-primary:hover{background:var(--wine-d)}
+.btn-ghost{border-color:var(--line);background:#fff;color:var(--wine)}
+.btn-ghost:hover{border-color:var(--wine)}
+svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* top bar */
-.topbar{background:var(--ink);color:rgba(255,255,255,.85);font-size:13px}
+.topbar{background:var(--wine-d);color:rgba(255,255,255,.85);font-size:13px}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
-.topbar .l{display:flex;gap:24px}
-.topbar .r{display:flex;gap:18px;align-items:center}
+.topbar .l{display:flex;gap:26px}
 .topbar a:hover{color:#fff}
-.lang{display:flex;gap:2px;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px}
-.lang a{background:none;border:0;color:rgba(255,255,255,.7);font:inherit;font-size:12px;padding:2px 10px;border-radius:99px;cursor:pointer}
-.lang a.on{background:#fff;color:var(--ink)}
+.lang{display:flex;gap:2px;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:2px}
+.lang a{color:rgba(255,255,255,.75);font-size:12px;padding:2px 11px;border-radius:99px}
+.lang a.on{background:#fff;color:var(--wine)}
 
 /* header */
-header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-mark{width:42px;height:42px;border-radius:50%;background:var(--plum);display:grid;place-items:center}
-.logo-mark svg{width:24px;height:24px}
-.logo b{font-family:var(--serif);font-size:24px;letter-spacing:.14em;font-weight:600;display:block;line-height:1}
-.logo small{font-size:11px;color:var(--muted);letter-spacing:.08em}
-nav.menu{display:flex;gap:30px;font-size:15px}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--wine)}
+.logo-mark{width:44px;height:44px;border-radius:50%;border:1px solid var(--blush-2);display:grid;place-items:center;background:var(--blush)}
+.logo-mark svg{width:26px;height:26px}
+.logo b{font-family:var(--serif);font-weight:400;font-size:25px;letter-spacing:.16em;display:block;line-height:1;color:var(--wine)}
+.logo small{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+nav.menu{display:flex;gap:32px;font-size:15px;font-weight:500}
 nav.menu a{color:var(--ink2);position:relative}
-nav.menu a:hover,nav.menu a.on{color:var(--plum)}
-nav.menu a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--rose);border-radius:2px}
-.burger{display:none;background:none;border:0;cursor:pointer}
+nav.menu a:hover,nav.menu a.on{color:var(--wine)}
+nav.menu a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:var(--wine)}
+.burger{display:none;background:none;border:0;cursor:pointer;color:var(--wine)}
 
 /* hero */
-.hero{background:linear-gradient(180deg,var(--blush) 0%,var(--ivory) 100%);overflow:hidden;position:relative}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:600px;padding:56px 0}
-.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:13px;color:var(--plum);margin-bottom:26px}
+.hero{background:linear-gradient(180deg,var(--blush) 0%,var(--ivory) 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:620px;padding:56px 0 0}
+.hero-text{padding-bottom:56px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:13px;color:var(--wine);margin-bottom:26px;font-weight:600}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--rose);display:block}
-.hero h1{font-size:clamp(40px,5.2vw,66px);margin-bottom:22px;font-weight:500}
-.hero h1 em{font-style:italic;color:var(--rose-d)}
-.hero p.lead{font-size:18px;color:var(--ink2);max-width:480px;margin-bottom:34px}
-.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
-.stats{display:flex;gap:44px;flex-wrap:wrap}
-.stat b{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--plum);display:block;line-height:1.1}
+.hero h1{font-size:clamp(38px,4.8vw,62px);margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--wine)}
+.hero p.lead{font-size:18px;color:var(--ink2);max-width:500px;margin-bottom:34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px}
+.stats{display:flex;gap:40px;flex-wrap:wrap}
+.stat b{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--wine);display:block;line-height:1.15}
 .stat span{font-size:14px;color:var(--muted)}
-.hero-visual{position:relative;height:540px}
-.arch{position:absolute;right:0;bottom:-56px;width:86%;height:560px;border-radius:300px 300px 0 0;background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%);overflow:hidden}
-.arch .photo-ph{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:70px;color:rgba(255,255,255,.85);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.arch svg.silhouette{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:78%;opacity:.35}
-.float-card{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;display:flex;gap:12px;align-items:center;font-size:14px}
-.float-card .fi{width:42px;height:42px;border-radius:12px;background:var(--blush);color:var(--rose-d);display:grid;place-items:center;flex:none}
-.float-card b{display:block;font-weight:600}
+.hero-visual{position:relative;align-self:end;height:580px}
+.arch{position:absolute;right:0;bottom:0;width:84%;height:100%;border-radius:300px 300px 0 0;overflow:hidden;background:var(--blush-2)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.script{font-family:var(--script);color:var(--wine);font-size:24px;line-height:1.25}
+.hero-script{position:absolute;left:0;top:40px;transform:rotate(-6deg);max-width:200px}
+.float-card{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px 18px;display:flex;gap:12px;align-items:center;font-size:14px}
+.float-card .fi{width:42px;height:42px;border-radius:12px;background:var(--blush);color:var(--wine);display:grid;place-items:center;flex:none}
+.float-card b{display:block;font-weight:700}
 .float-card span{color:var(--muted);font-size:13px}
-.fc1{left:0;top:110px}
-.fc2{right:-10px;top:300px}
+.fc1{left:-10px;top:250px}
+.fc2{right:-16px;bottom:60px}
 
 /* services */
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.svc{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:#fff;transition:.25s;display:flex;flex-direction:column}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;background:#fff;transition:.25s}
 .svc:hover{border-color:transparent;box-shadow:var(--shadow);transform:translateY(-3px)}
-.svc .ico{width:56px;height:56px;border-radius:16px;background:var(--blush);color:var(--plum);display:grid;place-items:center;margin-bottom:22px}
-.svc .ico svg{width:28px;height:28px}
-.svc h3{font-size:21px;margin-bottom:10px}
-.svc p{color:var(--muted);font-size:15px;flex:1}
-.svc .more{margin-top:18px;font-size:14px;color:var(--rose-d);font-weight:500}
+.svc .ico{width:54px;height:54px;border-radius:50%;background:var(--blush);color:var(--wine);display:grid;place-items:center;margin-bottom:20px}
+.svc .ico svg{width:26px;height:26px}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:14.5px}
 
-/* about */
-.about{background:var(--ivory)}
-.about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
-.about-img{height:460px;border-radius:24px;background:linear-gradient(135deg,var(--blush),var(--g1));position:relative;overflow:hidden}
-.ph-label{position:absolute;inset:0;display:grid;place-items:center;color:var(--plum);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:20px}
-.about-img .badge{position:absolute;left:24px;bottom:24px;background:#fff;border-radius:16px;padding:18px 22px;box-shadow:var(--shadow)}
-.about-img .badge b{font-family:var(--serif);font-size:30px;color:var(--plum);display:block;line-height:1}
-.about-img .badge span{font-size:13px;color:var(--muted)}
-.about h2{margin:14px 0 18px}
-.about p{color:var(--ink2);margin-bottom:26px}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-bottom:34px;list-style:none}
+/* programs */
+.progs{background:var(--ivory)}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pk{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 28px 28px;position:relative;display:flex;flex-direction:column}
+.pk.hot{border:1.5px solid var(--wine);box-shadow:var(--shadow)}
+.pk .tag{position:absolute;top:-13px;left:28px;background:var(--wine);color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:99px;font-weight:700}
+.pk-kicker{font-family:var(--script);color:var(--rose);font-size:22px;line-height:1}
+.pk h3{font-size:23px;margin:6px 0 6px}
+.pk-sub{font-size:14px;color:var(--muted);margin-bottom:20px}
+.pk-row{border-top:1px solid var(--line);padding:14px 0}
+.pk-lbl{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine);font-weight:700;margin-bottom:6px}
+.pk-lbl svg{width:17px;height:17px}
+.pk-row p{font-size:14.5px;color:var(--ink2)}
+.pk-gift{display:flex;gap:10px;align-items:center;background:var(--blush);color:var(--wine);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;margin-top:4px}
+.pk-gift svg{width:19px;height:19px}
+.pk-foot{margin-top:auto;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-family:var(--serif);font-size:30px;color:var(--wine);white-space:nowrap}
+.price small{font-size:18px}
+.pk-foot .btn{padding:11px 22px;font-size:14px}
+
+/* doctor */
+.doctor .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center}
+.doc-photo{position:relative;height:560px}
+.doc-photo .frame{position:absolute;inset:0 40px 0 0;border-radius:200px 200px 24px 24px;overflow:hidden;background:var(--blush-2)}
+.doc-photo img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.doc-photo .badge{position:absolute;right:0;bottom:40px;background:#fff;border-radius:18px;padding:16px 22px;box-shadow:var(--shadow)}
+.doc-photo .badge .script{font-size:21px}
+.doctor h2{margin:12px 0 4px}
+.doctor .role{color:var(--rose);font-weight:600;margin-bottom:22px}
+.doctor p.bio{color:var(--ink2);margin-bottom:28px;font-size:17px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-bottom:34px;list-style:none}
 .checks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B2340' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.doc-cta{display:flex;gap:14px;flex-wrap:wrap}
 
-/* doctors */
-.doctors{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.doc{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line)}
-.doc .ph{height:300px;background:linear-gradient(180deg,var(--blush),var(--g1));position:relative}
-.doc .ph .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:56px;color:var(--g2)}
-.doc .ph .exp{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border-radius:99px;font-size:12px;padding:5px 12px;color:var(--plum)}
-.doc .info{padding:20px 22px 24px}
-.doc h3{font-size:19px;margin-bottom:4px}
-.doc .role{font-size:14px;color:var(--muted);margin-bottom:16px}
-.doc .btn{padding:10px 18px;font-size:14px;width:100%}
-
-/* trio */
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:96px}
-.tile{border-radius:var(--r);padding:32px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
-.tile h3{font-size:22px;margin-bottom:10px}
-.tile p{font-size:15px;opacity:.85;margin-bottom:20px}
-.t1{background:var(--blush)}
-.t2{background:var(--plum);color:#fff}.t2 h3{color:#fff}
-.t2 .phone{font-family:var(--serif);font-size:28px}
-.t3{background:var(--ivory);border:1px solid var(--line)}
-
-/* booking + packages */
-.book-sec{background:var(--ivory)}
-.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
-.card{background:#fff;border-radius:22px;padding:36px;box-shadow:var(--shadow)}
-.card h2{font-size:30px;margin-bottom:6px}
+/* booking + faq */
+.book-sec{background:var(--blush)}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.card{background:#fff;border-radius:24px;padding:40px;box-shadow:var(--shadow)}
+.card h2{font-size:32px;margin-bottom:8px}
 .card .sub{color:var(--muted);font-size:15px;margin-bottom:26px}
-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{margin-bottom:12px}
 .field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--ivory);color:var(--ink);outline:none;transition:.2s}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rose);background:#fff}
-.field textarea{min-height:96px;resize:vertical}
-form .btn{width:100%;margin-top:6px}
+.field textarea{min-height:90px;resize:vertical}
+form .btn{width:100%;margin-top:4px}
 .note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
-.pk-title{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
-.pk-title h2{font-size:30px}
-.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.pk{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 24px;position:relative;display:flex;flex-direction:column}
-.pk.hot{border:1.5px solid var(--rose);box-shadow:var(--shadow)}
-.pk .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--rose);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:99px;white-space:nowrap}
-.pk h3{font-size:18px;margin-bottom:12px}
-.pk .price{font-family:var(--serif);font-size:32px;color:var(--plum);margin-bottom:4px}
-.pk .price small{font-size:15px;color:var(--muted);font-family:var(--sans)}
-.pk ul{list-style:none;margin:18px 0 24px;flex:1}
-.pk li{font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line);color:var(--ink2)}
-.pk .btn{padding:11px 18px;font-size:14px}
-
-/* reviews/articles/faq */
-.three{display:grid;grid-template-columns:.9fr 1.3fr 1fr;gap:28px}
-.three h3.h{font-size:24px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:baseline}
-.review{background:var(--blush);border-radius:20px;padding:30px}
-.review .q{font-family:var(--serif);font-size:54px;line-height:.6;color:var(--rose)}
-.review p{font-family:var(--serif);font-style:italic;font-size:18px;margin:14px 0 22px;color:var(--ink)}
-.review .who{display:flex;gap:12px;align-items:center;font-size:14px}
-.review .av{width:44px;height:44px;border-radius:50%;background:var(--g1);display:grid;place-items:center;font-weight:600;color:var(--plum)}
-.stars{color:#C9963B;letter-spacing:2px;font-size:13px}
-.dots{display:flex;gap:6px;margin-top:20px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--g1)}.dots i:first-child{background:var(--rose);width:22px;border-radius:4px}
-.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.art .im{height:130px;border-radius:14px;margin-bottom:12px}
-.art:nth-child(1) .im{background:linear-gradient(135deg,var(--blush),var(--g1))}
-.art:nth-child(2) .im{background:linear-gradient(135deg,var(--g1),var(--g2))}
-.art:nth-child(3) .im{background:linear-gradient(135deg,var(--ivory),var(--g1))}
-.art h4{font-size:15px;font-weight:600;line-height:1.35;margin-bottom:6px}
-.art span{font-size:12px;color:var(--muted)}
+.wa{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--wine);font-weight:600}
+.faq h2{font-size:32px;margin-bottom:22px}
 .faq details{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
-.faq summary{list-style:none;cursor:pointer;padding:16px 18px;font-size:15px;font-weight:500;display:flex;justify-content:space-between;gap:12px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-size:15.5px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--rose-d);font-size:20px;line-height:1}
+.faq summary::after{content:"+";color:var(--wine);font-size:20px;line-height:1}
 .faq details[open] summary::after{content:"–"}
-.faq details p{padding:0 18px 16px;font-size:14px;color:var(--muted)}
+.faq details p{padding:0 20px 18px;font-size:14.5px;color:var(--muted)}
 
-/* cities */
-.cities{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-.cities span{border:1px solid var(--line);border-radius:99px;padding:9px 20px;font-size:14px;color:var(--ink2);background:#fff}
-
-/* contacts strip */
-.contacts{background:var(--plum);color:#fff}
-.contacts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px 0}
+/* contacts */
+.contacts .wrap{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:28px;padding:44px 0;align-items:center}
 .ct{display:flex;gap:14px}
-.ct .ci{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;flex:none}
-.ct b{display:block;font-weight:600;margin-bottom:4px}
-.ct span{font-size:14px;opacity:.8;display:block}
+.ct .ci{width:46px;height:46px;border-radius:50%;background:var(--blush);color:var(--wine);display:grid;place-items:center;flex:none}
+.ct b{display:block;font-weight:700;margin-bottom:2px}
+.ct span{font-size:14.5px;color:var(--ink2);display:block}
 
-/* newsletter + footer */
-.news .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:44px 0;flex-wrap:wrap}
-.news h3{font-size:24px}
-.news p{color:var(--muted);font-size:14px}
-.news form{display:flex;gap:10px;flex:1;max-width:520px}
-.news input{flex:1;padding:14px 18px;border:1px solid var(--line);border-radius:99px;font:inherit;font-size:15px;outline:none}
-footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:14px}
-footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:32px;padding:64px 0 44px}
-footer h5{color:#fff;font-size:15px;font-weight:600;margin-bottom:16px}
+footer{background:var(--wine-d);color:rgba(255,255,255,.75);font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:32px;padding:60px 0 40px}
+footer h5{color:#fff;font-size:15px;font-weight:700;margin-bottom:16px}
 footer ul{list-style:none}
 footer li{margin-bottom:9px}
 footer a:hover{color:#fff}
-footer .logo b{color:#fff}
-footer .about-f{margin:18px 0 20px;max-width:280px}
-.soc{display:flex;gap:10px}
-.soc a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center}
-.soc a:hover{background:rgba(255,255,255,.08)}
-.soc svg{width:18px;height:18px}
-.copy{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;justify-content:space-between;font-size:13px;opacity:.7;flex-wrap:wrap;gap:10px}
+footer .logo,footer .logo b{color:#fff}
+footer .logo-mark{background:transparent;border-color:rgba(255,255,255,.3)}
+footer .logo small{color:rgba(255,255,255,.6)}
+footer .about-f{margin:18px 0 20px;max-width:290px}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding:22px 0;display:flex;justify-content:space-between;font-size:13px;opacity:.75;flex-wrap:wrap;gap:10px}
 
-/* responsive */
 @media (max-width:1024px){
   nav.menu{display:none}
   .burger{display:block}
-  nav.menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:#fff;padding:20px 4%;border-bottom:1px solid var(--line);gap:16px}
-  .hero .wrap,.about .wrap,.book-grid{grid-template-columns:1fr}
-  .hero-visual{height:440px}
-  .services,.trio{grid-template-columns:1fr 1fr}
-  .doctors{grid-template-columns:1fr 1fr}
-  .three{grid-template-columns:1fr}
+  nav.menu.open{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:#fff;padding:20px 4%;border-bottom:1px solid var(--line);gap:16px}
+  .hero .wrap,.doctor .wrap,.book-grid{grid-template-columns:1fr}
+  .hero-visual{height:480px}
+  .services{grid-template-columns:1fr 1fr}
+  .packages{grid-template-columns:1fr 1fr}
   .contacts .wrap{grid-template-columns:1fr 1fr}
   footer .cols{grid-template-columns:1fr 1fr}
   .header-cta{display:none}
 }
 @media (max-width:640px){
   .topbar .l span.hide-m{display:none}
-  .sec{padding:64px 0}
-  .services,.trio,.doctors,.packages,.articles,.checks,.contacts .wrap,footer .cols,form .row{grid-template-columns:1fr}
-  .stats{gap:26px}
-  .fc2{display:none}
+  .sec{padding:68px 0}
+  .services,.packages,.checks,.contacts .wrap,footer .cols{grid-template-columns:1fr}
+  .stats{gap:24px}
+  .hero-script{display:none}
+  .fc1{display:none}
+  .doc-photo{height:440px}
+  .card{padding:28px 22px}
 }
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
 <div class="topbar">
   <div class="wrap">
     <div class="l">
       <a href="tel:+77000000000">+7 (700) 000-00-00</a>
-      <span class="hide-m">Дс–Сн 08:00–20:00, Жс 09:00–15:00</span>
+      <span class="hide-m">Астана, Роза Бағланова к-сі, 4 · алдын ала жазылу арқылы</span>
     </div>
-    <div class="r">
-      <div class="lang"><a href="index.html">RU</a><a href="kz.html" class="on">KZ</a></div>
-    </div>
+    <div class="lang"><a href="index.html" >RU</a><a href="kz.html" class="on">KZ</a></div>
   </div>
 </div>
 
-<!-- HEADER -->
 <header class="nav">
   <div class="wrap">
     <a href="#" class="logo">
-      <span class="logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg>
-      </span>
-      <span><b>INVIVO</b><small>әйел денсаулығы клиникасы</small></span>
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M12 14c-4 0-6-3-6-7l3 2 3-4 3 4 3-2c0 4-2 7-6 7z"/><path d="M9 18c1.5 0 3 .5 3 1.5M15 18c-1.5 0-3 .5-3 1.5"/></svg></span>
+      <span><b>INVIVO</b><small>гинекология · Астана</small></span>
     </a>
     <nav class="menu" id="menu">
       <a href="#" class="on">Басты бет</a>
       <a href="#services">Қызметтер</a>
-      <a href="#doctors">Дәрігерлер</a>
-      <a href="#prices">Бағалар</a>
-      <a href="#articles">Мақалалар</a>
+      <a href="#programs">Check-up</a>
+      <a href="#doctor">Дәрігер</a>
+      <a href="#faq">Сұрақтар</a>
       <a href="#contacts">Байланыс</a>
     </nav>
     <a href="#book" class="btn btn-primary header-cta">Қабылдауға жазылу</a>
@@ -286,264 +236,207 @@ footer .about-f{margin:18px 0 20px;max-width:280px}
   </div>
 </header>
 
-<!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div>
-      <div class="pill"><i></i>Гинекология және әйел денсаулығы</div>
-      <h1>Әйел денсаулығына<br><em>әр кезеңде</em> қамқорлық</h1>
-      <p class="lead">Гинекологтың мұқият қабылдауы, нақты диагностика және заманауи емдеу әдістері — сізді тыңдайтын тыныш ортада.</p>
+    <div class="hero-text">
+      <div class="pill"><i></i>Әйел денсаулығы · Астана</div>
+      <h1>Әйел денсаулығына<br>қамқорлық — <em>біздің миссия</em></h1>
+      <p class="lead">«Бәрі бір жерде» check-up бағдарламалары: талдаулар, УДЗ және 2–3 күндік ем курсы. CO₂-лазер, плазмотерапия, гирудотерапия және дәрігердің авторлық әдістері.</p>
       <div class="cta">
         <a href="#book" class="btn btn-primary">Қабылдауға жазылу</a>
-        <a href="#services" class="btn btn-ghost">Біздің қызметтер →</a>
+        <a href="#programs" class="btn btn-ghost">Check-up бағдарламалары →</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>10+</b><span>жылдық тәжірибе</span></div>
-        <div class="stat"><b>15 000+</b><span>пациент</span></div>
-        <div class="stat"><b>20+</b><span>дәрігер</span></div>
+        <div class="stat"><b>6</b><span>check-up бағдарлама</span></div>
+        <div class="stat"><b>2–3 күн</b><span>ем курсы</span></div>
+        <div class="stat"><b>25 990 ₸-ден</b><span>бағдарлама бағасы</span></div>
       </div>
     </div>
     <div class="hero-visual">
-      <div class="arch">
-        <svg class="silhouette" viewBox="0 0 200 260" fill="#fff"><circle cx="100" cy="70" r="42"/><path d="M20 260c0-60 36-112 80-112s80 52 80 112z"/></svg>
-        <div class="photo-ph">дәрігердің / пациенттің суреті</div>
-      </div>
-      <div class="float-card fc1">
-        <span class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
-        <div><b>Онлайн жазылу</b><span>қабылдау бүгін-ақ</span></div>
-      </div>
-      <div class="float-card fc2">
-        <span class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span>
-        <div><b>Құпиялылық</b><span>сыпайы әрі мұқият</span></div>
-      </div>
+      <div class="arch"><img src="img/doctor-hero.jpg" alt="Айзада Жылгелдинова"></div>
+      <div class="float-card fc1"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><div><b>Талдау және УДЗ</b><span>бағдарламаға кіреді</span></div></div>
+      <div class="float-card fc2"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg></span><div><b>Сыйлық</b><span>Кегель тағы — 2 процедура</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
 <section class="sec" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow">Бағыттар</span><h2 style="margin-top:12px">Біздің қызметтер</h2></div>
-      <a href="#" class="link-arrow">Барлық қызметтер →</a>
+      <div><span class="eyebrow">Бағыттар</span><h2>Нені емдейміз</h2></div>
+      <p>Диагностика мен ем бір жерде — әр клиниканы аралаудың қажеті жоқ.</p>
     </div>
     <div class="services">
-      <a href="#" class="svc">
-        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg></span>
-        <h3>Гинеколог қабылдауы</h3>
-        <p>Кеңес, тексеру, профилактикалық чек-ап, контрацепцияны таңдау.</p>
-        <span class="more">Толығырақ →</span>
-      </a>
-      <a href="#" class="svc">
-        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.5"/></svg></span>
-        <h3>УДЗ-диагностика</h3>
-        <p>Кіші жамбас ағзаларының, сүт бездерінің, қалқанша безінің УДЗ, фолликулометрия.</p>
-        <span class="more">Толығырақ →</span>
-      </a>
-      <a href="#" class="svc">
-        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M8 21v-5a4 4 0 0 1 4-4 4 4 0 0 1 4 5.5V21"/><circle cx="13.5" cy="16" r="2.5"/></svg></span>
-        <h3>Жүктілікті бақылау</h3>
-        <p>Алғашқы апталардан босануға дейін бақылау, бағдарлама бойынша скринингтер мен талдаулар.</p>
-        <span class="more">Толығырақ →</span>
-      </a>
-      <a href="#" class="svc">
-        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/><circle cx="12" cy="12" r="2.5"/></svg></span>
-        <h3>Лазерлік гинекология</h3>
-        <p>CO₂-лазер: интимдік жасарту, тарылту, зәр ұстамауды емдеу.</p>
-        <span class="more">Толығырақ →</span>
-      </a>
-      <a href="#" class="svc">
-        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></span>
-        <h3>Плазмотерапия</h3>
-        <p>Шырышты қабатты қалпына келтіру, құрғақтықты және созылмалы қабынуларды емдеу.</p>
-        <span class="more">Толығырақ →</span>
-      </a>
-      <a href="#" class="svc">
-        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
-        <h3>Талдаулар</h3>
-        <p>Жағындылар, инфекцияларға ПТР, гормондар, онкоцитология — нәтижелері онлайн.</p>
-        <span class="more">Толығырақ →</span>
-      </a>
+      <div class="svc"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg></span><h3>Гинеколог қабылдауы</h3><p>Кеңес, тексеру, тазалық дәрежесіне жағынды, ем жоспары.</p></div>
+      <div class="svc"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/><circle cx="12" cy="12" r="2.5"/></svg></span><h3>CO₂-лазер</h3><p>Тарылту және жасарту, эрозияны, зәр ұстамауды, жатыр түсуін емдеу.</p></div>
+      <div class="svc"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></span><h3>Плазмотерапия</h3><p>Шырышты қабатты қалпына келтіру, қабынуды емдеу, плазмолифтинг.</p></div>
+      <div class="svc"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/></svg></span><h3>Гирудотерапия (сүлік)</h3><p>3 процедуралық курс — гинекологияда және жалпы сауықтыру үшін.</p></div>
+      <div class="svc"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M7 13a5 5 0 0 1 10 0"/></svg></span><h3>УДЗ</h3><p>Кіші жамбас ағзалары мен қалқанша безі.</p></div>
+      <div class="svc"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><h3>Талдаулар</h3><p>ПАП-тест (сұйық цитология), ЖЖБИ, ЖҚТ, ферритин, D3, B12, ТТГ.</p></div>
+      <div class="svc"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M5 11a7 7 0 0 1 14 0v3H5z"/><path d="M8 14v4M16 14v4M6 18h12"/></svg></span><h3>Кегель тағы</h3><p>Жамбас түбі бұлшықеттерін жаттығусыз әрі ауырсынусыз нығайту.</p></div>
+      <div class="svc"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><h3>Жүктілікті жоспарлау</h3><p>Тексеру және ағзаны жүктілікке дайындау.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section class="sec about">
-  <div class="wrap">
-    <div class="about-img">
-      <div class="ph-label">клиника интерьерінің суреті</div>
-      <div class="badge"><b>12</b><span>INVIVO желісіндегі клиника</span></div>
-    </div>
-    <div>
-      <span class="eyebrow">Клиника туралы</span>
-      <h2>Әйел өзін тыныш сезінетін орын</h2>
-      <p>INVIVO — әйел денсаулығы клиникаларының желісі. Біз дәлелді медицинаны, заманауи жабдықты және сыпайы көзқарасты біріктіреміз: әр пациент тексеру мен емдеудің түсінікті жоспарын алады.</p>
-      <ul class="checks">
-        <li>7 жылдан астам тәжірибелі дәрігерлер</li>
-        <li>Сарапшы деңгейлі УДЗ-жабдық</li>
-        <li>Желінің бірыңғай хаттамалары</li>
-        <li>Талдаулар келген күні</li>
-        <li>Толық құпиялылық</li>
-        <li>Қазақ және орыс тілдерінде қабылдау</li>
-      </ul>
-      <a href="#" class="btn btn-primary">Біз туралы толығырақ →</a>
-    </div>
-  </div>
-</section>
-
-<!-- DOCTORS -->
-<section class="sec" id="doctors">
+<section class="sec progs" id="programs">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="eyebrow">Команда</span><h2 style="margin-top:12px">Біздің дәрігерлер</h2></div>
-      <a href="#" class="link-arrow">Барлық дәрігерлер →</a>
+      <div><span class="eyebrow">Бағдарламалар</span><h2>Check-up бағдарламалары</h2></div>
+      <p>Талдаулар, УДЗ және ем курсы — бір бағдарламада, бір бағамен.</p>
     </div>
-    <div class="doctors">
-      <div class="doc"><div class="ph"><span class="exp">Өтілі 15 жыл</span><span class="ini">АА</span></div><div class="info"><h3>Аты-жөні</h3><div class="role">Акушер-гинеколог, м.ғ.к.</div><a href="#book" class="btn btn-ghost">Жазылу</a></div></div>
-      <div class="doc"><div class="ph"><span class="exp">Өтілі 11 жыл</span><span class="ini">ББ</span></div><div class="info"><h3>Аты-жөні</h3><div class="role">Гинеколог-эндокринолог</div><a href="#book" class="btn btn-ghost">Жазылу</a></div></div>
-      <div class="doc"><div class="ph"><span class="exp">Өтілі 9 жыл</span><span class="ini">ВВ</span></div><div class="info"><h3>Аты-жөні</h3><div class="role">УДЗ-диагностика дәрігері</div><a href="#book" class="btn btn-ghost">Жазылу</a></div></div>
-      <div class="doc"><div class="ph"><span class="exp">Өтілі 8 жыл</span><span class="ini">ГГ</span></div><div class="info"><h3>Аты-жөні</h3><div class="role">Гинеколог, лазерлік терапия</div><a href="#book" class="btn btn-ghost">Жазылу</a></div></div>
+    <div class="packages">
+      <div class="pk">
+        
+        <div class="pk-kicker">Check-up</div>
+        <h3>«Денсаулық»</h3>
+        <p class="pk-sub">Әйел денсаулығының кешенді диагностикасы</p>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Диагностика</span><p>ЖҚТ, ферритин, D3, B12 · Кіші жамбас УДЗ</p></div>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>3 күн ем</span><p>«Золушка» және мультивитамин тамшылары, D3 бұлшықетке</p></div>
+        
+        <div class="pk-foot"><div class="price">58 990 <small>₸</small></div><a href="#book" class="btn btn-ghost" data-prog="«Денсаулық»">Жазылу</a></div>
+      </div>
+      <div class="pk hot">
+        <span class="tag">Танымал</span>
+        <div class="pk-kicker">Check-up</div>
+        <h3>«CO₂ тарылту — жасарту»</h3>
+        <p class="pk-sub">Әйел денсаулығы мен өзіне сенімділік үшін</p>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Диагностика</span><p>ЖЖБИ талдауы (4 түрі) · Кіші жамбас УДЗ</p></div>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>2 күн ем</span><p>CO₂-лазер + плазмотерапия, кейін плазмотерапия. Жатыр түсуін, зәр ұстамауды, циститті емдеу</p></div>
+        <div class="pk-gift"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg>Сыйлық: Кегель тағы, 2 процедура</div>
+        <div class="pk-foot"><div class="price">75 130 <small>₸</small></div><a href="#book" class="btn btn-primary" data-prog="«CO₂ тарылту — жасарту»">Жазылу</a></div>
+      </div>
+      <div class="pk">
+        
+        <div class="pk-kicker">Check-up</div>
+        <h3>«Эрозияны емдеу»</h3>
+        <p class="pk-sub">Өзіңе қамқорлық — ең дұрыс шешім</p>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Диагностика</span><p>Сұйық цитология әдісімен ПАП-тест · Кіші жамбас УДЗ</p></div>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>2 күн ем</span><p>Эрозияны CO₂-мен емдеу + плазмотерапия, кейін плазмотерапия</p></div>
+        
+        <div class="pk-foot"><div class="price">55 990 <small>₸</small></div><a href="#book" class="btn btn-ghost" data-prog="«Эрозияны емдеу»">Жазылу</a></div>
+      </div>
+      <div class="pk">
+        
+        <div class="pk-kicker">Check-up</div>
+        <h3>«Жүктілікті жоспарлау»</h3>
+        <p class="pk-sub">Денсаулық пен бақытты болашаққа қамқорлық</p>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Диагностика</span><p>ЖҚТ, ферритин, D3, B12</p></div>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>3 күн ем</span><p>Гирудотерапия + плазма + дәрігердің авторлық әдісі</p></div>
+        
+        <div class="pk-foot"><div class="price">96 880 <small>₸</small></div><a href="#book" class="btn btn-ghost" data-prog="«Жүктілікті жоспарлау»">Жазылу</a></div>
+      </div>
+      <div class="pk">
+        
+        <div class="pk-kicker">Check-up</div>
+        <h3>«Қабынуды емдеу»</h3>
+        <p class="pk-sub">Кешенді ем және қалпына келтіру</p>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Диагностика</span><p>Талдау · тазалық дәрежесіне жағынды · Кіші жамбас УДЗ</p></div>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>3 күн ем</span><p>Плазмотерапия + авторлық әдіс, плазма + гирудотерапия, плазмолифтинг</p></div>
+        <div class="pk-gift"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg>Сыйлық: Кегель тағы, 2 процедура</div>
+        <div class="pk-foot"><div class="price">63 990 <small>₸</small></div><a href="#book" class="btn btn-ghost" data-prog="«Қабынуды емдеу»">Жазылу</a></div>
+      </div>
+      <div class="pk">
+        
+        <div class="pk-kicker">Check-up</div>
+        <h3>«Қалқанша без»</h3>
+        <p class="pk-sub">Денсаулықты, қуат пен сұлулықты сақтаңыз</p>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Диагностика</span><p>ТТГ · Қалқанша без УДЗ</p></div>
+        <div class="pk-row"><span class="pk-lbl"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>3 күн ем</span><p>Гирудотерапия — 3 процедура</p></div>
+        
+        <div class="pk-foot"><div class="price">25 990 <small>₸</small></div><a href="#book" class="btn btn-ghost" data-prog="«Қалқанша без»">Жазылу</a></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- TRIO -->
-<div class="wrap trio">
-  <div class="tile t1">
-    <div><h3>Бір келгенде толық чек-ап</h3><p>Тексеру, УДЗ және талдаулар 1,5 сағатта — қайта келудің қажеті жоқ.</p></div>
-    <a href="#prices" class="link-arrow">Бағдарламаларды көру →</a>
+<section class="sec doctor" id="doctor">
+  <div class="wrap">
+    <div class="doc-photo">
+      <div class="frame"><img src="img/doctor-2.jpg" alt="Айзада Жылгелдинова"></div>
+      <div class="badge"><div class="script">Сізге қамқорлық — біздің миссия</div></div>
+    </div>
+    <div>
+      <span class="eyebrow">Сіздің дәрігеріңіз</span>
+      <h2>Айзада Жылгелдинова</h2>
+      <div class="role">Акушер-гинеколог</div>
+      <p class="bio">Емді әр пациентке жеке таңдаймын және әр қадамды түсіндіремін. Бағдарламаларда CO₂-лазер, плазмотерапия, гирудотерапия және өз әдістерімді қолданамын — нәтиже қысқа курстан кейін-ақ байқалады.</p>
+      <ul class="checks">
+        <li>Жеке көзқарас</li><li>Авторлық әдістер</li><li>Диагностика мен ем бір жерде</li><li>Қазақ және орыс тілдерінде қабылдау</li><li>Толық құпиялылық</li><li>Жайлы ем</li>
+      </ul>
+      <div class="doc-cta">
+        <a href="#book" class="btn btn-primary">Қабылдауға жазылу</a>
+        <a href="https://instagram.com/dr.aizada_zhylgeldinovna" target="_blank" rel="noopener" class="btn btn-ghost">Дәрігердің Instagram-ы →</a>
+      </div>
+    </div>
   </div>
-  <div class="tile t2">
-    <div><h3>Дәрігерге сұрақ</h3><p>Жұмыс уақытында WhatsApp-та 15 минут ішінде жауап береміз.</p></div>
-    <a href="https://wa.me/77000000000" class="phone">+7 700 000 00 00</a>
-  </div>
-  <div class="tile t3">
-    <div><h3>Нәтижелер онлайн</h3><p>Талдаулар мен қорытындылар — жеке кабинетте және поштада.</p></div>
-    <a href="#" class="link-arrow">Жеке кабинет →</a>
-  </div>
-</div>
+</section>
 
-<!-- BOOKING + PRICES -->
-<section class="sec book-sec" id="prices">
+<section class="sec book-sec">
   <div class="wrap book-grid">
     <div class="card" id="book">
       <h2>Қабылдауға жазылу</h2>
-      <p class="sub">Әкімші 10 минут ішінде қайта қоңырау шалады</p>
-      <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Өтінім жіберілді ✓'">
-        <div class="field"><input placeholder="Атыңыз" required></div>
-        <div class="field"><input type="tel" placeholder="+7 (___) ___-__-__" required></div>
-        <div class="row">
-          <div class="field"><select><option>Қала</option><option>Астана</option><option>Алматы</option><option>Шымкент</option></select></div>
-          <div class="field"><select><option>Қызмет</option><option>Гинеколог қабылдауы</option><option>УДЗ</option><option>Жүктілікті бақылау</option><option>CO₂-лазер</option><option>Талдаулар</option></select></div>
-        </div>
-        <div class="field"><textarea placeholder="Пікір (міндетті емес)"></textarea></div>
-        <button class="btn btn-rose">Жазылу</button>
+      <p class="sub">Нөміріңізді қалдырыңыз — әкімші қоңырау шалып, ыңғайлы уақытты таңдайды.</p>
+      <form id="bookForm">
+        <div class="field"><input name="name" placeholder="Атыңыз" required></div>
+        <div class="field"><input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div>
+        <div class="field"><select name="prog" id="progSel"><option value="">Бағдарлама немесе қызмет</option><option>Гинеколог кеңесі</option><option>Check-up «Денсаулық»</option><option>Check-up «CO₂ тарылту — жасарту»</option><option>Check-up «Эрозияны емдеу»</option><option>Check-up «Жүктілікті жоспарлау»</option><option>Check-up «Қабынуды емдеу»</option><option>Check-up «Қалқанша без»</option><option>Басқа</option></select></div>
+        <div class="field"><textarea name="msg" placeholder="Пікір (міндетті емес)"></textarea></div>
+        <button class="btn btn-primary">Жазылу</button>
         <p class="note">Батырманы басу арқылы құпиялылық саясатымен келісесіз</p>
       </form>
+      <a class="wa" href="https://wa.me/77000000000" target="_blank" rel="noopener">немесе WhatsApp-қа жазыңыз →</a>
     </div>
-    <div>
-      <div class="pk-title"><div><span class="eyebrow">Бағдарламалар</span><h2 style="margin-top:10px">Чек-ап бағдарламалары</h2></div></div>
-      <div class="packages">
-        <div class="pk">
-          <h3>Негізгі тексеру</h3>
-          <div class="price">15 000 <small>₸</small></div>
-          <ul><li>Гинеколог кеңесі</li><li>Креслода тексеру</li><li>Флораға жағынды</li><li>Ұсыныстар</li></ul>
-          <a href="#book" class="btn btn-ghost">Жазылу</a>
-        </div>
-        <div class="pk hot">
-          <span class="tag">Танымал</span>
-          <h3>Әйелдер чек-апы</h3>
-          <div class="price">35 000 <small>₸</small></div>
-          <ul><li>Гинеколог кеңесі</li><li>Кіші жамбас УДЗ</li><li>Онкоцитология</li><li>Инфекцияларға ПТР</li><li>Дәрігер қорытындысы</li></ul>
-          <a href="#book" class="btn btn-primary">Жазылу</a>
-        </div>
-        <div class="pk">
-          <h3>Кеңейтілген чек-ап</h3>
-          <div class="price">59 000 <small>₸</small></div>
-          <ul><li>«Әйелдер чек-апы» толығымен</li><li>Сүт бездерінің УДЗ</li><li>Гормондық панель</li><li>Кольпоскопия</li></ul>
-          <a href="#book" class="btn btn-ghost">Жазылу</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- REVIEWS / ARTICLES / FAQ -->
-<section class="sec" id="articles">
-  <div class="wrap three">
-    <div>
-      <h3 class="h">Пікірлер</h3>
-      <div class="review">
-        <div class="q">“</div>
-        <p>Көп жылдан бері алғаш рет гинекологқа баруға қорықпадым. Бәрін сабырлы әрі егжей-тегжейлі түсіндірді.</p>
-        <div class="who"><span class="av">А</span><div><b>Айгерим</b><div class="stars">★★★★★</div></div></div>
-        <div class="dots"><i></i><i></i><i></i></div>
-      </div>
-    </div>
-    <div>
-      <h3 class="h">Мақалалар <a href="#" class="link-arrow">Барлық мақалалар →</a></h3>
-      <div class="articles">
-        <a href="#" class="art"><div class="im"></div><h4>Гинекологқа қаншалықты жиі бару керек</h4><span>12 желтоқсан 2026</span></a>
-        <a href="#" class="art"><div class="im"></div><h4>Құрғақтық: себептері және заманауи емі</h4><span>5 желтоқсан 2026</span></a>
-        <a href="#" class="art"><div class="im"></div><h4>Жүктілікке дайындық: чек-парақ</h4><span>28 қараша 2026</span></a>
-      </div>
-    </div>
-    <div class="faq">
-      <h3 class="h">Жиі қойылатын сұрақтар</h3>
+    <div class="faq" id="faq">
+      <h2>Жиі қойылатын сұрақтар</h2>
+      <details open><summary>Check-up бағдарламасына не кіреді?</summary><p>Талдаулар, УДЗ, дәрігер кеңесі және 2–3 күндік ем курсы. Әр бағдарламаның құрамы жоғарыдағы карточкада көрсетілген.</p></details>
       <details><summary>Қабылдауға қалай дайындалу керек?</summary><p>2 күн бұрын жыныстық қатынас пен жергілікті құралдарды қолданбаңыз. Ең қолайлы кезең — циклдің 5–12 күні.</p></details>
-      <details><summary>Етеккір кезінде келуге бола ма?</summary><p>Кеңес алу үшін — иә. Тексеру мен жағынды үшін келуді кейінге қалдырған дұрыс.</p></details>
-      <details><summary>Талдау нәтижесін қанша күту керек?</summary><p>Талдаулардың көбі — 1–3 жұмыс күні, нәтижелер онлайн келеді.</p></details>
-      <details><summary>Қазақ тілінде қабылдау бар ма?</summary><p>Иә, барлық дәрігерлер қазақ және орыс тілдерінде қабылдайды.</p></details>
+      <details><summary>Етеккір кезінде келуге бола ма?</summary><p>Кеңес алу үшін — иә. Тексеру, жағынды және процедуралар үшін келуді кейінге қалдырған дұрыс.</p></details>
+      <details><summary>CO₂-лазермен емдеу ауырта ма?</summary><p>Процедура амбулаторлық жүргізіледі, әдетте тек жеңіл жылу сезіледі. Алдымен дәрігер тексереді.</p></details>
+      <details><summary>Қарсы көрсетілімдері бар ма?</summary><p>Иә, сондықтан кез келген ем кеңес пен диагностикадан басталады.</p></details>
     </div>
   </div>
 </section>
 
-<!-- CITIES -->
-<section class="wrap" style="padding-bottom:96px;text-align:center">
-  <span class="eyebrow" style="justify-content:center">Біз осы қалаларда</span>
-  <div class="cities" style="margin-top:16px"><span>Астана</span><span>Алматы</span><span>Шымкент</span><span>Қарағанды</span><span>Ақтөбе</span><span>Атырау</span></div>
-</section>
-
-<!-- CONTACTS -->
 <section class="contacts" id="contacts">
   <div class="wrap">
-    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>Мекенжай</b><span>Астана қ., Үлгі к-сі, 1</span></div></div>
-    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Телефон</b><span>+7 (700) 000-00-00</span></div></div>
-    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>Пошта</b><span>info@invivo.kz</span></div></div>
-    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Жұмыс уақыты</b><span>Дс–Сн 08:00–20:00</span><span>Жс 09:00–15:00</span></div></div>
+    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>Мекенжай</b><span>Астана қ., Роза Бағланова к-сі, 4</span></div></div>
+    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Телефон / WhatsApp</b><span>+7 (700) 000-00-00</span></div></div>
+    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Жұмыс уақыты</b><span>Алдын ала жазылу арқылы</span></div></div>
+    <a class="btn btn-ghost" href="https://2gis.kz/astana/search/%D0%A0%D0%BE%D0%B7%D1%8B%20%D0%91%D0%B0%D0%B3%D0%BB%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%D0%B9%204" target="_blank" rel="noopener">Бағыт құру →</a>
   </div>
 </section>
 
-<!-- NEWSLETTER -->
-<section class="news">
-  <div class="wrap">
-    <div><h3>Әйел денсаулығы туралы кеңестер</h3><p>Айына бір рет — пайдалы мақалалар мен клиника акциялары</p></div>
-    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Дайын ✓'"><input type="email" placeholder="E-mail поштаңыз" required><button class="btn btn-primary">Жазылу</button></form>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
   <div class="wrap">
     <div class="cols">
       <div>
-        <a href="#" class="logo"><span class="logo-mark" style="background:var(--rose)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></span><span><b>INVIVO</b></span></a>
-        <p class="about-f">Әйел денсаулығы клиникаларының желісі. Мұқият, нақты, құпия.</p>
-        <div class="soc">
-          <a href="#" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
-          <a href="#" aria-label="WhatsApp"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a>
-          <a href="#" aria-label="Telegram"><svg class="ic" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></a>
-        </div>
+        <a href="#" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M12 14c-4 0-6-3-6-7l3 2 3-4 3 4 3-2c0 4-2 7-6 7z"/><path d="M9 18c1.5 0 3 .5 3 1.5M15 18c-1.5 0-3 .5-3 1.5"/></svg></span><span><b>INVIVO</b><small>гинекология · Астана</small></span></a>
+        <p class="about-f">Астанадағы гинекология және әйел денсаулығы. Мұқият, нақты, құпия.</p>
       </div>
-      <div><h5>Клиника</h5><ul><li><a href="#">Біз туралы</a></li><li><a href="#doctors">Дәрігерлер</a></li><li><a href="#prices">Бағалар</a></li><li><a href="#articles">Мақалалар</a></li><li><a href="#contacts">Байланыс</a></li></ul></div>
-      <div><h5>Қызметтер</h5><ul><li><a href="#">Гинеколог қабылдауы</a></li><li><a href="#">УДЗ</a></li><li><a href="#">Жүктілік</a></li><li><a href="#">CO₂-лазер</a></li><li><a href="#">Талдаулар</a></li></ul></div>
-      <div><h5>Пациенттерге</h5><ul><li><a href="#">Дайындық</a></li><li><a href="#">Сұрақтар</a></li><li><a href="#">Құпиялылық саясаты</a></li></ul></div>
-      <div><h5>Байланыс</h5><ul><li>Астана қ., Үлгі к-сі, 1</li><li>+7 (700) 000-00-00</li><li>info@invivo.kz</li></ul></div>
+      <div><h5>Қызметтер</h5><ul><li><a href="#services">Гинеколог қабылдауы</a></li><li><a href="#services">CO₂-лазер</a></li><li><a href="#services">Плазмотерапия</a></li><li><a href="#services">Гирудотерапия (сүлік)</a></li></ul></div>
+      <div><h5>Check-up</h5><ul><li><a href="#programs">«Денсаулық»</a></li><li><a href="#programs">«Эрозияны емдеу»</a></li><li><a href="#programs">«Жүктілікті жоспарлау»</a></li><li><a href="#programs">«Қалқанша без»</a></li></ul></div>
+      <div><h5>Байланыс</h5><ul><li>Астана қ., Роза Бағланова к-сі, 4</li><li>+7 (700) 000-00-00</li><li><a href="https://instagram.com/dr.aizada_zhylgeldinovna" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     </div>
     <div class="copy"><span>© 2026 INVIVO. Барлық құқықтар қорғалған.</span><span>Қарсы көрсетілімдері бар. Маманның кеңесі қажет.</span></div>
   </div>
 </footer>
 
+<script>
+// Кнопка «Записаться» в карточке программы подставляет программу в форму
+document.querySelectorAll('[data-prog]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var sel=document.getElementById('progSel'),want='Check-up '+b.dataset.prog;
+    for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===want){sel.selectedIndex=i;}}
+  });
+});
+// Отправка заявки в WhatsApp (номер заменить на реальный)
+document.getElementById('bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target.elements,t=[f['name'].value,f['phone'].value,f['prog'].value,f['msg'].value].filter(Boolean).join('\n');
+  window.open('https://wa.me/77000000000?text='+encodeURIComponent(t),'_blank');
+  e.target.querySelector('button').textContent='Өтінім жіберілді ✓';
+});
+</script>
 </body>
 </html>

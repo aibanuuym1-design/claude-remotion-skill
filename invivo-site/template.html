@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Mulish:wght@400;500;600;700&family=Bad+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#7B2340;      /* фирменный бордовый */
+  --wine-d:#5E1830;
+  --rose:#B8566F;      /* акцент */
+  --blush:#F8EAEE;     /* нежно-розовый фон */
+  --blush-2:#F2DCE3;
+  --ivory:#FDF9F9;
+  --ink:#3A1A26;
+  --ink2:#644853;
+  --muted:#8C727C;
+  --line:#EFDCE2;
+  --r:20px;
+  --shadow:0 14px 40px rgba(123,35,64,.08);
+  --serif:'Prata',Georgia,serif;
+  --sans:'Mulish',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --script:'Bad Script',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1200px,92%);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.2;color:var(--ink)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:700}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--rose)}
+.sec{padding:100px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head h2{margin-top:12px}
+.sec-head p{color:var(--muted);max-width:440px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.2s;font-family:var(--sans)}
+.btn-primary{background:var(--wine);color:#fff}
+.btn-primary:hover{background:var(--wine-d)}
+.btn-ghost{border-color:var(--line);background:#fff;color:var(--wine)}
+.btn-ghost:hover{border-color:var(--wine)}
+svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.topbar{background:var(--wine-d);color:rgba(255,255,255,.85);font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
+.topbar .l{display:flex;gap:26px}
+.topbar a:hover{color:#fff}
+.lang{display:flex;gap:2px;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:2px}
+.lang a{color:rgba(255,255,255,.75);font-size:12px;padding:2px 11px;border-radius:99px}
+.lang a.on{background:#fff;color:var(--wine)}
+
+/* header */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--wine)}
+.logo-mark{width:44px;height:44px;border-radius:50%;border:1px solid var(--blush-2);display:grid;place-items:center;background:var(--blush)}
+.logo-mark svg{width:26px;height:26px}
+.logo b{font-family:var(--serif);font-weight:400;font-size:25px;letter-spacing:.16em;display:block;line-height:1;color:var(--wine)}
+.logo small{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+nav.menu{display:flex;gap:32px;font-size:15px;font-weight:500}
+nav.menu a{color:var(--ink2);position:relative}
+nav.menu a:hover,nav.menu a.on{color:var(--wine)}
+nav.menu a.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:var(--wine)}
+.burger{display:none;background:none;border:0;cursor:pointer;color:var(--wine)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--blush) 0%,var(--ivory) 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:620px;padding:56px 0 0}
+.hero-text{padding-bottom:56px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:13px;color:var(--wine);margin-bottom:26px;font-weight:600}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--rose);display:block}
+.hero h1{font-size:clamp(38px,4.8vw,62px);margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--wine)}
+.hero p.lead{font-size:18px;color:var(--ink2);max-width:500px;margin-bottom:34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px}
+.stats{display:flex;gap:40px;flex-wrap:wrap}
+.stat b{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--wine);display:block;line-height:1.15}
+.stat span{font-size:14px;color:var(--muted)}
+.hero-visual{position:relative;align-self:end;height:580px}
+.arch{position:absolute;right:0;bottom:0;width:84%;height:100%;border-radius:300px 300px 0 0;overflow:hidden;background:var(--blush-2)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.script{font-family:var(--script);color:var(--wine);font-size:24px;line-height:1.25}
+.hero-script{position:absolute;left:0;top:40px;transform:rotate(-6deg);max-width:200px}
+.float-card{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px 18px;display:flex;gap:12px;align-items:center;font-size:14px}
+.float-card .fi{width:42px;height:42px;border-radius:12px;background:var(--blush);color:var(--wine);display:grid;place-items:center;flex:none}
+.float-card b{display:block;font-weight:700}
+.float-card span{color:var(--muted);font-size:13px}
+.fc1{left:-10px;top:250px}
+.fc2{right:-16px;bottom:60px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;background:#fff;transition:.25s}
+.svc:hover{border-color:transparent;box-shadow:var(--shadow);transform:translateY(-3px)}
+.svc .ico{width:54px;height:54px;border-radius:50%;background:var(--blush);color:var(--wine);display:grid;place-items:center;margin-bottom:20px}
+.svc .ico svg{width:26px;height:26px}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:14.5px}
+
+/* programs */
+.progs{background:var(--ivory)}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pk{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 28px 28px;position:relative;display:flex;flex-direction:column}
+.pk.hot{border:1.5px solid var(--wine);box-shadow:var(--shadow)}
+.pk .tag{position:absolute;top:-13px;left:28px;background:var(--wine);color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:99px;font-weight:700}
+.pk-kicker{font-family:var(--script);color:var(--rose);font-size:22px;line-height:1}
+.pk h3{font-size:23px;margin:6px 0 6px}
+.pk-sub{font-size:14px;color:var(--muted);margin-bottom:20px}
+.pk-row{border-top:1px solid var(--line);padding:14px 0}
+.pk-lbl{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine);font-weight:700;margin-bottom:6px}
+.pk-lbl svg{width:17px;height:17px}
+.pk-row p{font-size:14.5px;color:var(--ink2)}
+.pk-gift{display:flex;gap:10px;align-items:center;background:var(--blush);color:var(--wine);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;margin-top:4px}
+.pk-gift svg{width:19px;height:19px}
+.pk-foot{margin-top:auto;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-family:var(--serif);font-size:30px;color:var(--wine);white-space:nowrap}
+.price small{font-size:18px}
+.pk-foot .btn{padding:11px 22px;font-size:14px}
+
+/* doctor */
+.doctor .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center}
+.doc-photo{position:relative;height:560px}
+.doc-photo .frame{position:absolute;inset:0 40px 0 0;border-radius:200px 200px 24px 24px;overflow:hidden;background:var(--blush-2)}
+.doc-photo img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.doc-photo .badge{position:absolute;right:0;bottom:40px;background:#fff;border-radius:18px;padding:16px 22px;box-shadow:var(--shadow)}
+.doc-photo .badge .script{font-size:21px}
+.doctor h2{margin:12px 0 4px}
+.doctor .role{color:var(--rose);font-weight:600;margin-bottom:22px}
+.doctor p.bio{color:var(--ink2);margin-bottom:28px;font-size:17px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-bottom:34px;list-style:none}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B2340' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.doc-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+/* booking + faq */
+.book-sec{background:var(--blush)}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.card{background:#fff;border-radius:24px;padding:40px;box-shadow:var(--shadow)}
+.card h2{font-size:32px;margin-bottom:8px}
+.card .sub{color:var(--muted);font-size:15px;margin-bottom:26px}
+.field{margin-bottom:12px}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--ivory);color:var(--ink);outline:none;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rose);background:#fff}
+.field textarea{min-height:90px;resize:vertical}
+form .btn{width:100%;margin-top:4px}
+.note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.wa{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--wine);font-weight:600}
+.faq h2{font-size:32px;margin-bottom:22px}
+.faq details{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff}
+.faq summary{list-style:none;cursor:pointer;padding:18px 20px;font-size:15.5px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--wine);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 20px 18px;font-size:14.5px;color:var(--muted)}
+
+/* contacts */
+.contacts .wrap{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:28px;padding:44px 0;align-items:center}
+.ct{display:flex;gap:14px}
+.ct .ci{width:46px;height:46px;border-radius:50%;background:var(--blush);color:var(--wine);display:grid;place-items:center;flex:none}
+.ct b{display:block;font-weight:700;margin-bottom:2px}
+.ct span{font-size:14.5px;color:var(--ink2);display:block}
+
+footer{background:var(--wine-d);color:rgba(255,255,255,.75);font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:32px;padding:60px 0 40px}
+footer h5{color:#fff;font-size:15px;font-weight:700;margin-bottom:16px}
+footer ul{list-style:none}
+footer li{margin-bottom:9px}
+footer a:hover{color:#fff}
+footer .logo,footer .logo b{color:#fff}
+footer .logo-mark{background:transparent;border-color:rgba(255,255,255,.3)}
+footer .logo small{color:rgba(255,255,255,.6)}
+footer .about-f{margin:18px 0 20px;max-width:290px}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding:22px 0;display:flex;justify-content:space-between;font-size:13px;opacity:.75;flex-wrap:wrap;gap:10px}
+
+@media (max-width:1024px){
+  nav.menu{display:none}
+  .burger{display:block}
+  nav.menu.open{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:#fff;padding:20px 4%;border-bottom:1px solid var(--line);gap:16px}
+  .hero .wrap,.doctor .wrap,.book-grid{grid-template-columns:1fr}
+  .hero-visual{height:480px}
+  .services{grid-template-columns:1fr 1fr}
+  .packages{grid-template-columns:1fr 1fr}
+  .contacts .wrap{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .header-cta{display:none}
+}
+@media (max-width:640px){
+  .topbar .l span.hide-m{display:none}
+  .sec{padding:68px 0}
+  .services,.packages,.checks,.contacts .wrap,footer .cols{grid-template-columns:1fr}
+  .stats{gap:24px}
+  .hero-script{display:none}
+  .fc1{display:none}
+  .doc-photo{height:440px}
+  .card{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="l">
+      <a href="tel:+77000000000">+7 (700) 000-00-00</a>
+      <span class="hide-m">{{addr_short}} · {{hours}}</span>
+    </div>
+    <div class="lang"><a href="index.html" {{ru_on}}>RU</a><a href="kz.html" {{kz_on}}>KZ</a></div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="logo">
+      <span class="logo-mark">%LOGO%</span>
+      <span><b>INVIVO</b><small>{{tagline}}</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#" class="on">{{n_home}}</a>
+      <a href="#services">{{n_serv}}</a>
+      <a href="#programs">{{n_prog}}</a>
+      <a href="#doctor">{{n_doc}}</a>
+      <a href="#faq">{{n_faq}}</a>
+      <a href="#contacts">{{n_cont}}</a>
+    </nav>
+    <a href="#book" class="btn btn-primary header-cta">{{book_long}}</a>
+    <button class="burger" aria-label="{{menu}}" onclick="document.getElementById('menu').classList.toggle('open')">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="pill"><i></i>{{pill}}</div>
+      <h1>{{h1}}</h1>
+      <p class="lead">{{lead}}</p>
+      <div class="cta">
+        <a href="#book" class="btn btn-primary">{{book_long}}</a>
+        <a href="#programs" class="btn btn-ghost">{{see_prog}} →</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>{{s1}}</b><span>{{s1t}}</span></div>
+        <div class="stat"><b>{{s2}}</b><span>{{s2t}}</span></div>
+        <div class="stat"><b>{{s3}}</b><span>{{s3t}}</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="arch"><img src="img/doctor-hero.jpg" alt="{{doc_name}}"></div>
+      <div class="float-card fc1"><span class="fi">%IC_CAL%</span><div><b>{{fc1}}</b><span>{{fc1s}}</span></div></div>
+      <div class="float-card fc2"><span class="fi">%IC_GIFT%</span><div><b>{{fc2}}</b><span>{{fc2s}}</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">{{serv_eye}}</span><h2>{{serv_h}}</h2></div>
+      <p>{{serv_p}}</p>
+    </div>
+    <div class="services">
+%SERVICES%
+    </div>
+  </div>
+</section>
+
+<section class="sec progs" id="programs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">{{prog_eye}}</span><h2>{{prog_h}}</h2></div>
+      <p>{{prog_p}}</p>
+    </div>
+    <div class="packages">
+%PROGRAMS%
+    </div>
+  </div>
+</section>
+
+<section class="sec doctor" id="doctor">
+  <div class="wrap">
+    <div class="doc-photo">
+      <div class="frame"><img src="img/doctor-2.jpg" alt="{{doc_name}}"></div>
+      <div class="badge"><div class="script">{{quote}}</div></div>
+    </div>
+    <div>
+      <span class="eyebrow">{{doc_eye}}</span>
+      <h2>{{doc_name}}</h2>
+      <div class="role">{{doc_role}}</div>
+      <p class="bio">{{doc_p}}</p>
+      <ul class="checks">
+        <li>{{c1}}</li><li>{{c2}}</li><li>{{c3}}</li><li>{{c4}}</li><li>{{c5}}</li><li>{{c6}}</li>
+      </ul>
+      <div class="doc-cta">
+        <a href="#book" class="btn btn-primary">{{book_long}}</a>
+        <a href="https://instagram.com/dr.aizada_zhylgeldinovna" target="_blank" rel="noopener" class="btn btn-ghost">{{insta}} →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec book-sec">
+  <div class="wrap book-grid">
+    <div class="card" id="book">
+      <h2>{{bk_h}}</h2>
+      <p class="sub">{{bk_p}}</p>
+      <form id="bookForm">
+        <div class="field"><input name="name" placeholder="{{f_name}}" required></div>
+        <div class="field"><input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></div>
+        <div class="field"><select name="prog" id="progSel"><option value="">{{f_prog}}</option><option>{{f_consult}}</option>%OPTS%<option>{{f_other}}</option></select></div>
+        <div class="field"><textarea name="msg" placeholder="{{f_comment}}"></textarea></div>
+        <button class="btn btn-primary">{{book}}</button>
+        <p class="note">{{f_note}}</p>
+      </form>
+      <a class="wa" href="https://wa.me/77000000000" target="_blank" rel="noopener">{{or_wa}} →</a>
+    </div>
+    <div class="faq" id="faq">
+      <h2>{{faq_h}}</h2>
+      <details open><summary>{{q1}}</summary><p>{{a1}}</p></details>
+      <details><summary>{{q2}}</summary><p>{{a2}}</p></details>
+      <details><summary>{{q3}}</summary><p>{{a3}}</p></details>
+      <details><summary>{{q4}}</summary><p>{{a4}}</p></details>
+      <details><summary>{{q5}}</summary><p>{{a5}}</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>{{ct_addr}}</b><span>{{ct_addr_v}}</span></div></div>
+    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>{{ct_tel}}</b><span>+7 (700) 000-00-00</span></div></div>
+    <div class="ct"><span class="ci"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>{{ct_hours}}</b><span>{{ct_hours_v}}</span></div></div>
+    <a class="btn btn-ghost" href="https://2gis.kz/astana/search/%D0%A0%D0%BE%D0%B7%D1%8B%20%D0%91%D0%B0%D0%B3%D0%BB%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%D0%B9%204" target="_blank" rel="noopener">{{route}} →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark">%LOGO%</span><span><b>INVIVO</b><small>{{tagline}}</small></span></a>
+        <p class="about-f">{{foot_p}}</p>
+      </div>
+      <div><h5>{{n_serv}}</h5><ul><li><a href="#services">{{sv1}}</a></li><li><a href="#services">{{sv2}}</a></li><li><a href="#services">{{sv3}}</a></li><li><a href="#services">{{sv4}}</a></li></ul></div>
+      <div><h5>{{n_prog}}</h5><ul><li><a href="#programs">{{p1}}</a></li><li><a href="#programs">{{p3}}</a></li><li><a href="#programs">{{p4}}</a></li><li><a href="#programs">{{p6}}</a></li></ul></div>
+      <div><h5>{{n_cont}}</h5><ul><li>{{ct_addr_v}}</li><li>+7 (700) 000-00-00</li><li><a href="https://instagram.com/dr.aizada_zhylgeldinovna" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 INVIVO. {{rights}}</span><span>{{contra}}</span></div>
+  </div>
+</footer>
+
+<script>
+// Кнопка «Записаться» в карточке программы подставляет программу в форму
+document.querySelectorAll('[data-prog]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var sel=document.getElementById('progSel'),want='Check-up '+b.dataset.prog;
+    for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===want){sel.selectedIndex=i;}}
+  });
+});
+// Отправка заявки в WhatsApp (номер заменить на реальный)
+document.getElementById('bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target.elements,t=[f['name'].value,f['phone'].value,f['prog'].value,f['msg'].value].filter(Boolean).join('\n');
+  window.open('https://wa.me/77000000000?text='+encodeURIComponent(t),'_blank');
+  e.target.querySelector('button').textContent='{{f_sent}}';
+});
+</script>
+</body>
+</html>

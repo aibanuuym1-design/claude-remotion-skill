@@ -61,6 +61,17 @@ remotion-motion-graphics/
 │   └── design-rules.md         # Palettes, typography, pacing, sound, checklist
 └── assets/
     └── theme.ts                # Theme template (colors, easings, spring presets)
+
+reels-rules-cards/              # Talking-head "N rules" Reel style (RU/KZ docs)
+├── SKILL.md                    # Style breakdown + workflow (transcribe → plan → render → verify)
+├── references/
+│   └── reference-breakdown.md  # Second-by-second breakdown of the reference reel
+├── scripts/
+│   └── transcribe.py           # Word-level timestamps with faster-whisper
+└── assets/
+    ├── RulesReel.tsx           # Hook title, 1-word subtitles, step dots, glass rule card
+    │                           #   with ✕/✓, big demo words, safe-zone, comment CTA
+    └── Root.example.tsx        # Example timeline (6 rules, 47 s)
 ```
 
 ## 🚀 Install
@@ -79,7 +90,9 @@ mkdir -p .claude/skills
 cp -r claude-remotion-skill/remotion-motion-graphics .claude/skills/
 ```
 
-**Claude Desktop / Claude.ai:** upload `remotion-motion-graphics.skill` in **Settings → Capabilities → Skills**.
+The second skill installs the same way: copy `reels-rules-cards` next to it.
+
+**Claude Desktop / Claude.ai:** upload `remotion-motion-graphics.skill` (and `reels-rules-cards.skill`) in **Settings → Capabilities → Skills**.
 
 **Verify it worked:** ask Claude *"make me a 3 second logo sting"*. It should read the skill before writing any code, and it should extract and inspect frames before delivering. A render shipped without frame checks means the skill is not loaded.
 

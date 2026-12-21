@@ -10,16 +10,16 @@ export const SAMPLE_LEN = Math.round(7.6 * 30);
 const MATTE_FRAMES = 225;
 
 // palette from her scrubs + the gold wall panel
-const PLUM = "#6B1D4A";
-const BLUSH = "#F6E3EA";
-const GOLD = "#C9A46A";
-const ease = Easing.bezier(0.16, 1, 0.3, 1);
-const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return { t: f / fps, f, fps }; };
-const ramp = (t: number, a: number, d = 0.4) => interpolate(t, [a, a + d], [0, 1], { ...cl, easing: ease });
-const fadeOut = (t: number, b: number, d = 0.25) => interpolate(t, [b - d, b], [1, 0], cl);
+export const PLUM = "#6B1D4A";
+export const BLUSH = "#F6E3EA";
+export const GOLD = "#C9A46A";
+export const ease = Easing.bezier(0.16, 1, 0.3, 1);
+export const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return { t: f / fps, f, fps }; };
+export const ramp = (t: number, a: number, d = 0.4) => interpolate(t, [a, a + d], [0, 1], { ...cl, easing: ease });
+export const fadeOut = (t: number, b: number, d = 0.25) => interpolate(t, [b - d, b], [1, 0], cl);
 
-const Footage: React.FC<{ behind?: React.ReactNode; matteUntil?: number }> = ({ behind, matteUntil = 0 }) => {
+export const Footage: React.FC<{ behind?: React.ReactNode; matteUntil?: number }> = ({ behind, matteUntil = 0 }) => {
   const { f, t } = useT();
   return (
     <AbsoluteFill>
@@ -32,7 +32,7 @@ const Footage: React.FC<{ behind?: React.ReactNode; matteUntil?: number }> = ({ 
 };
 /** stock b-roll opening: slow push-in, soft blur-dissolve into the doctor at `until` */
 export const BROLL_END = 3.25;
-const BRoll: React.FC<{ until?: number }> = ({ until = BROLL_END }) => {
+export const BRoll: React.FC<{ until?: number }> = ({ until = BROLL_END }) => {
   const { t } = useT();
   if (t > until + 0.35) return null;
   const k = interpolate(t, [until - 0.05, until + 0.35], [0, 1], { ...cl, easing: ease });
@@ -43,13 +43,13 @@ const BRoll: React.FC<{ until?: number }> = ({ until = BROLL_END }) => {
     </AbsoluteFill>
   );
 };
-const Sfx: React.FC<{ at: number; src: string; v?: number }> = ({ at, src, v = 0.06 }) => (
+export const Sfx: React.FC<{ at: number; src: string; v?: number }> = ({ at, src, v = 0.06 }) => (
   <Sequence from={Math.round(at * 30)} layout="none"><Audio src={staticFile(`sfx/${src}.wav`)} volume={v} /></Sequence>
 );
 
 // caption groups for the opening (word indices)
-const GROUPS = [[0, 1], [2, 3], [4], [5, 6], [7, 8], [9, 10], [11, 12, 13]];
-const groupAt = (t: number) => {
+export const GROUPS = [[0, 1], [2, 3], [4], [5, 6], [7, 8], [9, 10], [11, 12, 13]];
+export const groupAt = (t: number) => {
   for (let k = 0; k < GROUPS.length; k++) {
     const g = GROUPS[k];
     const s = WORDS[g[0]].start, nx = GROUPS[k + 1] ? WORDS[GROUPS[k + 1][0]].start : 99;

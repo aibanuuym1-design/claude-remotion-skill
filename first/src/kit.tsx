@@ -35,12 +35,12 @@ export const pop = (fps: number, f: number, at: number, damping = 13) =>
   spring({ fps, frame: f - Math.round(at * fps), config: { damping, stiffness: 200, mass: 0.6 } });
 
 /** footage + optional foreground cut-out (for words behind the head) */
-export const Footage: React.FC<{ behind?: React.ReactNode; matteUntil?: number }> = ({ behind, matteUntil = 0 }) => {
+export const Footage: React.FC<{ behind?: React.ReactNode; matteUntil?: number; src?: string }> = ({ behind, matteUntil = 0, src = "media/v.mp4" }) => {
   const { f, t } = useT();
   const useMatte = behind && t < matteUntil;
   return (
     <AbsoluteFill>
-      <OffthreadVideo src={staticFile("media/v.mp4")} muted />
+      <OffthreadVideo src={staticFile(src)} muted />
       {behind}
       {useMatte ? (
         <Img src={staticFile(`matte/f${String(Math.min(f + 1, 120)).padStart(3, "0")}.png`)}

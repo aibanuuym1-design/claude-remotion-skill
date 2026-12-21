@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
+import { Reel, REEL_LEN } from "./Reel";
 import { StyleEditorial, StyleBand, StyleFrame, BandDeep, BandSky, SAMPLE4_LEN } from "./Samples4";
 import { SubGlass, SubMarker, SubKaraoke, SAMPLE3_LEN } from "./Samples3";
 import { SampleA, SampleB, SAMPLE_LEN } from "./Samples";
@@ -22,5 +23,6 @@ export const Root: React.FC = () => (
     <Composition id="StyleFrame" component={StyleFrame} durationInFrames={SAMPLE4_LEN} fps={30} width={1080} height={1920} />
     <Composition id="BandDeep" component={BandDeep} durationInFrames={SAMPLE4_LEN} fps={30} width={1080} height={1920} />
     <Composition id="BandSky" component={BandSky} durationInFrames={SAMPLE4_LEN} fps={30} width={1080} height={1920} />
+    <Composition id="Reel" component={Reel} durationInFrames={REEL_LEN} fps={30} width={1080} height={1920} />
   </>
 );

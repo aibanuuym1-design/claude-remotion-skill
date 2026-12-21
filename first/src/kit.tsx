@@ -5,7 +5,7 @@ import {
 } from "remotion";
 import "./theme";
 
-export type Pal = { wine: string; wineSoft: string; rose: string; blush: string; ivory: string; dim: string; track: string; cardBg: string; cardBorder: string; shadow: string; halo: string; accentFont?: string; accentItalic?: boolean; accentWeight?: number; accentSize?: number; accentCaps?: boolean; labelFont?: string; numFont?: string };
+export type Pal = { wine: string; wineSoft: string; rose: string; blush: string; ivory: string; dim: string; track: string; cardBg: string; cardBorder: string; shadow: string; halo: string; accentFont?: string; accentItalic?: boolean; accentWeight?: number; accentSize?: number; accentCaps?: boolean; labelFont?: string; numFont?: string; text?: string };
 export const WINE: Pal = {
   wine: "#6E1E2A", wineSoft: "#8E3B47", rose: "#C98C93", blush: "#F3E1DF", ivory: "#FBF7F3",
   dim: "rgba(110,30,42,0.28)", track: "rgba(110,30,42,0.16)", cardBg: "rgba(251,247,243,0.74)",
@@ -168,7 +168,7 @@ export const Route: React.FC<{ start: number; fillFrom: number; fillTo: number; 
             }}>{i + 1}</div>
             <div style={{
               position: "absolute", left: x - 140, width: 280, top: y + 40, textAlign: "center",
-              fontFamily: F.ui, fontWeight: 700, fontSize: 27, letterSpacing: 3, color: C.wine,
+              fontFamily: F.ui, fontWeight: 700, fontSize: 27, letterSpacing: 3, color: C.text ?? C.wine,
               opacity: p * (on ? 1 : 0.5), textTransform: "uppercase",
             }}>{labels[i]}</div>
           </React.Fragment>
@@ -207,7 +207,7 @@ export const Card: React.FC<{ start: number; end: number; label: string; top?: n
 /** one row inside a card: icon draws, text blurs in */
 export const Row: React.FC<{ at: number; icon: React.ComponentProps<typeof Icon>["kind"]; text: string; sub?: string; color?: string }> = ({ at, icon, text, sub, color: colorP }) => {
   const C = usePal();
-  const color = colorP ?? C.wine;
+  const color = colorP ?? C.text ?? C.wine;
   const { t } = useT();
   const p = interpolate(t, [at, at + 0.25], [0, 1], { ...cl, easing: ease });
   return (

@@ -63,7 +63,7 @@ const Small: React.FC<{ look: Look }> = ({ look }) => {
   );
 };
 
-const make = (look: Look): React.FC => () => (
+const make = (look: Look): React.FC<{ noCaptions?: boolean }> => ({ noCaptions }) => (
   <PalCtx.Provider value={look.pal}>
     <AbsoluteFill style={{ background: "#fff" }}>
       <Footage behind={<GlowWord look={look} />} matteUntil={3.6} />
@@ -73,7 +73,7 @@ const make = (look: Look): React.FC => () => (
         <Row at={10.32} icon="chair" text="Келіп отырасыз" sub="асықпай, тыныш" />
         <Row at={12.34} icon="chat" text="Шағымыңызды айтасыз" />
       </Card>
-      <Captions caps={caps} y={1400} />
+      {noCaptions ? null : <Captions caps={caps} y={1400} />}
       <Sfx at={0.05} src="whoosh" v={0.12} />
       <Sfx at={0.7} src="ding" v={0.08} />
       <Sfx at={8.9} src="pop" v={0.1} />
@@ -115,7 +115,7 @@ export const LookSky = make({
 // ───────── RED + very bold (user's pick of direction) ─────────
 const redPal = (font: string): Pal => ({
   ...base, wine: "#E0142A", dim: "rgba(224,20,42,0.3)", track: "rgba(224,20,42,0.16)", cardBg: "rgba(255,255,255,0.82)", cardBorder: "rgba(224,20,42,0.25)",
-  shadow: "rgba(224,20,42,0.18)", halo: "rgba(255,60,80,0.22)", accentFont: font, accentItalic: true, accentWeight: 900, accentSize: 80, numFont: font,
+  shadow: "rgba(224,20,42,0.18)", halo: "rgba(255,60,80,0.22)", accentFont: font, accentItalic: true, accentWeight: 900, accentSize: 80, numFont: font, text: "#34465A",
 });
 const redWord = (font: string, size: number, spacing: number) => ({
   font, weight: 900, size, spacing, top: 352,

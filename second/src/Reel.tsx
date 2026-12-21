@@ -4,7 +4,7 @@ import { BLUSH, BRoll, BROLL_END, Footage, PLUM, Sfx, cl, ease, fadeOut, ramp, u
 import { WORDS } from "./words";
 
 // Full reel — style 1 "kinetic": bold words stack one by one on the voice; plum + white; calm SFX; no music.
-export const REEL_LEN = Math.round(18.8 * 30);
+export const REEL_LEN = Math.round(17.6 * 30);
 const SRC_END = 16.45; // the source clip ends here; its last frame is held for the address
 const W = (i: number) => WORDS[i];
 const MS = "Montserrat";
@@ -76,15 +76,15 @@ const Hold: React.FC = () => {
 /** clinic address card with a drawn map pin */
 const Address: React.FC = () => {
   const { t, f, fps } = useT();
-  const a = 16.0;
+  const a = W(15).start; // appears on "осы жерден" and stays to the end
   if (t < a) return null;
   const p = spring({ fps, frame: f - Math.round(a * fps), config: { damping: 18, stiffness: 150 } });
   const pin = interpolate(t, [a + 0.15, a + 0.9], [1, 0], { ...cl, easing: ease });
   const l1 = ramp(t, a + 0.25, 0.4), l2 = ramp(t, a + 0.5, 0.4);
   return (
-    <div style={{ position: "absolute", top: 1150, width: 1080, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", top: 1365, width: 1080, display: "flex", justifyContent: "center" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 26, background: "rgba(255,255,255,0.86)", backdropFilter: "blur(18px)", borderRadius: 40, padding: "30px 46px 32px 34px",
-        boxShadow: "0 20px 50px rgba(107,29,74,0.18)", transform: `translateY(${(1 - p) * 60}px) scale(${0.92 + 0.08 * p})`, opacity: Math.min(1, p * 1.4) }}>
+        boxShadow: "0 20px 50px rgba(107,29,74,0.18)", transform: `translateY(${(1 - p) * 60}px) scale(${0.92 + 0.08 * p})`, opacity: Math.min(1, p * 1.4) * (1 - Math.min(interpolate(t, [INSERT[0] - 0.25, INSERT[0]], [0, 1], cl), interpolate(t, [INSERT[1], INSERT[1] + 0.3], [1, 0], cl))) }}>
         <div style={{ width: 92, height: 92, borderRadius: 46, background: PLUM, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           <svg width={54} height={54} viewBox="0 0 24 24">
             <path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" fill="none" stroke="#fff" strokeWidth={2} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={pin} />
@@ -110,12 +110,12 @@ export const Reel: React.FC = () => (
     <Stack a={0.08} b={3.2} top={330} size={132} lines={[{ text: "ШАШЫ", at: W(0).start }, { text: "ТҮСІП", at: W(1).start }, { text: "ЖҮРГЕН", at: W(2).start }, { text: "ҚЫЗДАР", at: W(3).start, box: true }]} />
     <Stack a={5.24} b={6.45} top={300} size={100} lines={[{ text: "БІРГЕ", at: W(9).start, box: true }, { text: "ШЕШЕМІЗ", at: W(10).start }]} />
     <Stack a={8.28} b={10.85} top={300} size={100} lines={[{ text: "АНАЛИЗДЕР", at: W(14).start, box: true }, { text: "ОСЫ ЖЕРДЕ", at: W(15).start }]} />
-    <Stack a={15.0} b={18.8} top={360} size={100} lines={[{ text: "МҮМКІНДІК БАР", at: W(24).start, box: true }]} />
+    <Stack a={15.0} b={17.6} top={360} size={100} lines={[{ text: "МҮМКІНДІК БАР", at: W(24).start, box: true }]} />
     <Address />
     <Captions />
     {[0.08, 1.24, 5.24, 8.28].map((a) => <Sfx key={a} at={a} src="calm_tap" v={0.05} />)}
     {[15.0].map((a) => <Sfx key={a} at={a} src="calm_chime" v={0.035} />)}
-    <Sfx at={16.0} src="calm_tap" v={0.05} />
+    <Sfx at={9.06} src="calm_tap" v={0.05} />
     <Sfx at={10.7} src="calm_air" v={0.06} />
   </AbsoluteFill>
 );

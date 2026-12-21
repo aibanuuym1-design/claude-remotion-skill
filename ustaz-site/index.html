@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рахима ұстаз — тәжуид және Құран жаттау</title>
-<meta name="claude:search" content="Құран үйрету сайты: тәжуид пен Құран жаттау (хифз) курстары, тек онлайн, алғашқы сынақ сабақ тегін, балалар мен ересектерге. Қара және алтын түсті, бас экранда алтын жарықтағы Құран бейнесі, араб әліпбиі жүгіртпесі, оқу туралы аяттар каруселі. Бағалар, сабақ барысы, жиі сұрақтар және WhatsApp арқылы жазылу. Quran school landing page.">
+<meta name="claude:search" content="Құран үйрету сайты: тәжуид пен Құран жаттау (хифз) курстары, тек онлайн, алғашқы сынақ сабақ тегін, балалар мен ересектерге. Қара және алтын түсті, бас экранда алтын жарықтағы Құран бейнесі, араб әліпбиі жүгіртпесі. Бағалар, сабақ барысы, жиі сұрақтар және WhatsApp арқылы жазылу. Quran school landing page.">
 <meta name="description" content="Рахима Талипбекова — тәжуид және Құран жаттау ұстазы. Онлайн сабақтар балалар мен ересектерге. Алғашқы сынақ сабақ — тегін.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +101,7 @@ section{padding:110px 0}
 .center{text-align:center}.center .lead{margin-inline:auto}
 
 /* about */
-.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:70px;align-items:center}
+.about .wrap{max-width:880px}
 .calli{position:relative;width:min(420px,100%);aspect-ratio:4/5;margin:0 auto;border-radius:220px 220px 20px 20px;background:radial-gradient(70% 55% at 50% 40%,rgba(230,199,127,.28),transparent 70%),#0b0a08;display:grid;place-items:center;overflow:hidden}
 .calli::before{content:"";position:absolute;inset:14px;border:1px solid rgba(230,199,127,.45);border-radius:206px 206px 12px 12px}
 .calli .ar{font-size:clamp(110px,14vw,170px);line-height:1;color:#e6c77f;text-shadow:0 0 40px rgba(230,199,127,.35)}
@@ -112,7 +112,7 @@ section{padding:110px 0}
 .about li svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--rose)}
 .sign{font-family:var(--serif);font-style:italic;font-size:26px;margin-top:30px;color:var(--ink)}
 .sign small{display:block;font:14px var(--sans);color:var(--muted);font-style:normal;margin-top:2px}
-@media(max-width:880px){.about .wrap{grid-template-columns:1fr;gap:40px}.calli{max-width:340px}}
+
 
 /* ayat carousel */
 .ayat-sec{background:var(--night);color:#ece7dc;position:relative;overflow:hidden}
@@ -261,7 +261,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </a>
     <nav aria-label="Мәзір">
       <a href="#about">Ұстаз туралы</a>
-      <a href="#ayat">Аяттар</a>
       <a href="#courses">Курстар</a>
       <a href="#prices">Бағалар</a>
       <a href="#faq">Сұрақтар</a>
@@ -301,10 +300,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
   <section class="about" id="about">
     <div class="wrap">
-      <div class="calli reveal" aria-hidden="true">
-        <div class="ar">ٱقْرَأْ</div>
-        <p>«Оқы!» — Құранның алғаш түскен сөзі</p>
-      </div>
       <div class="reveal">
         <p class="kicker">Ұстаз туралы</p>
         <h2>Әр әріпті дұрыс айтудан бастап, сүрелерді жатқа білуге дейін</h2>
@@ -316,55 +311,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <li><svg><use href="#st"/></svg><span>Үй тапсырмасы мен оқуды тексеру тұрақты түрде</span></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="ayat-sec" id="ayat">
-    <div class="wrap">
-      <div class="ayat-top reveal">
-        <div>
-          <p class="kicker">Құран оқу туралы</p>
-          <h2>Алланың Кітабын оқуға шақыратын аяттар</h2>
-        </div>
-        <div class="ctrl">
-          <button type="button" id="prev" aria-label="Алдыңғы аят">←</button>
-          <button type="button" id="next" aria-label="Келесі аят">→</button>
-        </div>
-      </div>
-      <div class="slider" id="slider" tabindex="0" aria-label="Аяттар">
-        <article class="ayah">
-          <div class="ar">ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ</div>
-          <p>«Жаратқан Раббыңның атымен оқы!»</p>
-          <cite>Алақ сүресі, 1-аят</cite>
-        </article>
-        <article class="ayah">
-          <div class="ar">وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا</div>
-          <p>«Құранды асықпай, анық әрі мәнерлеп оқы»</p>
-          <cite>Мүззәммил сүресі, 4-аят</cite>
-        </article>
-        <article class="ayah">
-          <div class="ar">وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ</div>
-          <p>«Расында, Біз Құранды үгіт алу үшін жеңіл еттік. Ал үгіт алатын бар ма?»</p>
-          <cite>Қамар сүресі, 17-аят</cite>
-        </article>
-        <article class="ayah">
-          <div class="ar">فَٱقْرَءُوا۟ مَا تَيَسَّرَ مِنَ ٱلْقُرْءَانِ</div>
-          <p>«Құраннан өздеріңе жеңіл болғанын оқыңдар»</p>
-          <cite>Мүззәммил сүресі, 20-аят</cite>
-        </article>
-        <article class="ayah">
-          <div class="ar">كِتَٰبٌ أَنزَلْنَٰهُ إِلَيْكَ مُبَٰرَكٌ لِّيَدَّبَّرُوٓا۟ ءَايَٰتِهِۦ وَلِيَتَذَكَّرَ أُو۟لُوا۟ ٱلْأَلْبَٰبِ</div>
-          <p>«Бұл — аяттары жайлы терең ойласын, ақыл иелері үгіт алсын деп саған түсірілген берекелі Кітап»</p>
-          <cite>Сад сүресі, 29-аят</cite>
-        </article>
-        <article class="ayah">
-          <div class="ar">إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ</div>
-          <p>«Шын мәнінде, бұл Құран ең тура жолға бастайды»</p>
-          <cite>Исра сүресі, 9-аят</cite>
-        </article>
-      </div>
-      <div class="dots" id="dots"></div>
-      <p class="note center">Қазақша мәтін — аяттардың мағынасы, сөзбе-сөз аударма емес.</p>
     </div>
   </section>
 
@@ -540,33 +486,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       c.addEventListener('pointerleave', () => { c.style.transform = ''; });
     }
   }
-
-  // ayat slider
-  const slider = document.getElementById('slider'), cards = [...slider.children], dots = document.getElementById('dots');
-  dots.innerHTML = cards.map(() => '<i></i>').join('');
-  const dotEls = [...dots.children];
-  let cur = 0;
-  const update = () => {
-    const mid = slider.scrollLeft + slider.clientWidth / 2;
-    let best = 0, bd = Infinity;
-    cards.forEach((c, i) => {
-      const cm = c.offsetLeft - slider.offsetLeft + c.offsetWidth / 2, d = (cm - mid) / slider.clientWidth;
-      if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
-      if (!reduce) {
-        c.style.setProperty('--ry', Math.max(-14, Math.min(14, -d * 22)).toFixed(1) + 'deg');
-        c.style.setProperty('--sc', (1 - Math.min(Math.abs(d), 1) * .08).toFixed(3));
-        c.style.setProperty('--op', (1 - Math.min(Math.abs(d), 1) * .45).toFixed(2));
-      }
-    });
-    cur = best; dotEls.forEach((d, i) => d.classList.toggle('on', i === cur));
-  };
-  const go = i => { const c = cards[(i + cards.length) % cards.length]; slider.scrollTo({left: c.offsetLeft - slider.offsetLeft - (slider.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth'}); };
-  slider.addEventListener('scroll', () => requestAnimationFrame(update), {passive: true});
-  document.getElementById('prev').addEventListener('click', () => go(cur - 1));
-  document.getElementById('next').addEventListener('click', () => go(cur + 1));
-  slider.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
-  const sliderRO = new ResizeObserver(update); sliderRO.observe(slider);
-  update();
 
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});

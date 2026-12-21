@@ -417,8 +417,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="actions" style="margin-top:30px"><a class="btn light wa" data-full="Сабаққа жазылғым келеді." href="#"><svg><use href="#wa"/></svg>WhatsApp арқылы жазылу</a></div>
       </div>
       <div class="cards reveal">
-        <a class="ccard wa" href="#"><svg><use href="#wa"/></svg><span><small>WhatsApp</small><b>8 705 679 39 57</b></span></a>
-        <a class="ccard" href="tel:+77056793957"><svg><use href="#ph"/></svg><span><small>Телефон</small><b>8 705 679 39 57</b></span></a>
+        <a class="ccard wa" href="#"><svg><use href="#wa"/></svg><span><small>WhatsApp</small><b>+7 (771) 285-00-88</b></span></a>
         <a class="ccard" href="https://instagram.com/rahima_ustaz_" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span><small>Instagram</small><b>@rahima_ustaz_</b></span></a>
       </div>
     </div>
@@ -440,7 +439,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   const fine = matchMedia('(pointer:fine)').matches;
 
   // WhatsApp links
-  const phone = '77056793957';
+  const phone = '77712850088';
   const link = m => 'https://wa.me/' + phone + '?text=' + encodeURIComponent('Ассалаумағалейкум, ұстаз! ' + m);
   for (const a of document.querySelectorAll('a.wa')) { a.href = link(a.dataset.full || (a.dataset.msg ? a.dataset.msg + ' курсына жазылғым келеді.' : 'Сабаққа жазылғым келеді.')); a.target = '_blank'; a.rel = 'noopener'; }
 

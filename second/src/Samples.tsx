@@ -30,6 +30,19 @@ const Footage: React.FC<{ behind?: React.ReactNode; matteUntil?: number }> = ({ 
     </AbsoluteFill>
   );
 };
+/** stock b-roll opening: slow push-in, soft blur-dissolve into the doctor at `until` */
+export const BROLL_END = 3.25;
+const BRoll: React.FC<{ until?: number }> = ({ until = BROLL_END }) => {
+  const { t } = useT();
+  if (t > until + 0.35) return null;
+  const k = interpolate(t, [until - 0.05, until + 0.35], [0, 1], { ...cl, easing: ease });
+  const z = 1 + t * 0.018;
+  return (
+    <AbsoluteFill style={{ opacity: 1 - k, filter: `blur(${k * 14}px)` }}>
+      <OffthreadVideo src={staticFile("media/broll.mp4")} muted style={{ transform: `scale(${z})` }} />
+    </AbsoluteFill>
+  );
+};
 const Sfx: React.FC<{ at: number; src: string; v?: number }> = ({ at, src, v = 0.06 }) => (
   <Sequence from={Math.round(at * 30)} layout="none"><Audio src={staticFile(`sfx/${src}.wav`)} volume={v} /></Sequence>
 );
@@ -59,7 +72,7 @@ const Strand: React.FC<{ at: number; y: number; dur?: number; out?: number }> = 
 };
 
 // ═════════ A · EDITORIAL: Prata headline on the empty wall, gold hair strand, white captions on the scrubs ═════════
-const Headline: React.FC<{ a: number; b: number; big: string; small: string; smallFirst?: boolean; smallAt?: number }> = ({ a, b, big, small, smallFirst, smallAt }) => {
+const Headline: React.FC<{ a: number; b: number; big: string; small: string; smallFirst?: boolean; smallAt?: number; top?: number }> = ({ a, b, big, small, smallFirst, smallAt, top }) => {
   const { t } = useT();
   if (t < a || t > b) return null;
   const o = fadeOut(t, b, 0.2);
@@ -68,7 +81,7 @@ const Headline: React.FC<{ a: number; b: number; big: string; small: string; sma
     <div style={{ fontFamily: "Raleway", fontStyle: "italic", fontWeight: 500, fontSize: 54, color: PLUM, opacity: sm, letterSpacing: 1, transform: `translateY(${(1 - sm) * 10}px)` }}>{small}</div>
   );
   return (
-    <div style={{ position: "absolute", top: smallFirst ? 270 : 280, width: 1080, textAlign: "center", opacity: o }}>
+    <div style={{ position: "absolute", top: top ?? (smallFirst ? 270 : 280), width: 1080, textAlign: "center", opacity: o }}>
       {smallFirst ? smallEl : null}
       <div style={{ fontFamily: "Prata", fontSize: big.length > 11 ? 92 : 108, color: PLUM, lineHeight: 1.1, letterSpacing: 2 }}>
         {big.split("").map((ch, i) => {
@@ -86,14 +99,14 @@ const Listen: React.FC = () => {
   if (t < a || t > 3.2) return null;
   const p = ramp(t, a, 0.5);
   return (
-    <div style={{ position: "absolute", top: 505, width: 1080, display: "flex", justifyContent: "center", opacity: fadeOut(t, 3.2) }}>
-      <div style={{ fontFamily: "Raleway", fontWeight: 700, fontSize: 30, letterSpacing: 12 * p + 2, color: GOLD, padding: "8px 26px", borderTop: `1.5px solid ${GOLD}`, borderBottom: `1.5px solid ${GOLD}`, opacity: p }}>ТЫҢДАҢЫЗ</div>
+    <div style={{ position: "absolute", top: 1215, width: 1080, display: "flex", justifyContent: "center", opacity: fadeOut(t, 3.2) }}>
+      <div style={{ fontFamily: "Raleway", fontWeight: 700, fontSize: 30, letterSpacing: 12 * p + 2, color: PLUM, padding: "8px 26px", borderTop: `1.5px solid ${GOLD}`, borderBottom: `1.5px solid ${GOLD}`, opacity: p }}>ТЫҢДАҢЫЗ</div>
     </div>
   );
 };
 const CapsSoft: React.FC = () => {
   const { t } = useT();
-  const gr = groupAt(t);
+  const gr = t < BROLL_END ? null : groupAt(t);
   if (!gr) return null;
   const o = fadeOut(t, gr.end, 0.12);
   return (
@@ -108,8 +121,9 @@ const CapsSoft: React.FC = () => {
 export const SampleEditorial: React.FC = () => (
   <AbsoluteFill style={{ background: "#fff" }}>
     <Footage />
-    <Strand at={0.1} y={440} out={3.2} />
-    <Headline a={0.08} b={3.1} big="ШАШЫ ТҮСІП" small="жүрген қыздар" smallAt={0.96} />
+    <BRoll />
+    <Strand at={0.1} y={1130} out={3.2} />
+    <Headline a={0.08} b={3.1} big="ШАШЫ ТҮСІП" small="жүрген қыздар" smallAt={0.96} top={950} />
     <Listen />
     <Headline a={3.25} b={6.5} big="БІРГЕ ШЕШЕМІЗ" small="біздің клиникада" smallFirst smallAt={4.4} />
     <Strand at={5.24} y={455} out={6.5} dur={1.1} />
@@ -125,7 +139,7 @@ const Giant: React.FC = () => {
   if (t > 3.2) return null;
   const sweep = interpolate(t, [0.8, 2.2], [-30, 130], cl);
   return (
-    <div style={{ position: "absolute", top: 392, width: 1080, textAlign: "center", opacity: fadeOut(t, 3.2) }}>
+    <div style={{ position: "absolute", top: 905, width: 1080, textAlign: "center", opacity: fadeOut(t, 3.2) }}>
       {"ШАШ".split("").map((ch, i) => {
         const p = ramp(t, 0.08 + i * 0.12, 0.7);
         return <span key={i} style={{ display: "inline-block", fontFamily: "Prata", fontSize: 330, lineHeight: 1, letterSpacing: 6, opacity: p, transform: `translateY(${(1 - p) * 70}px)`, filter: `blur(${(1 - p) * 12}px)`,
@@ -159,7 +173,7 @@ const BigPair: React.FC<{ a: number; b: number; line1: string; line2: string; at
 };
 const Karaoke: React.FC = () => {
   const { t } = useT();
-  const gr = groupAt(t);
+  const gr = t < BROLL_END ? null : groupAt(t);
   if (!gr) return null;
   const o = fadeOut(t, gr.end, 0.12) * ramp(t, gr.s, 0.2);
   return (
@@ -180,8 +194,10 @@ const Karaoke: React.FC = () => {
 };
 export const SampleBehind: React.FC = () => (
   <AbsoluteFill style={{ background: "#fff" }}>
-    <Footage behind={<Giant />} matteUntil={3.25} />
-    <Tag a={0.64} b={3.1} text="ТҮСІП ЖҮРГЕН ҚЫЗДАР" top={330} />
+    <Footage />
+    <BRoll />
+    <Giant />
+    <Tag a={0.64} b={3.1} text="ТҮСІП ЖҮРГЕН ҚЫЗДАР" top={1235} />
     <BigPair a={3.25} b={6.5} line1="БІРГЕ" line2="шешеміз" at2={5.66} />
     <Tag a={4.8} b={6.5} text="БІЗДІҢ КЛИНИКАДА" top={506} />
     <BigPair a={6.56} b={7.6} line1="БАРЛЫҚ" line2="анализдер" at2={7.3} />

@@ -5,7 +5,7 @@ import { WORDS } from "./words";
 
 export const SAMPLE2_LEN = 13 * 30;
 
-type Look = {
+export type Look = {
   pal: Pal;
   word: { font: string; weight: number; size: number; spacing: number; grad: string; glow: string; top: number };
   small: { font: string; weight: number; italic?: boolean; size: number; spacing: number; color: string; caps?: boolean };
@@ -20,7 +20,7 @@ const caps = mkCaps(WORDS, [
 const ROUTE = { start: 7.04, fillFrom: 7.44, fillTo: 9.3, stopsAt: 8.9, active: [{ at: 9.44, step: 1 }], end: 99, labels: ["Әңгіме", "Анализ", "Кресло"] };
 
 /** the glowing word behind the head: gradient fill, colour halo, light sweep, slow breathing */
-const GlowWord: React.FC<{ look: Look }> = ({ look }) => {
+export const GlowWord: React.FC<{ look: Look }> = ({ look }) => {
   const { t } = useT();
   if (t > 3.6) return null;
   const w = look.word;
@@ -48,7 +48,7 @@ const GlowWord: React.FC<{ look: Look }> = ({ look }) => {
   );
 };
 
-const Small: React.FC<{ look: Look }> = ({ look }) => {
+export const Small: React.FC<{ look: Look }> = ({ look }) => {
   const { t } = useT();
   if (t < 0.5 || t > 3.6) return null;
   const sm = look.small;
@@ -117,10 +117,19 @@ const redPal = (font: string): Pal => ({
   ...base, wine: "#E0142A", dim: "rgba(224,20,42,0.3)", track: "rgba(224,20,42,0.16)", cardBg: "rgba(255,255,255,0.82)", cardBorder: "rgba(224,20,42,0.25)",
   shadow: "rgba(224,20,42,0.18)", halo: "rgba(255,60,80,0.22)", accentFont: font, accentItalic: true, accentWeight: 900, accentSize: 80, numFont: font, text: "#34465A",
 });
-const redWord = (font: string, size: number, spacing: number) => ({
+export const redWord = (font: string, size: number, spacing: number) => ({
   font, weight: 900, size, spacing, top: 352,
   grad: "linear-gradient(180deg, #FF5A66 0%, #F01E30 50%, #C80F20 100%)",
   glow: "0 0 10px rgba(255,40,60,0.9), 0 0 34px rgba(255,30,50,0.7), 0 0 80px rgba(255,70,90,0.55)",
 });
 export const LookRedM = make({ pal: redPal("Montserrat"), word: redWord("Montserrat", 128, -4), small: { font: "Montserrat", weight: 900, size: 40, spacing: 4, color: "#E0142A", caps: true } });
 export const LookRedR = make({ pal: redPal("Raleway"), word: redWord("Raleway", 140, -3), small: { font: "Raleway", weight: 900, size: 42, spacing: 4, color: "#E0142A", caps: true } });
+
+// only ГИНЕКОЛОГ is red; everything else calm slate
+const SLATE = "#34465A";
+export const LookRedOnlyWord = make({
+  pal: { ...base, wine: SLATE, dim: "rgba(52,70,90,0.3)", track: "rgba(52,70,90,0.16)", cardBg: "rgba(255,255,255,0.82)", cardBorder: "rgba(52,70,90,0.15)",
+    shadow: "rgba(52,70,90,0.14)", halo: "rgba(52,70,90,0.14)", accentFont: "Montserrat", accentItalic: true, accentWeight: 900, accentSize: 80, numFont: "Montserrat", text: SLATE },
+  word: redWord("Montserrat", 128, -4),
+  small: { font: "Montserrat", weight: 900, size: 40, spacing: 4, color: SLATE, caps: true },
+});

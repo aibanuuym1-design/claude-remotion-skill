@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
+import { StyleEditorial, StyleBand, StyleFrame, SAMPLE4_LEN } from "./Samples4";
 import { SubGlass, SubMarker, SubKaraoke, SAMPLE3_LEN } from "./Samples3";
 import { SampleA, SampleB, SAMPLE_LEN } from "./Samples";
 import { LookRose, LookGold, LookSky, LookRedM, LookRedR, SAMPLE2_LEN } from "./Samples2";
@@ -16,5 +17,8 @@ export const Root: React.FC = () => (
     <Composition id="SubGlass" component={SubGlass} durationInFrames={SAMPLE3_LEN} fps={30} width={1080} height={1920} />
     <Composition id="SubMarker" component={SubMarker} durationInFrames={SAMPLE3_LEN} fps={30} width={1080} height={1920} />
     <Composition id="SubKaraoke" component={SubKaraoke} durationInFrames={SAMPLE3_LEN} fps={30} width={1080} height={1920} />
+    <Composition id="StyleEditorial" component={StyleEditorial} durationInFrames={SAMPLE4_LEN} fps={30} width={1080} height={1920} />
+    <Composition id="StyleBand" component={StyleBand} durationInFrames={SAMPLE4_LEN} fps={30} width={1080} height={1920} />
+    <Composition id="StyleFrame" component={StyleFrame} durationInFrames={SAMPLE4_LEN} fps={30} width={1080} height={1920} />
   </>
 );

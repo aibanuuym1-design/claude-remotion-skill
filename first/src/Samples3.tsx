@@ -2,10 +2,10 @@ import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { Card, Footage, Pal, PalCtx, Route, Row, Sfx, W, cl, ease, useT } from "./kit";
 import { WORDS } from "./words";
-import { LookRedM } from "./Samples2";
+import { LookRedOnlyWord } from "./Samples2";
 
 export const SAMPLE3_LEN = 13 * 30;
-const RED = "#E0142A";
+const RED = "#1F2C3A"; // accent words: deeper slate (red is kept only for ГИНЕКОЛОГ)
 const KEY = new Set([4, 5, 8, 9, 13, 15, 21, 23, 28, 34, 38]); // words that turn red
 
 type Mode = "glass" | "marker" | "karaoke";
@@ -68,22 +68,22 @@ const Subs: React.FC<{ mode: Mode; calm: string }> = ({ mode, calm }) => {
       {words.map((w, j) => {
         const cur = t >= w.start && t < w.end;
         const done = t >= w.end;
-        const s = cur ? 1 + 0.06 * Math.min(1, (t - w.start) / 0.1) : 1;
-        return <span key={j} style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 58, letterSpacing: -0.5, color: cur ? RED : done ? calm : "rgba(52,70,90,0.45)", transform: `scale(${s})`, display: "inline-block", whiteSpace: "nowrap" }}>{w.text}</span>;
+        const s = cur ? 1 + 0.1 * Math.min(1, (t - w.start) / 0.1) : 1;
+        return <span key={j} style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 58, letterSpacing: -0.5, color: cur ? RED : done ? calm : "rgba(52,70,90,0.35)", transform: `scale(${s})`, display: "inline-block", whiteSpace: "nowrap" }}>{w.text}</span>;
       })}
     </div>
   );
 };
 
 const pal: Pal = {
-  blush: "", ivory: "#FFFFFF", wineSoft: "", rose: "", wine: RED, dim: "rgba(224,20,42,0.3)", track: "rgba(52,70,90,0.18)", cardBg: "rgba(255,255,255,0.82)",
+  blush: "", ivory: "#FFFFFF", wineSoft: "", rose: "", wine: "#34465A", dim: "rgba(52,70,90,0.3)", track: "rgba(52,70,90,0.18)", cardBg: "rgba(255,255,255,0.82)",
   cardBorder: "rgba(52,70,90,0.15)", shadow: "rgba(52,70,90,0.14)", halo: "rgba(255,60,80,0.2)", accentFont: "Montserrat", accentItalic: true, accentWeight: 900, numFont: "Montserrat",
 };
 
 /** reuse the red hook + route from LookRedM, swap the captions */
 const make = (mode: Mode, calm: string): React.FC => () => (
   <AbsoluteFill>
-    <LookRedM noCaptions />
+    <LookRedOnlyWord noCaptions />
     <PalCtx.Provider value={pal}><Subs mode={mode} calm={calm} /></PalCtx.Provider>
   </AbsoluteFill>
 );

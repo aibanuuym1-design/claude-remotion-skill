@@ -51,7 +51,7 @@ export const Footage: React.FC<{ behind?: React.ReactNode; matteUntil?: number; 
   );
 };
 
-export const Sfx: React.FC<{ at: number; src: "pop" | "ding" | "whoosh"; v?: number }> = ({ at, src, v = 0.12 }) => {
+export const Sfx: React.FC<{ at: number; src: string; v?: number }> = ({ at, src, v = 0.12 }) => {
   const { fps } = useVideoConfig();
   return (
     <Sequence from={Math.round(at * fps)} layout="none">

@@ -139,9 +139,9 @@ export const Reel: React.FC = () => (
     <Calm />
     <FinaleChips />
     <Band />
-    <Sfx at={0.05} src="whoosh" v={0.12} />
-    {[9.44, 14.98, 16.88].map((a) => <Sfx key={a} at={a} src="whoosh" v={0.09} />)}
-    {[10.32, 12.34, 15.05, 18.66, 21.24, 24.28, 25.22, 27.26].map((a) => <Sfx key={a} at={a} src="pop" v={0.09} />)}
-    <Sfx at={23.18} src="ding" v={0.08} />
+    <Sfx at={0.05} src="calm_air" v={0.1} />
+    {[9.44, 14.98, 16.88].map((a) => <Sfx key={a} at={a} src="calm_chime" v={0.05} />)}
+    {[10.32, 12.34, 15.05, 18.66, 21.24, 24.28, 25.22, 27.26].map((a) => <Sfx key={a} at={a} src="calm_tap" v={0.06} />)}
+    <Sfx at={23.18} src="calm_chime" v={0.06} />
   </AbsoluteFill>
 );

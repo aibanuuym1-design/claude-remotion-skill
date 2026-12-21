@@ -61,7 +61,19 @@ remotion-motion-graphics/
 │   └── design-rules.md         # Palettes, typography, pacing, sound, checklist
 └── assets/
     └── theme.ts                # Theme template (colors, easings, spring presets)
+
+reels-glass-cards/              # Talking-head Reels style: wine + glass + gold
+├── SKILL.md                    # Style DNA, subtitle system, element catalogue, workflow
+├── references/
+│   └── reference-breakdown.md  # Second-by-second breakdown of the reference reel
+└── assets/
+    ├── theme.ts                # Palette, fonts, springs, focus-mode settings
+    ├── components.tsx          # Subtitles, 3D cards, app windows, typing, cursor,
+    │                           #   icon nodes, bars, photo panel, orbit word, wipes...
+    └── Example.tsx             # Sample composition wiring it all together
 ```
+
+Install `reels-glass-cards` the same way as below (copy the folder, or upload `reels-glass-cards.skill`).
 
 ## 🚀 Install
 

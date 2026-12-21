@@ -1,10 +1,11 @@
 #!/bin/sh
-# Rebuild remotion-motion-graphics.skill (the Claude Desktop install artifact)
-# from the remotion-motion-graphics/ folder. Run after ANY edit to the skill.
+# Rebuild the .skill archives (Claude Desktop install artifacts) from the skill
+# folders. Run after ANY edit to a skill. Optional arg: one skill folder name.
 set -e
 cd "$(dirname "$0")/.."
-rm -f remotion-motion-graphics.skill
-zip -r remotion-motion-graphics.skill remotion-motion-graphics \
-  -x "*.DS_Store"
-echo "rebuilt remotion-motion-graphics.skill:"
-unzip -l remotion-motion-graphics.skill
+for s in ${1:-remotion-motion-graphics reels-glass-cards}; do
+  rm -f "$s.skill"
+  zip -qr "$s.skill" "$s" -x "*.DS_Store"
+  echo "rebuilt $s.skill:"
+  unzip -l "$s.skill"
+done

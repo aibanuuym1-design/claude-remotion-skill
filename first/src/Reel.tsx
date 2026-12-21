@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, interpolate, staticFile } from "remotion";
+import { AbsoluteFill, interpolate } from "remotion";
 import { Footage, Icon, PalCtx, Sfx, W, WINE, cl, ease, pop, useT } from "./kit";
 import { WORDS } from "./words";
 import { GlowWord, Look, Small } from "./Samples2";
@@ -139,7 +139,6 @@ export const Reel: React.FC = () => (
     <Calm />
     <FinaleChips />
     <Band />
-    <Audio src={staticFile("music/bed_n.wav")} volume={0.22} />
     <Sfx at={0.05} src="whoosh" v={0.12} />
     {[9.44, 14.98, 16.88].map((a) => <Sfx key={a} at={a} src="whoosh" v={0.09} />)}
     {[10.32, 12.34, 15.05, 18.66, 21.24, 24.28, 25.22, 27.26].map((a) => <Sfx key={a} at={a} src="pop" v={0.09} />)}

@@ -140,7 +140,9 @@ $('#form').addEventListener('submit', e => {
   const lines = [t('waHello'), '', `${t('waName')}: ${f.get('name')}`, `${t('waPhone')}: ${f.get('phone')}`,
     `${t('waSvc')}: ${f.get('svc')}`, `${t('waDoc')}: ${f.get('doc')}`];
   if (f.get('msg')) lines.push(`${t('waMsg')}: ${f.get('msg')}`);
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
+  const w = window.open(url, '_blank');
+  if (!w) { const a = $('#waLink'); a.href = url; a.style.display = 'inline-flex'; }
 });
 
 // Шапка

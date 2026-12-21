@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AYALA — женская клиника в Астане</title>
+<meta name="description" content="Женская клиника AYALA в Астане: гинеколог, УЗИ, чек-апы, планирование и ведение беременности.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%235B2E36'/%3E%3Cpath d='M20 9c4 5 4 12 0 20-4-8-4-15 0-20z' fill='%23F7E9E4'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="petals"></canvas>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="#C68E86"/><path d="M20 8c4.5 5.5 4.5 13 0 22-4.5-9-4.5-16.5 0-22z" fill="#5B2E36"/><path d="M20 30c-6-2-10-7-10-13 4 1 8 5 10 13zM20 30c6-2 10-7 10-13-4 1-8 5-10 13z" fill="#C68E86"/></svg>
+      <div>AYALA<small data-i18n="logoSub">женская клиника</small></div>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#chief" data-i18n="nChief">Главврач</a>
+      <a href="#team" data-i18n="nTeam">Команда</a>
+      <a href="#services" data-i18n="nSvc">Услуги и цены</a>
+      <a href="#plan" data-i18n="nPlan">Беременность</a>
+      <a href="#faq" data-i18n="nFaq">Вопросы</a>
+      <a href="#contacts" data-i18n="nCt">Контакты</a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang"><button data-lang="kz">ҚАЗ</button><button data-lang="ru" class="on">РУС</button></div>
+      <a href="#book" class="btn sm" data-i18n="bookBtn">Записаться</a>
+      <button class="burger" id="burger" aria-label="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" data-i18n="heroEye">Женская клиника · Астана</div>
+      <h1><span class="ln"><span data-i18n="h1a">Забота о женском</span></span><span class="ln"><span data-i18n="h1b">здоровье —</span></span><span class="ln"><span data-i18n="h1c"><em>в надёжных руках</em></span></span></h1>
+      <p class="lead" data-i18n="heroLead">Команда из пяти специалистов во главе с главным врачом-гинекологом. Приём, УЗИ, анализы и чек-апы — в одном месте и за один визит.</p>
+      <div class="hero-cta">
+        <a href="#book" class="btn" data-i18n="heroBtn">Записаться на приём</a>
+        <a href="#services" class="btn ghost" data-i18n="heroBtn2">Услуги и цены</a>
+      </div>
+      <div class="hero-meta">
+        <div><b data-count="19">0</b><span data-i18n="m1">лет опыта главврача</span></div>
+        <div><b data-count="12000" data-suffix="+">0</b><span data-i18n="m2">пациенток</span></div>
+        <div><b data-count="5">0</b><span data-i18n="m3">специалистов</span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="photo" data-photo="img/team.jpg">
+        <svg class="ph-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="17" cy="17" r="6"/><circle cx="32" cy="18" r="5"/><path d="M6 40c0-7 5-12 11-12s11 5 11 12M26 40c0-5 3-10 7-10s8 4 8 10"/></svg>
+        <div class="ph-t" data-i18n="phTeam">Общее фото команды</div>
+        <div class="ph-f">img/team.jpg</div>
+      </div>
+      <svg class="lotus" viewBox="0 0 200 170">
+        <g class="lotus-in">
+          <path class="pt" style="--r:-38deg" d="M100 150C70 130 52 100 60 64c20 14 36 46 40 86z" fill="#EAC3BA"/>
+          <path class="pt" style="--r:38deg" d="M100 150c30-20 48-50 40-86-20 14-36 46-40 86z" fill="#EAC3BA"/>
+          <path class="pt" style="--r:-14deg" d="M100 150c-22-26-28-62-12-98 16 22 20 58 12 98z" fill="#DDA79D"/>
+          <path class="pt" style="--r:14deg" d="M100 150c22-26 28-62 12-98-16 22-20 58-12 98z" fill="#DDA79D"/>
+          <path class="pt" d="M100 150c-14-34-14-74 0-112 14 38 14 78 0 112z" fill="#C68E86"/>
+        </g>
+      </svg>
+      <div class="badge"><span class="dot"></span><div><b data-i18n="badgeT">Приём сегодня</b><span data-i18n="badgeS">есть свободные окна</span></div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"></div>
+</section>
+
+<svg class="flow" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 60C200 10 360 90 560 50S900 0 1080 40s280 30 360 0"/></svg>
+
+<!-- ============ CHIEF ============ -->
+<section id="chief">
+  <div class="wrap chief-grid">
+    <div class="chief-photo rv">
+      <div class="photo" data-photo="img/chief.jpg">
+        <svg class="ph-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="17" r="8"/><path d="M9 42c0-9 7-15 15-15s15 6 15 15"/></svg>
+        <div class="ph-t" data-i18n="phChief">Фото главного врача</div>
+        <div class="ph-f">img/chief.jpg</div>
+      </div>
+      <div class="ring">
+        <svg viewBox="0 0 150 150"><defs><path id="circ" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text><textPath href="#circ" data-i18n="ringTxt">главный врач · акушер-гинеколог · </textPath></text></svg>
+        <div class="core">A</div>
+      </div>
+    </div>
+    <div class="chief">
+      <div class="eyebrow rv" data-i18n="chiefEye">Главный врач клиники</div>
+      <h3 class="rv d1" data-i18n="chiefName">Жұмабекова Айгерім Серікқызы</h3>
+      <div class="role rv d1" data-i18n="chiefRole">Акушер-гинеколог высшей категории, кандидат медицинских наук</div>
+      <p class="rv d2" data-i18n="chiefBio">Более 19 лет помогает женщинам на каждом этапе жизни — от первого визита к гинекологу до планирования беременности и периода менопаузы. Основала AYALA, чтобы у женщин Астаны было место, где их слышат и объясняют всё простым языком.</p>
+      <div class="facts rv d3">
+        <div class="fact"><b data-count="19">0</b><span data-i18n="f1">лет стажа</span></div>
+        <div class="fact"><b data-count="3500" data-suffix="+">0</b><span data-i18n="f2">родов принято</span></div>
+        <div class="fact"><b data-count="24">0</b><span data-i18n="f3">научные статьи</span></div>
+      </div>
+      <ul class="ticks rv d3" id="chiefTicks"></ul>
+      <blockquote class="rv d4" data-i18n="chiefQuote">«Регулярный осмотр — это не страх, а забота о себе. Моя задача — чтобы вам было спокойно и понятно».</blockquote>
+      <a href="#book" class="btn rv d4" data-i18n="chiefBtn">Записаться к главврачу</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="team" class="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow rv" data-i18n="teamEye">Наша команда</div>
+        <h2 class="rv d1" data-i18n="teamH">Специалисты, которые <em>рядом с вами</em></h2>
+      </div>
+      <p class="lead rv d2" data-i18n="teamLead">Каждый член команды работает в связке с главврачом: УЗИ, анализы и консультации согласованы между собой — вам не нужно ходить по разным клиникам.</p>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+</section>
+
+<!-- ============ WHY / CYCLE ============ -->
+<section id="why">
+  <div class="wrap why-grid">
+    <div class="cycle rv" id="cycle">
+      <svg viewBox="0 0 460 460">
+        <circle class="track" cx="230" cy="230" r="200"/>
+        <circle class="prog" cx="230" cy="230" r="200" transform="rotate(-90 230 230)"/>
+        <g class="moon"><circle cx="230" cy="30" r="12" fill="#5B2E36"/><circle cx="230" cy="30" r="22" fill="none" stroke="#C68E86" opacity=".5"/></g>
+        <circle cx="430" cy="230" r="6" fill="#A3B4A0"/><circle cx="230" cy="430" r="6" fill="#C68E86"/><circle cx="30" cy="230" r="6" fill="#A3B4A0"/>
+        <text class="lbl" x="230" y="-6" text-anchor="middle" data-i18n="cy1">Профилактика</text>
+        <text class="lbl" x="466" y="234" text-anchor="start" data-i18n="cy2">Диагностика</text>
+        <text class="lbl" x="230" y="474" text-anchor="middle" data-i18n="cy3">Лечение</text>
+        <text class="lbl" x="-6" y="234" text-anchor="end" data-i18n="cy4">Поддержка</text>
+      </svg>
+      <div class="center"><b>1</b><span data-i18n="cyC">визит — полная картина вашего здоровья</span></div>
+    </div>
+    <div>
+      <div class="eyebrow rv" data-i18n="whyEye">Почему AYALA</div>
+      <h2 class="rv d1" data-i18n="whyH">Бережно, <em>понятно</em> и без очередей</h2>
+      <div class="why-list" id="whyList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="svc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow rv" data-i18n="svcEye">Услуги и цены</div>
+        <h2 class="rv d1" data-i18n="svcH">Чек-апы и <em>приёмы</em></h2>
+      </div>
+      <p class="lead rv d2" data-i18n="svcLead">Чек-ап — это готовая программа: приём врача, УЗИ и анализы одним пакетом и выгоднее, чем по отдельности.</p>
+    </div>
+    <div class="tabs rv"><button class="on" data-tab="p1" data-i18n="tab1">Чек-апы</button><button data-tab="p2" data-i18n="tab2">Прайс-лист</button></div>
+    <div class="pane on" id="p1"><div class="chk-grid" id="chkGrid"></div></div>
+    <div class="pane" id="p2"><div class="price-list" id="priceList"></div></div>
+    <p class="note" data-i18n="svcNote">* Цены указаны в тенге и носят ознакомительный характер. Точную стоимость уточняйте у администратора.</p>
+  </div>
+</section>
+
+<!-- ============ PREGNANCY PLANNING ============ -->
+<section id="plan" class="plan">
+  <div class="wrap">
+    <div class="plan-card">
+      <svg class="cells" viewBox="0 0 260 260"><circle class="c1" cx="110" cy="130" r="54"/><circle class="c2" cx="150" cy="130" r="54"/><circle cx="130" cy="130" r="110" opacity=".35"/></svg>
+      <div>
+        <div class="eyebrow rv" data-i18n="planEye">Планирование и ведение беременности</div>
+        <h2 class="rv d1" data-i18n="planH">Готовимся к встрече <em>с малышом</em> вместе</h2>
+        <svg class="beat rv d2" viewBox="0 0 600 120" preserveAspectRatio="none"><path d="M0 60h150l18-30 22 70 22-90 20 80 16-30h120l18-30 22 70 22-90 20 80 16-30h134"/></svg>
+        <p class="lead rv d2" data-i18n="planLead">От первого обследования до родов вас ведёт одна команда: гинеколог, врач УЗИ и акушерка. Все анализы и скрининги — по графику, напомним заранее.</p>
+        <a href="#book" class="btn rv d3" style="margin-top:28px" data-i18n="planBtn">Записаться на консультацию</a>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING + CONTACTS ============ -->
+<section id="book">
+  <div class="wrap book-grid">
+    <div id="contacts">
+      <div class="eyebrow rv" data-i18n="bookEye">Запись и контакты</div>
+      <h2 class="rv d1" data-i18n="bookH">Ждём вас <em>в AYALA</em></h2>
+      <p class="lead rv d2" data-i18n="bookLead">Оставьте заявку — администратор ответит в WhatsApp в течение 15 минут и подберёт удобное время.</p>
+      <div class="contacts rv d3">
+        <div class="ct"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small data-i18n="cAddrT">Адрес</small><b data-i18n="cAddr">г. Астана, ул. Сығанақ, 25, 1 этаж</b></div></div>
+        <div class="ct"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><div><small data-i18n="cPhT">Телефон / WhatsApp</small><b><a href="tel:+77075554410">+7 707 555 44 10</a></b></div></div>
+        <div class="ct"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small data-i18n="cHrT">Часы работы</small><b data-i18n="cHr">Пн–Сб 08:00–20:00 · Вс 09:00–15:00</b></div></div>
+      </div>
+      <div class="photo map rv d4" data-photo="img/map.jpg">
+        <svg class="ph-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10l13-5 14 5 13-5v33l-13 5-14-5-13 5z"/><path d="M17 5v33M31 10v33"/></svg>
+        <div class="ph-t" data-i18n="phMap">Место для карты 2GIS</div>
+      </div>
+    </div>
+    <form class="form rv d2" id="form">
+      <h3 style="font-size:32px" data-i18n="formH">Онлайн-запись</h3>
+      <label><span data-i18n="fName">Ваше имя</span><input name="name" required data-ph="fNamePh" placeholder="Например, Аружан"></label>
+      <label><span data-i18n="fPhone">Телефон</span><input name="phone" type="tel" required placeholder="+7 7__ ___ __ __"></label>
+      <label><span data-i18n="fSvc">Услуга</span><select name="svc" id="fSvc"></select></label>
+      <label><span data-i18n="fDoc">Специалист</span><select name="doc" id="fDoc"></select></label>
+      <label><span data-i18n="fMsg">Комментарий</span><textarea name="msg" rows="3" data-ph="fMsgPh" placeholder="Удобное время, вопросы"></textarea></label>
+      <button class="btn" type="submit" data-i18n="fBtn">Отправить в WhatsApp</button>
+      <p class="fine" data-i18n="fFine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:46px">
+      <div class="eyebrow rv" data-i18n="faqEye">Частые вопросы</div>
+      <h2 class="rv d1" data-i18n="faqH">Отвечаем <em>заранее</em></h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="logo" style="margin-bottom:16px">AYALA<small data-i18n="logoSub">женская клиника</small></div>
+        <p data-i18n="fAbout">Женская клиника в Астане. Гинекология, УЗИ-диагностика, чек-апы, планирование и ведение беременности.</p>
+      </div>
+      <div><h6 data-i18n="fNav">Разделы</h6><ul><li><a href="#chief" data-i18n="nChief">Главврач</a></li><li><a href="#team" data-i18n="nTeam">Команда</a></li><li><a href="#services" data-i18n="nSvc">Услуги и цены</a></li><li><a href="#faq" data-i18n="nFaq">Вопросы</a></li></ul></div>
+      <div><h6 data-i18n="nCt">Контакты</h6><ul><li data-i18n="cAddr">г. Астана, ул. Сығанақ, 25, 1 этаж</li><li><a href="tel:+77075554410">+7 707 555 44 10</a></li><li>info@ayala-clinic.kz</li></ul></div>
+      <div><h6 data-i18n="cHrT">Часы работы</h6><ul><li data-i18n="hr1">Пн–Сб 08:00–20:00</li><li data-i18n="hr2">Вс 09:00–15:00</li></ul></div>
+    </div>
+    <div class="f-bot"><span data-i18n="lic">Лицензия № 00000XX от 01.01.2024 · ТОО «AYALA Clinic»</span><span data-i18n="warn">Имеются противопоказания. Необходима консультация специалиста.</span></div>
+  </div>
+</footer>
+
+<a class="wa" id="waBtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

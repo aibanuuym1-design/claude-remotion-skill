@@ -70,17 +70,17 @@ header .btn{min-height:44px;padding:0 20px;font-size:14px}
 .hero .txt{padding:60px 48px 70px 0}
 .vid{position:absolute;top:0;right:0;width:50%;height:100%;z-index:1}
 .vid{container-type:size;overflow:hidden}
-.stage{position:absolute;left:50%;top:50%;width:max(100cqw,56cqh);aspect-ratio:896/1600;transform:translate(-50%,-52%);animation:kb 24s ease-in-out infinite alternate}
+.stage{position:absolute;left:50%;top:50%;width:max(100cqw,56cqh);aspect-ratio:896/1600;transform:translate(-50%,-52%);animation:kb 24s ease-in-out infinite alternate;will-change:transform;backface-visibility:hidden}
 .stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.beam{position:absolute;top:-5%;height:62%;border-radius:50%;background:linear-gradient(180deg,rgba(255,226,170,.0),rgba(255,226,170,.22) 30%,rgba(255,214,150,.06) 85%,transparent);filter:blur(14px);mix-blend-mode:screen;transform-origin:50% 0;animation:beam 7s ease-in-out infinite}
+.beam{position:absolute;top:-5%;height:62%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,222,160,.20),rgba(255,214,150,.07) 55%,transparent 75%);opacity:.6;will-change:opacity;animation:beam 7s ease-in-out infinite}
 .b1{left:36%;width:9%;animation-delay:-2s}
 .b2{left:47%;width:7%;animation-duration:9s}
 .b3{left:56%;width:6%;animation-delay:-4s;animation-duration:8s}
-.bglow{position:absolute;left:50%;top:57%;width:56%;aspect-ratio:1.4;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,90,.55),rgba(255,160,60,.18) 55%,transparent);mix-blend-mode:screen;animation:glow 3.6s ease-in-out infinite}
+.bglow{position:absolute;left:22%;top:43%;width:56%;height:28%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,90,.42),rgba(255,160,60,.14) 55%,transparent);opacity:.7;will-change:opacity;animation:glow 3.6s ease-in-out infinite}
 @keyframes kb{from{transform:translate(-50%,-52%) scale(1)}to{transform:translate(-50%,-53.5%) scale(1.07)}}
-@keyframes beam{0%,100%{opacity:.55;transform:skewX(-3deg)}50%{opacity:1;transform:skewX(3deg)}}
-@keyframes glow{0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(.95)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}70%{opacity:.8}}
+@keyframes beam{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes glow{0%,100%{opacity:.55}45%{opacity:1}70%{opacity:.75}}
 .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0906 0%,rgba(12,9,6,.55) 14%,rgba(12,9,6,0) 38%),linear-gradient(0deg,#0c0906 0%,rgba(12,9,6,0) 22%)}
 .hq{font-size:clamp(28px,3vw,40px);line-height:1.7;color:#e6c77f;text-align:start;margin-bottom:14px}
 .hero h1{font-size:clamp(28px,3.2vw,46px);font-weight:700;line-height:1.14;color:#fbf6ec}
@@ -490,10 +490,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   if (cv && !reduce) {
     const cx = cv.getContext('2d');
     let W = 0, H = 0, dpr = 1;
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const size = () => { const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (w === W && h === H && d === dpr) return; dpr = d; W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const spr = document.createElement('canvas'); spr.width = spr.height = 64; { const g2 = spr.getContext('2d'), g = g2.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,224,160,1)'); g.addColorStop(.35, 'rgba(255,200,110,.55)'); g.addColorStop(1, 'rgba(255,170,70,0)'); g2.fillStyle = g; g2.fillRect(0, 0, 64, 64); }
     const sparksRO = new ResizeObserver(size); sparksRO.observe(cv); size();
     const spawn = () => ({ x: W * (.5 + (Math.random() - .5) * .3), y: H * (.56 + Math.random() * .03), vx: (Math.random() - .5) * .25, vy: -(.25 + Math.random() * .7), r: .6 + Math.random() * 1.8, life: 0, max: 160 + Math.random() * 240, ph: Math.random() * 6.28 });
-    const ps = Array.from({length: 70}, () => { const p = spawn(); p.life = Math.random() * p.max; p.y -= p.life * .4; return p; });
+    const ps = Array.from({length: 50}, () => { const p = spawn(); p.life = Math.random() * p.max; p.y -= p.life * .4; return p; });
     let on = true;
     const vio = new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) requestAnimationFrame(tick); });
     vio.observe(cv);
@@ -507,12 +508,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         p.x += p.vx + Math.sin(p.ph) * .25; p.y += p.vy;
         const t = p.life / p.max, a = t < .15 ? t / .15 : 1 - (t - .15) / .85;
         if (t >= 1 || p.y < 0) { ps[i] = spawn(); continue; }
-        const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        g.addColorStop(0, 'rgba(255,214,140,' + (a * .95).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(255,170,70,0)');
-        cx.fillStyle = g;
-        cx.beginPath(); cx.arc(p.x, p.y, p.r * 4, 0, 6.283); cx.fill();
+        const d = p.r * 8;
+        cx.globalAlpha = Math.max(0, a * .9);
+        cx.drawImage(spr, p.x - d / 2, p.y - d / 2, d, d);
       }
+      cx.globalAlpha = 1;
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);

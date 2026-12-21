@@ -65,12 +65,12 @@ header .btn{min-height:44px;padding:0 20px;font-size:14px}
 @media(max-width:480px){header .btn span{display:none}header .btn{padding:0 13px}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:#0b0a08;color:#f3ece0}
+.hero{position:relative;overflow:hidden;background:#120d08;color:#f3ece0}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - 72px);align-items:center}
 .hero .txt{padding:60px 48px 70px 0}
 .vid{position:absolute;top:0;right:0;width:50%;height:100%;z-index:1}
-.vid video,.vid img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
-.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0a08 0%,rgba(11,10,8,.55) 14%,rgba(11,10,8,0) 38%),linear-gradient(0deg,#0b0a08 0%,rgba(11,10,8,0) 22%)}
+.vid video,.vid img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120d08 0%,rgba(18,13,8,.55) 14%,rgba(18,13,8,0) 38%),linear-gradient(0deg,#120d08 0%,rgba(18,13,8,0) 22%)}
 .hq{font-size:clamp(28px,3vw,40px);line-height:1.7;color:#e6c77f;text-align:start;margin-bottom:14px}
 .hero h1{font-size:clamp(28px,3.2vw,46px);font-weight:700;line-height:1.14;color:#fbf6ec}
 .hero .src{font-size:14px;color:#bfa978;margin:18px 0 34px}
@@ -84,7 +84,7 @@ header .btn{min-height:44px;padding:0 20px;font-size:14px}
 @media(max-width:880px){
   .hero .wrap{grid-template-columns:1fr;min-height:0}
   .vid{position:relative;width:auto;height:62svh;margin:0 -20px}
-  .vid::after{background:linear-gradient(0deg,#0b0a08 0%,rgba(11,10,8,0) 40%)}
+  .vid::after{background:linear-gradient(0deg,#120d08 0%,rgba(18,13,8,0) 40%)}
   .hero .txt{padding:0 0 60px;margin-top:-90px;position:relative}
 }
 
@@ -273,8 +273,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <main id="top">
   <div class="hero" id="hero">
     <div class="vid" aria-hidden="true">
-      <video id="qvid" autoplay muted loop playsinline preload="auto" poster="media/quran-poster.jpg">
-        <source src="media/quran.mp4" type="video/mp4">
+      <video id="qvid" autoplay muted loop playsinline preload="auto" poster="media/quran-poster.jpg?v=2">
+        <source src="media/quran.mp4?v=2" type="video/mp4">
       </video>
     </div>
     <div class="wrap">

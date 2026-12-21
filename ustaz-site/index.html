@@ -224,6 +224,8 @@ section{padding:110px 0}
 .plan li{padding-left:22px;position:relative}
 .plan li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;transform:rotate(45deg);background:var(--rose)}
 .plan.main li::before{background:#e6c77f}
+.plan li.free{font-weight:700;color:var(--rose)}
+.plan.main li.free{color:#e6c77f}
 .plan li.no{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
 .plan li.no::before{content:"×";background:none;transform:none;width:auto;height:auto;top:-.05em;left:3px;color:#b5524a;font-weight:700;text-decoration:none}
 .plan .btn{justify-content:center}
@@ -339,11 +341,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <svg><use href="#cap"/></svg>
           <p>2013 жылы <b>«Нұр-Мүбарак» Египет ислам мәдениеті университетін</b> бітірген. Теолог.</p>
         </div>
-        <ul>
-          <li><svg><use href="#st"/></svg><span>Әр шәкірттің оқуын тыңдап, қатесін жеке түзетемін</span></li>
-          <li><svg><use href="#st"/></svg><span>Онлайн да, офлайн да оқуға болады — офлайн сабақтар Сәтбаев пен Жезқазғанда</span></li>
-          <li><svg><use href="#st"/></svg><span>Үй тапсырмасы мен оқуды тексеру тұрақты түрде</span></li>
-        </ul>
         </div>
       </div>
     </div>
@@ -368,11 +365,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <h2>Оқу құны</h2>
         <p class="lead">Онлайн (бейнебайланыс арқылы) немесе офлайн (Сәтбаев, Жезқазған) — бағасы бірдей. Сабақ кестесін WhatsApp арқылы нақтылап алыңыз.</p>
       </div>
-      <div class="trial reveal">
-        <svg><use href="#gift"/></svg>
-        <div><b>Алғашқы сынақ сабақ — тегін</b><span>Ұстазбен танысып, деңгейіңізді анықтап, сабақ қалай өтетінін көресіз. Ешқандай міндеттеме жоқ.</span></div>
-        <a class="btn dark wa" data-full="Тегін сынақ сабаққа жазылғым келеді." href="#">Тегін сабаққа жазылу</a>
-      </div>
       <div class="plans">
         <div class="plan reveal">
           <span class="type">Дайын сабақтар · бір рет төлем</span>
@@ -385,7 +377,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <span class="type">Топтық сабақ · онлайн немесе офлайн</span>
           <h3>Құранға түсу / жаттау</h3>
           <div class="price">20 000 ₸<small>/ ай</small></div>
-          <ul><li>Шағын топпен ұстазбен бірге</li><li>Онлайн немесе офлайн (Сәтбаев, Жезқазған)</li><li>Үй тапсырмасы және оны тексеру</li><li>Әр шәкірттің оқуын тыңдау</li></ul>
+          <ul><li class="free">Алғашқы сынақ сабақ — тегін</li><li>Шағын топпен ұстазбен бірге</li><li>Онлайн немесе офлайн (Сәтбаев, Жезқазған)</li><li>Үй тапсырмасы және оны тексеру</li><li>Әр шәкірттің оқуын тыңдау</li></ul>
           <a class="btn line wa" data-full="Топтық сабаққа жазылғым келеді." href="#">Жазылу</a>
         </div>
         <div class="plan main reveal">
@@ -393,7 +385,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <span class="type">Жеке сабақ · онлайн немесе офлайн</span>
           <h3>Құранға түсу / жаттау</h3>
           <div class="price">50 000 ₸<small>/ ай</small></div>
-          <ul><li>Ұстазбен бірге-бір</li><li>Онлайн немесе офлайн (Сәтбаев, Жезқазған)</li><li>Үй тапсырмасы және оны тексеру</li><li>Өз қарқыныңызбен, ыңғайлы уақытта</li></ul>
+          <ul><li class="free">Алғашқы сынақ сабақ — тегін</li><li>Ұстазбен бірге-бір</li><li>Онлайн немесе офлайн (Сәтбаев, Жезқазған)</li><li>Үй тапсырмасы және оны тексеру</li><li>Өз қарқыныңызбен, ыңғайлы уақытта</li></ul>
           <a class="btn light wa" data-full="Жеке сабаққа жазылғым келеді." href="#">Жазылу</a>
         </div>
       </div>

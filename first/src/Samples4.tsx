@@ -80,16 +80,16 @@ export const StyleEditorial: React.FC = () => (
 );
 
 // ═════════ 2. SOFT BAND: captions inside a slate band at the bottom, step tab on its top edge ═════════
-const BandCaptions: React.FC = () => {
+const BandCaptions: React.FC<{ band?: string; tab?: string }> = ({ band = "rgba(52,70,90,0.9)", tab = SL }) => {
   const { t, f, fps } = useT();
   const g = useGroup();
   const st = useStep();
   const bandIn = interpolate(t, [0.1, 0.5], [0, 1], { ...cl, easing: ease });
   return (
-    <div style={{ position: "absolute", left: 70, width: 940, top: 1330, height: 130, borderRadius: 32, background: "rgba(52,70,90,0.9)", backdropFilter: "blur(14px)",
+    <div style={{ position: "absolute", left: 70, width: 940, top: 1330, height: 130, borderRadius: 32, background: band, backdropFilter: "blur(14px)",
       transform: `scaleX(${bandIn})`, display: "flex", alignItems: "center", justifyContent: "center", gap: 20, boxShadow: "0 18px 40px rgba(52,70,90,0.2)" }}>
       {st ? (() => { const p = pop(fps, f, st.at, 12); return (
-        <div style={{ position: "absolute", top: -34, left: 34, background: "#fff", color: SL, borderRadius: 999, padding: "10px 26px", fontFamily: "Montserrat", fontWeight: 900, fontSize: 28, letterSpacing: 2, transform: `scale(${p})`, transformOrigin: "left bottom", boxShadow: "0 6px 18px rgba(52,70,90,0.18)" }}>
+        <div style={{ position: "absolute", top: -34, left: 34, background: "#fff", color: tab, borderRadius: 999, padding: "10px 26px", fontFamily: "Montserrat", fontWeight: 900, fontSize: 28, letterSpacing: 2, transform: `scale(${p})`, transformOrigin: "left bottom", boxShadow: "0 6px 18px rgba(52,70,90,0.18)" }}>
           {st.n} · {st.title.toUpperCase()}
         </div>); })() : null}
       {g ? g.words.map((w, j) => {
@@ -102,7 +102,7 @@ const BandCaptions: React.FC = () => {
     </div>
   );
 };
-const Chips: React.FC = () => {
+const Chips: React.FC<{ ink?: string }> = ({ ink = SL }) => {
   const { t, f, fps } = useT();
   const st = useStep();
   if (!st) return null;
@@ -112,8 +112,8 @@ const Chips: React.FC = () => {
         const p = pop(fps, f, it.at, 13);
         return (
           <div key={it.t} style={{ display: "flex", alignItems: "center", gap: 14, background: "rgba(255,255,255,0.86)", backdropFilter: "blur(14px)", borderRadius: 26, padding: "12px 26px 12px 16px", transform: `scale(${p})`, transformOrigin: "right center", boxShadow: "0 12px 30px rgba(52,70,90,0.15)" }}>
-            <PalCtx.Provider value={{ ...WINE, wine: SL }}><Icon kind={it.icon} at={it.at} size={56} color={SL} /></PalCtx.Provider>
-            <span style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 36, color: SL, whiteSpace: "nowrap" }}>{it.t}</span>
+            <PalCtx.Provider value={{ ...WINE, wine: ink }}><Icon kind={it.icon} at={it.at} size={56} color={ink} /></PalCtx.Provider>
+            <span style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 36, color: ink, whiteSpace: "nowrap" }}>{it.t}</span>
           </div>
         );
       })}
@@ -185,3 +185,23 @@ export const StyleFrame: React.FC = () => (
     <Sfx at={0.05} src="whoosh" v={0.12} /><Sfx at={9.44} src="whoosh" v={0.1} /><Sfx at={10.32} src="pop" v={0.1} /><Sfx at={12.34} src="pop" v={0.1} />
   </AbsoluteFill>
 );
+
+// ═════════ 2b. BAND in the blue palette ═════════
+const INK = "#2C3E50";
+const blueLook = (c1: string, c2: string, c3: string, glow: string): Look => ({
+  pal: { ...WINE, wine: INK, text: INK },
+  word: { font: "Montserrat", weight: 900, size: 128, spacing: -4, top: 352, grad: `linear-gradient(180deg, ${c1} 0%, ${c2} 50%, ${c3} 100%)`,
+    glow: `0 0 10px rgba(${glow},0.85), 0 0 34px rgba(${glow},0.6), 0 0 80px rgba(${glow},0.45)` },
+  small: { font: "Montserrat", weight: 900, size: 40, spacing: 4, color: INK, caps: true },
+});
+const makeBand = (lk: Look): React.FC => () => (
+  <AbsoluteFill style={{ background: "#fff" }}>
+    <Footage behind={<GlowWord look={lk} />} matteUntil={3.6} />
+    <Small look={lk} />
+    <Chips ink={INK} />
+    <BandCaptions band="rgba(26,54,93,0.86)" tab="#1A365D" />
+    <Sfx at={0.05} src="whoosh" v={0.12} /><Sfx at={9.44} src="pop" v={0.1} /><Sfx at={10.32} src="pop" v={0.1} /><Sfx at={12.34} src="pop" v={0.1} />
+  </AbsoluteFill>
+);
+export const BandDeep = makeBand(blueLook("#3F78BD", "#1D4E89", "#143A68", "60,120,200"));
+export const BandSky = makeBand(blueLook("#63A0DE", "#2B6CB0", "#1F568F", "70,140,220"));

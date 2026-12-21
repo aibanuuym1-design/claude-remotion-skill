@@ -93,7 +93,7 @@ const Address: React.FC = () => {
         </div>
         <div>
           <div style={{ fontFamily: MS, fontWeight: 700, fontSize: 36, color: "rgba(107,29,74,0.75)", opacity: l1, transform: `translateX(${(1 - l1) * 16}px)` }}>Астана қаласы</div>
-          <div style={{ fontFamily: MS, fontWeight: 900, fontSize: 58, letterSpacing: -1.5, color: PLUM, opacity: l2, transform: `translateX(${(1 - l2) * 16}px)`, whiteSpace: "nowrap" }}>Роза Бағланов 4</div>
+          <div style={{ fontFamily: MS, fontWeight: 900, fontSize: 58, letterSpacing: -1.5, color: PLUM, opacity: l2, transform: `translateX(${(1 - l2) * 16}px)`, whiteSpace: "nowrap" }}>Роза Бағланова 4</div>
         </div>
       </div>
     </div>

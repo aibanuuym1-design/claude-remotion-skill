@@ -112,7 +112,16 @@ section{padding:110px 0}
 .center{text-align:center}.center .lead{margin-inline:auto}
 
 /* about */
-.about .wrap{max-width:880px}
+.about .wrap{max-width:1120px}
+.about-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.ph{position:relative;margin:0;padding:0 0 18px 18px}
+.ph::before{content:"";position:absolute;left:0;bottom:0;width:calc(100% - 18px);height:calc(100% - 18px);border:1.5px solid var(--gold);border-radius:220px 220px 26px 26px;opacity:.7}
+.ph .fr{position:relative;border-radius:220px 220px 26px 26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(40,25,10,.45)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in .ph img{transform:scale(1)}
+.ph figcaption{position:absolute;right:-6px;bottom:38px;background:var(--wine);color:#f3e6c8;font-family:var(--serif);font-weight:700;font-size:14px;padding:10px 16px;border-radius:14px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.ph figcaption small{display:block;font-family:inherit;font-weight:500;font-size:11.5px;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+@media(max-width:880px){.about-grid{grid-template-columns:1fr}.ph{max-width:420px;width:100%;margin:0 auto 8px}}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0 18px}
 .stat{padding:22px 20px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
 .stat b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1;color:var(--rose);letter-spacing:-.02em}
@@ -309,7 +318,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
   <section class="about" id="about">
     <div class="wrap">
-      <div class="reveal">
+      <div class="reveal about-grid">
+        <figure class="ph"><div class="fr"><img src="img/rahima2.webp" alt="Рахима ұстаз" width="900" height="1081" loading="lazy"></div><figcaption><small>Ұстаз</small>Рахима Талипбекова</figcaption></figure>
+        <div>
         <p class="kicker">Ұстаз туралы</p>
         <h2>Ұстаз-теолог, 10 жылдық тәжірибесі бар Құран ұстазы</h2>
         <div class="stats">
@@ -326,6 +337,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <li><svg><use href="#st"/></svg><span>Онлайн сабақ — қай қаладан болсаңыз да қатыса аласыз</span></li>
           <li><svg><use href="#st"/></svg><span>Үй тапсырмасы мен оқуды тексеру тұрақты түрде</span></li>
         </ul>
+        </div>
       </div>
     </div>
   </section>

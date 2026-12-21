@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рахима ұстаз — тәжуид және Құран жаттау</title>
-<meta name="claude:search" content="Құран үйрету сайты: тәжуид пен Құран жаттау (хифз) курстары, тек онлайн, алғашқы сынақ сабақ тегін. Қара және алтын түсті, бас экранда алтын жарықтағы Құран суреті, ұшқындар анимациясы, араб әліпбиі жүгіртпесі. Бағалар, сабақ барысы, жиі сұрақтар және WhatsApp арқылы жазылу. Quran school landing page.">
+<meta name="claude:search" content="Құран үйрету сайты: тәжуид пен Құран жаттау (хифз) курстары, тек онлайн, алғашқы сынақ сабақ тегін. Ашық піл сүйегі мен алтын түсті, исламдық геометриялық өрнек, бас экранда михраб доғасындағы алтын жарықтағы Құран суреті, ұшқындар анимациясы, араб әліпбиі жүгіртпесі. Бағалар, сабақ барысы, жиі сұрақтар және WhatsApp арқылы жазылу. Quran school landing page.">
 <meta name="description" content="Рахима Талипбекова — тәжуид және Құран жаттау ұстазы. Онлайн сабақтар. Алғашқы сынақ сабақ — тегін.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --sand:light-dark(#faf6ee,#0e0d0b);
   --paper:light-dark(#ffffff,#171512);
   --ink:light-dark(#1b1813,#f3ece0);
@@ -281,6 +281,50 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .reveal{opacity:1;transform:none}
   .flip{display:none}
 }
+
+/* ===== B2 · Күндізгі геометрия ===== */
+:root{--goldtxt:#9a7428;--brown:#2a2116;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23b8913f' stroke-opacity='.2'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3Cpath d='M0 0L22 22M80 0L58 22M0 80L22 58M80 80L58 58'/%3E%3C/g%3E%3C/svg%3E")}
+.hero{background:radial-gradient(ellipse at 50% 28%,#fff 0%,#f8f1e3 55%,#efe4cd 100%);color:var(--brown)}
+.hero::before{content:"";position:absolute;inset:0;background:var(--pat);opacity:.9;pointer-events:none}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100svh;padding:64px 20px 56px}
+.hero .vid{position:relative;top:auto;right:auto;width:min(340px,74vw);height:auto;aspect-ratio:300/340;border-radius:999px 999px 0 0;border:1.5px solid #c9a45c;box-shadow:0 0 0 8px rgba(255,255,255,.7),0 0 0 9px rgba(201,164,92,.35),0 34px 70px -30px rgba(120,85,20,.65);margin:0 0 30px;flex:none}
+.hero .vid::after{background:linear-gradient(180deg,transparent 72%,rgba(12,9,6,.35))}
+.hero .txt{padding:0;max-width:900px}
+.hq{color:var(--goldtxt);text-align:center}
+.hero h1{color:var(--brown)}
+.hero .src{color:#8a6a2a;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+@media(max-width:880px){.hero .vid{height:auto;margin:0 0 24px}.hero .txt{margin-top:0;padding:0}.hero .wrap{min-height:0;padding:44px 20px 48px}}
+.alif{background:#fff;color:var(--goldtxt);border-block:1px solid #e3d2a8}
+.alif .track span:nth-child(4n+2){color:#c9a45c}.alif .track span:nth-child(5n+3){color:#6b4c14}
+.ctitle .ic{background:linear-gradient(135deg,#f0d692,#c9a45c);color:#2a1d08;box-shadow:0 0 0 6px #fff,0 0 0 7px #e3d2a8,0 14px 30px -14px rgba(120,85,20,.6)}
+.ph figcaption{background:#fff;color:var(--brown);border:1px solid #e3d2a8;box-shadow:0 12px 30px -14px rgba(120,85,20,.45)}
+.ph figcaption small{color:var(--goldtxt)}
+.edu{background:linear-gradient(135deg,#f8ecca,#ecd59f);color:#2a1d08;border:1px solid #dcc796}
+.edu svg{color:#6b4c14}.edu b{color:#6b4c14}
+.prices{position:relative}
+.prices::before,.contact::before{content:"";position:absolute;inset:0;background:var(--pat);opacity:.7;pointer-events:none}
+.prices .wrap,.contact .wrap{position:relative}
+.plans{align-items:end}
+.plan{border-radius:220px 220px 26px 26px;padding:58px 32px 32px;text-align:center;background:#fff;border-color:#dcc796;box-shadow:0 18px 40px -26px rgba(120,85,20,.45)}
+.plan .ar.pt{font-size:34px;line-height:1.4;color:var(--goldtxt);text-align:center}
+.plan ul{text-align:left;justify-self:center;width:fit-content;margin-inline:auto}
+.plan .price{color:var(--goldtxt)}
+.plan.main{background:linear-gradient(135deg,#f0d692,#c9a45c);color:#2a1d08;border-color:#b8913f;padding-top:72px;box-shadow:0 30px 60px -26px rgba(120,85,20,.6)}
+.plan.main .type,.plan.main .price small{color:#4a3a1c}
+.plan.main .price{color:#2a1d08}
+.plan.main .ar.pt{color:#2a1d08}
+.plan.main li::before{background:#2a1d08}
+.badge{left:50%;transform:translateX(-50%);top:-13px;background:#2a1d08;color:#f0d692}
+.btn.dark2{background:#2a1d08;color:#f6e7c1}
+.btn.dark2:hover{background:#3d2c10}
+.plan .btn.line{border-color:#dcc796}
+.trial{background:#fff;border-color:#dcc796}
+.contact{position:relative;background:radial-gradient(ellipse at 30% 20%,#fff 0%,#f6ecd6 60%,#eddcb6 100%);color:var(--brown)}
+.contact h2{color:var(--brown)}.contact .kicker{color:var(--goldtxt)}.contact .lead{color:#5e5240}
+.ccard{background:#fff;border-color:#dcc796;box-shadow:0 14px 30px -22px rgba(120,85,20,.5)}
+.ccard:hover{background:#fffaf0}
+.ccard svg{color:var(--goldtxt)}.ccard small{color:#7a6c55}.ccard b{color:var(--brown)}
+footer{background:#2a2116;color:#d9c9a6}
 </style>
 </head>
 <body>
@@ -301,15 +345,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <main id="top">
   <div class="hero" id="hero">
-    <div class="vid" aria-hidden="true">
-      <div class="stage">
-        <img src="media/hero.jpg" alt="" width="896" height="1600">
-        <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
-        <div class="bglow"></div>
-        <canvas id="sparks"></canvas>
-      </div>
-    </div>
     <div class="wrap">
+      <div class="vid" aria-hidden="true">
+        <div class="stage">
+          <img src="media/hero.jpg" alt="" width="896" height="1600">
+          <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+          <div class="bglow"></div>
+          <canvas id="sparks"></canvas>
+        </div>
+      </div>
       <div class="txt">
         <div class="ar hq">خَيْرُكُمْ مَنْ تَعَلَّمَ ٱلْقُرْآنَ وَعَلَّمَهُ</div>
         <h1>«Сендердің ең жақсыларың Құранды үйреніп, оны басқаларға үйреткендерің»</h1>
@@ -387,6 +431,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </div>
       <div class="plans">
         <div class="plan reveal">
+          <div class="ar pt">تَجْوِيد</div>
           <span class="type">Топтық сабақ</span>
           <h3>Тәжуид</h3>
           <div class="price">20 000 ₸<small>/ ай</small></div>
@@ -395,13 +440,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </div>
         <div class="plan main reveal">
           <span class="badge">Жеке назар</span>
+          <div class="ar pt">تَجْوِيد</div>
           <span class="type">Жеке сабақ</span>
           <h3>Тәжуид</h3>
           <div class="price">30 000 ₸<small>/ ай</small></div>
           <ul><li>Ұстазбен бірге-бір</li><li>Өз қарқыныңызбен</li><li>Ыңғайлы уақыт</li></ul>
-          <a class="btn light wa" data-msg="Тәжуид (жеке)" href="#">Жазылу</a>
+          <a class="btn dark2 wa" data-msg="Тәжуид (жеке)" href="#">Жазылу</a>
         </div>
         <div class="plan reveal">
+          <div class="ar pt">حِفْظ</div>
           <span class="type">Топтық сабақ</span>
           <h3>Құран жаттау</h3>
           <div class="price">40 000 ₸<small>/ ай</small></div>

@@ -5,14 +5,15 @@ import {
 } from "remotion";
 import "./theme";
 
-export const C = {
-  wine: "#6E1E2A",
-  wineSoft: "#8E3B47",
-  rose: "#C98C93",
-  blush: "#F3E1DF",
-  ivory: "#FBF7F3",
-  dim: "rgba(110,30,42,0.28)",
+export type Pal = { wine: string; wineSoft: string; rose: string; blush: string; ivory: string; dim: string; track: string; cardBg: string; cardBorder: string; shadow: string; halo: string; accentFont?: string; accentItalic?: boolean; accentWeight?: number; accentSize?: number; accentCaps?: boolean; labelFont?: string; numFont?: string };
+export const WINE: Pal = {
+  wine: "#6E1E2A", wineSoft: "#8E3B47", rose: "#C98C93", blush: "#F3E1DF", ivory: "#FBF7F3",
+  dim: "rgba(110,30,42,0.28)", track: "rgba(110,30,42,0.16)", cardBg: "rgba(251,247,243,0.74)",
+  cardBorder: "rgba(110,30,42,0.14)", shadow: "rgba(110,30,42,0.14)", halo: "rgba(110,30,42,0.12)",
 };
+export const PalCtx = React.createContext<Pal>(WINE);
+export const usePal = () => React.useContext(PalCtx);
+export const C = WINE;
 export const F = { serif: "Lora", sans: "Montserrat", ui: "Onest" };
 export const ease = Easing.bezier(0.16, 1, 0.3, 1);
 export const easeIn = Easing.bezier(0.7, 0, 0.84, 0);
@@ -63,7 +64,9 @@ export const Sfx: React.FC<{ at: number; src: "pop" | "ding" | "whoosh"; v?: num
 export type W = { text: string; start: number; end: number };
 export type Cap = { words: W[]; start: number; end: number; style?: "sans" | "serif" | "shake"; y?: number; size?: number };
 
-export const Captions: React.FC<{ caps: Cap[]; y?: number; color?: string; hide?: [number, number][] }> = ({ caps, y = 1400, color = C.wine, hide = [] }) => {
+export const Captions: React.FC<{ caps: Cap[]; y?: number; color?: string; hide?: [number, number][] }> = ({ caps, y = 1400, color: colorP, hide = [] }) => {
+  const C = usePal();
+  const color = colorP ?? C.wine;
   const { t } = useT();
   if (hide.some(([a, b]) => t >= a && t < b)) return null;
   return (
@@ -80,10 +83,11 @@ export const Captions: React.FC<{ caps: Cap[]; y?: number; color?: string; hide?
               const sx = k * 5 * Math.sin(t * 70), sr = k * 1.6 * Math.sin(t * 53);
               return (
                 <span key={j} style={{
-                  fontFamily: serif ? F.serif : F.sans,
-                  fontStyle: serif ? "italic" : "normal",
-                  fontWeight: serif ? 600 : 800,
-                  fontSize: c.size ?? (serif ? 84 : 62),
+                  fontFamily: serif ? (C.accentFont ?? F.serif) : F.sans,
+                  fontStyle: serif && (C.accentItalic ?? true) ? "italic" : "normal",
+                  fontWeight: serif ? (C.accentWeight ?? 600) : 800,
+                  fontSize: c.size ?? (serif ? (C.accentSize ?? 84) : 62),
+                  textTransform: serif && C.accentCaps ? "uppercase" : "none",
                   letterSpacing: serif ? -1 : -0.5,
                   color: out > 0 ? C.dim : color,
                   opacity: t < w.start ? 0 : p * (1 - out),
@@ -111,7 +115,9 @@ export const mkCaps = (words: W[], groups: (number[] | { i: number[]; style?: Ca
   });
 
 // ───────── line icons (drawn with a stroke) ─────────
-export const Icon: React.FC<{ kind: "chair" | "chat" | "tube" | "bed" | "heart"; at: number; size?: number; color?: string }> = ({ kind, at, size = 96, color = C.wine }) => {
+export const Icon: React.FC<{ kind: "chair" | "chat" | "tube" | "bed" | "heart"; at: number; size?: number; color?: string }> = ({ kind, at, size = 96, color: colorP }) => {
+  const C = usePal();
+  const color = colorP ?? C.wine;
   const { t } = useT();
   const d = interpolate(t, [at, at + 0.7], [1, 0], { ...cl, easing: Easing.bezier(0.45, 0, 0.2, 1) });
   const paths: Record<string, string[]> = {
@@ -133,6 +139,7 @@ export const Icon: React.FC<{ kind: "chair" | "chat" | "tube" | "bed" | "heart";
 
 /** route of the visit: a thin line that fills like a progress bar, then shows 3 stops */
 export const Route: React.FC<{ start: number; fillFrom: number; fillTo: number; stopsAt: number; active: { at: number; step: number }[]; end: number; labels: string[]; y?: number; tone?: "wine" | "glass" }> = ({ start, fillFrom, fillTo, stopsAt, active, end, labels, y = 300, tone = "wine" }) => {
+  const C = usePal();
   const { t, f, fps } = useT();
   if (t < start || t > end) return null;
   const a = appear(t, start, end, 0.3, 0.2);
@@ -142,7 +149,7 @@ export const Route: React.FC<{ start: number; fillFrom: number; fillTo: number; 
   const xs = [0, 0.5, 1].map((k) => x0 + k * W);
   return (
     <div style={{ position: "absolute", inset: 0, opacity: a.o, filter: `blur(${a.blur * 0.5}px)` }}>
-      <div style={{ position: "absolute", left: x0, top: y - 2, width: W, height: 4, borderRadius: 2, background: "rgba(110,30,42,0.16)" }} />
+      <div style={{ position: "absolute", left: x0, top: y - 2, width: W, height: 4, borderRadius: 2, background: C.track }} />
       <div style={{ position: "absolute", left: x0, top: y - 2, width: W * fill, height: 4, borderRadius: 2, background: C.wine }} />
       {xs.map((x, i) => {
         const p = pop(fps, f, stopsAt + i * 0.08, 12);
@@ -156,8 +163,8 @@ export const Route: React.FC<{ start: number; fillFrom: number; fillTo: number; 
               position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: "50%",
               background: on || done ? C.wine : C.ivory, border: `3px solid ${C.wine}`, boxSizing: "border-box",
               display: "flex", alignItems: "center", justifyContent: "center",
-              color: on || done ? C.ivory : C.wine, fontFamily: F.serif, fontStyle: "italic", fontWeight: 600, fontSize: 30 * p,
-              boxShadow: on ? "0 0 0 10px rgba(110,30,42,0.12)" : "none",
+              color: on || done ? C.ivory : C.wine, fontFamily: C.numFont ?? F.serif, fontStyle: C.numFont ? "normal" : "italic", fontWeight: 600, fontSize: 30 * p,
+              boxShadow: on ? `0 0 0 10px ${C.halo}` : "none",
             }}>{i + 1}</div>
             <div style={{
               position: "absolute", left: x - 140, width: 280, top: y + 40, textAlign: "center",
@@ -173,6 +180,7 @@ export const Route: React.FC<{ start: number; fillFrom: number; fillTo: number; 
 
 /** frosted ivory card with a wine label on its top edge */
 export const Card: React.FC<{ start: number; end: number; label: string; top?: number; children: React.ReactNode; tone?: "ivory" | "wine" }> = ({ start, end, label, top = 420, children, tone = "ivory" }) => {
+  const C = usePal();
   const { t, f, fps } = useT();
   if (t < start || t > end) return null;
   const a = appear(t, start, end, 0.24, 0.14);
@@ -182,10 +190,10 @@ export const Card: React.FC<{ start: number; end: number; label: string; top?: n
     <div style={{ position: "absolute", left: 130, width: 820, top, opacity: a.o, filter: `blur(${a.blur}px)`, transform: `scale(${a.s})` }}>
       <div style={{
         borderRadius: 34, padding: "46px 44px 34px",
-        background: wine ? "rgba(110,30,42,0.82)" : "rgba(251,247,243,0.74)",
+        background: wine ? C.wine : C.cardBg,
         backdropFilter: "blur(22px)", WebkitBackdropFilter: "blur(22px)",
-        border: wine ? "1.5px solid rgba(255,255,255,0.25)" : "1.5px solid rgba(110,30,42,0.14)",
-        boxShadow: "0 24px 60px rgba(110,30,42,0.14)",
+        border: wine ? "1.5px solid rgba(255,255,255,0.25)" : `1.5px solid ${C.cardBorder}`,
+        boxShadow: `0 24px 60px ${C.shadow}`,
       }}>{children}</div>
       <div style={{
         position: "absolute", top: -24, left: "50%", transform: `translateX(-50%) scale(${lp})`,
@@ -197,7 +205,9 @@ export const Card: React.FC<{ start: number; end: number; label: string; top?: n
 };
 
 /** one row inside a card: icon draws, text blurs in */
-export const Row: React.FC<{ at: number; icon: React.ComponentProps<typeof Icon>["kind"]; text: string; sub?: string; color?: string }> = ({ at, icon, text, sub, color = C.wine }) => {
+export const Row: React.FC<{ at: number; icon: React.ComponentProps<typeof Icon>["kind"]; text: string; sub?: string; color?: string }> = ({ at, icon, text, sub, color: colorP }) => {
+  const C = usePal();
+  const color = colorP ?? C.wine;
   const { t } = useT();
   const p = interpolate(t, [at, at + 0.25], [0, 1], { ...cl, easing: ease });
   return (
@@ -205,7 +215,7 @@ export const Row: React.FC<{ at: number; icon: React.ComponentProps<typeof Icon>
       <Icon kind={icon} at={at} size={92} color={color} />
       <div>
         <div style={{ fontFamily: F.sans, fontWeight: 800, fontSize: 44, color, letterSpacing: -0.5, whiteSpace: "nowrap" }}>{text}</div>
-        {sub ? <div style={{ fontFamily: F.serif, fontStyle: "italic", fontSize: 34, color, opacity: 0.75 }}>{sub}</div> : null}
+        {sub ? <div style={{ fontFamily: C.accentFont ?? F.serif, fontStyle: (C.accentItalic ?? true) ? "italic" : "normal", fontSize: 34, color, opacity: 0.75 }}>{sub}</div> : null}
       </div>
     </div>
   );

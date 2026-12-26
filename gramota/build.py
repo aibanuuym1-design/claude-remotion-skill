@@ -1,6 +1,7 @@
-import math,base64,pathlib,numpy as np
+import sys,math,base64,pathlib,numpy as np
 from contourpy import contour_generator
 H=pathlib.Path(__file__).parent; b64=lambda p:base64.b64encode((H/p).read_bytes()).decode()
+GROUP=sys.argv[1] if len(sys.argv)>1 else 'А'  # Cyrillic group letter
 DARK='#2a1540'; INK='#241a33'
 sc=lambda c,r,a:(c[0]+r*math.cos(a),c[1]+r*math.sin(a))
 P=lambda pts:'M'+' L'.join(f'{x:.1f} {y:.1f}' for x,y in pts)
@@ -89,7 +90,7 @@ html=f'''<!DOCTYPE html><html lang="kk"><meta charset="utf-8"><title>Мадақ�
 <use href="#sweep"/><use href="#sweep" transform="rotate(180 {W/2} {Hh/2})"/>
 <path d="{panel}" fill="#fff" stroke="#a87f2e" stroke-width="1.3"/><rect x="{cx}" y="{cy}" width="{W-2*cx}" height="{Hh-2*cy}" fill="none" stroke="#b08a35" stroke-width="3"/>{use}
 {shield}<g fill="{DARK}"><text x="420" y="331" text-anchor="middle" font-size="74" font-weight="700" textLength="510">МАДАҚТАМА</text></g>{div}
-<g fill="{INK}">{T(430,'Дәстүрлі садақ атудан Ұлытау облысы бойынша')}{T(465,'желтоқсан айының бір күндік лигасының')}{T(500,'қорытындысы бойынша')}{T(535,'“А” тобының ерлер арасында')}
+<g fill="{INK}">{T(430,'Дәстүрлі садақ атудан Ұлытау облысы бойынша')}{T(465,'желтоқсан айының бір күндік лигасының')}{T(500,'қорытындысы бойынша')}{T(535,'“'+GROUP+'” тобының ерлер арасында')}
 {T(578,'орын алған').replace('x="420"','x="448"')}<path d="M325 581H377M205 636H635" stroke="{INK}" stroke-width="1.2"/>{T(684,'марапатталады!')}
 <text x="165" y="782" font-size="23.5">Басшы</text><text x="675" y="782" text-anchor="end" font-size="23.5">Ғ.Қалманбай</text>{T(1088,'«____» желтоқсан 2026 жыл',21)}</g>
 <image href="data:image/png;base64,{b64('assets/uly_dala.png')}" x="148" y="868" width="144" height="144"/><circle cx="220" cy="940" r="72" fill="none" stroke="#1d4c9a" stroke-width="1.6"/>

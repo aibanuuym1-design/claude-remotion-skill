@@ -1,8 +1,9 @@
-"""Design 2 (target + arrow) with Kazakh ram-horn ornaments. Usage: design2.py <group letter> <output name>"""
+"""Design 2 (target + arrow) with Kazakh ram-horn ornaments. Usage: design2.py <group letter | women>"""
 import sys,math
 import samples as s
 R,K,h=s.R,s.K,s.horn
-s.L[3]=s.L[3].replace('В',sys.argv[1],1)
+if sys.argv[1]=='women': s.L[1:]=['желтоқсан айында өткен бір күндік лиганың','қорытындысы бойынша','әйелдер арасында']
+else: s.L[3]=s.L[3].replace('В',sys.argv[1],1)
 cx,cy=772,80
 ros=lambda k:''.join(f'<g transform="rotate({r}) translate(0 {-17*k}) scale({k})">{h}</g>' for r in(0,90,180,270))
 n=24; ring=''.join(f'<g transform="rotate({i*360/n}) translate(0 -174) scale(.92 {.92 if i%2 else -.92}) translate(0 1)">{h}</g>' for i in range(n))

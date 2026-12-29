@@ -32,7 +32,7 @@ const RAW: Seg[] = [
   { id: "3b", src: "v3", a: 8.25, b: 19.95 },
   { id: "4a", src: "v4", a: 0, b: 3.85 },
   { id: "p3", a: 0, b: PANEL / FPS, win: 2 },
-  { id: "4b", src: "v4", a: 4.05, b: 22.9 },
+  { id: "4b", src: "v4", a: 3.87, b: 22.9 },
 ];
 let acc = 0;
 const SEG = RAW.map((s) => {
@@ -87,7 +87,7 @@ const PH: Ph[] = [
   C("v2", "wall", 40.8, [["ұтып", 38.0], ["алған", 38.3], ["жеңімпазымыз", 39.45]], "жеңімпазымыз"),
   C("v3", "pill", 2.0, [["Қыздар,", 0.05], ["қазір", 0.3], ["екінші", 1.64]], "екінші"),
   C("v3", "pill", 4.45, [["ұтысқа", 2.05], ["ие болған", 3.1], ["қызды", 3.8]]),
-  C("v3", "wall", 10.6, [["Подолог", 8.45], ["Nails", 9.2], ["Satpaev", 9.68]], "Подолог"),
+  C("v3", "pill", 10.35, [["Подолог", 8.85], ["Nails", 9.2], ["Satpaev", 9.68]], "Подолог"),
   C("v3", "wall", 12.6, [["Мен", 10.64], ["шын", 11.4], ["жүрегіммен", 11.8]]),
   C("v3", "wall", 14.76, [["шын", 12.7], ["жүректен", 13.3]]),
   C("v3", "wall", 16.95, [["румяна", 14.8], ["ұтып алды", 16.44]], "румяна"),
@@ -95,9 +95,9 @@ const PH: Ph[] = [
   C("v3", "wall", 19.95, [["Шын", 17.92], ["жүректен", 18.4], ["құттықтаймын", 18.88]], "құттықтаймын"),
   C("v4", "pill", 1.72, [["Қыздар,", 0.3], ["енді", 0.74], ["үшінші", 1.18]], "үшінші"),
   C("v4", "pill", 3.6, [["қызды", 1.74], ["анықтайық", 2.0]]),
-  C("v4", "pill", 6.15, [["Sen Sulu-дан", 4.27], ["карандаш", 5.2]], "карандаш"),
+  C("v4", "pill", 6.15, [["Sen Sulu-дан", 4.5], ["карандаш", 5.2]], "карандаш"),
   C("v4", "pill", 8.0, [["хочу подарить", 6.2], ["для губ", 7.38]]),
-  C("v4", "wall", 11.05, [["Аккаунт,", 8.86], ["как видите,", 9.38], ["закрытый", 10.4]]),
+  C("v4", "wall", 11.05, [["Аккаунт,", 9.3], ["как видите,", 9.42], ["закрытый", 10.4]]),
   C("v4", "wall", 12.45, [["Но всё равно", 11.12], ["хочу", 12.2]]),
   C("v4", "wall", 14.5, [["на Новый год", 12.48], ["сделать", 13.24], ["приятно", 13.42]], "на Новый год"),
   C("v4", "wall", 16.58, [["Сол үшін", 14.8], ["келіп", 15.26], ["алып кетсеңіз", 15.66], ["болады", 16.3]]),
@@ -138,7 +138,7 @@ const CARD = { x: 180, y: 430, w: 720, h: 1050, r: 36 };
 const S0 = CARD.w / 882;
 const HALF = CARD.h / S0 / 2;
 const KF: [number, number, number, number][] = [ // source second, cx, cy, zoom
-  [0, 441, 975, 1], [4.3, 441, 975, 1], [5.2, 555, 890, 1.34], [7.2, 555, 890, 1.34], [8.1, 441, 930, 1.24], [15.3, 441, 930, 1.24],
+  [0, 441, 975, 1], [4.3, 441, 975, 1], [5.2, 441, 990, 1.08], [7.2, 441, 990, 1.08], [8.1, 441, 930, 1.24], [15.3, 441, 930, 1.24],
   [16.3, 441, 1060, 1.24], [21.6, 441, 1060, 1.3], [22.7, 441, 1055, 1], [25.3, 441, 1055, 1], [30.6, 441, 1055, 1], [33, 441, 1050, 1.06], [36, 441, 1050, 1.06],
 ];
 const cam = (t: number) => {
@@ -166,10 +166,10 @@ const ScreenClip: React.FC<{ s: (typeof SEG)[number] }> = ({ s }) => {
 };
 
 const TITLES: { a: number; b: number; l: string[] | "count" }[] = [
-  { a: 2, b: T("v1", 9.12), l: ["Конкурс", "қорытындысы"] },
+  { a: 2, b: T("v1", 8.65), l: ["Конкурс", "қорытындысы"] },
   { a: T("v1", 9.2), b: T("v1", 16.2), l: "count" },
-  { a: T("v1", 16.3), b: T("v1", 22.4), l: ["Жеңімпаздар", "таңдалуда"] },
-  { a: T("v1", 22.5), b: V2 - 20, l: ["Үш", "жеңімпаз"] },
+  { a: T("v1", 16.65), b: T("v1", 22.4), l: ["Жеңімпаздар", "таңдалуда"] },
+  { a: T("v1", 23.0), b: V2 - 20, l: ["Үш", "жеңімпаз"] },
 ];
 const Titles: React.FC = () => {
   const f = useCurrentFrame();
@@ -224,7 +224,7 @@ const FullClip: React.FC<{ s: (typeof SEG)[number]; pre: number; post: number }>
     z = mix(1, 1.62, k); rot = -7 * k; ox = 690; oy = 640; dy = 150 * k;
     if (t > 28.5) { ox = 430; oy = 800; z = 1 + 0.03 * at(t, 29, 12, Easing.linear); }
   }
-  if (s.id === "4b") dy = 200 * at(t, 8.75, 1.1, INOUT); // free wall space for the captions
+  if (s.id === "4b") dy = 200 * at(t, 8.4, 0.95, INOUT); // free wall space for the captions
   const v = (extra: React.CSSProperties, muted: boolean) => (
     <OffthreadVideo src={staticFile(`media/${s.src}.mp4`)} startFrom={Math.max(0, Math.round(s.a * FPS) - pre)} muted={muted}
       volume={muted ? 0 : (q) => vol(s.d)(q - pre)} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, ...extra }} />
@@ -264,14 +264,14 @@ const WinnerPanel: React.FC<{ i: number }> = ({ i }) => {
   );
   return (
     <AbsoluteFill style={{ background: BG, alignItems: "center" }}>
-      <div style={{ position: "absolute", top: 250, right: 60 - f * 0.9, fontFamily: "RA", fontWeight: 900, fontSize: 1150, lineHeight: 1, color: "transparent", WebkitTextStroke: "3px rgba(176,138,87,0.38)", fontFeatureSettings: '"lnum"' }}>{i + 1}</div>
-      <div style={{ position: "absolute", top: 520, left: 540 - 250, width: 500, height: 500 }}>
+      <div style={{ position: "absolute", top: 330, right: 60 - f * 0.9, fontFamily: "RA", fontWeight: 900, fontSize: 1150, lineHeight: 1, color: "transparent", WebkitTextStroke: "3px rgba(176,138,87,0.7)", fontFeatureSettings: '"lnum"' }}>{i + 1}</div>
+      <div style={{ position: "absolute", top: 610, left: 540 - 250, width: 500, height: 500 }}>
         <svg width={500} height={500} style={{ position: "absolute", transform: `rotate(${-90 + f * 0.8}deg)` }}>
           <circle cx={250} cy={250} r={R} fill="none" stroke={GOLD} strokeWidth={5} strokeLinecap="round" strokeDasharray={2 * Math.PI * R} strokeDashoffset={2 * Math.PI * R * (1 - ring * 0.88)} />
         </svg>
         <Img src={staticFile(w.img)} style={{ position: "absolute", left: 50, top: 50, width: 400, height: 400, borderRadius: "50%", opacity: pop, transform: `scale(${mix(0.8, 1, pop)})` }} />
       </div>
-      <div style={{ position: "absolute", top: 1075, width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <div style={{ position: "absolute", top: 1165, width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
         {line(10, { fontWeight: 900, fontSize: 92, letterSpacing: -2.5, color: WINE, lineHeight: 1.1 }, `${w.o} жеңімпаз`)}
         {line(15, { fontWeight: 700, fontSize: 50, color: DARK, lineHeight: 1.2 }, `@${w.n}`)}
       </div>
@@ -353,8 +353,8 @@ const Dust: React.FC<{ from: number }> = ({ from }) => {
       {new Array(46).fill(0).map((_, i) => {
         const r = (k: string) => random(`${k}${i}`);
         const y = ((r("y") * 1500 + f * (1.6 + r("v") * 2.2)) % 1500) - 20;
-        const d = 4 + r("d") * 8;
-        return <div key={i} style={{ position: "absolute", left: r("x") * 1080 + Math.sin(f / 26 + i) * 16, top: y, width: d, height: d, borderRadius: "50%", background: "#C9A063", opacity: (0.25 + r("o") * 0.5) * (1 - Math.max(0, y) / 1500) }} />;
+        const d = 6 + r("d") * 10;
+        return <div key={i} style={{ position: "absolute", left: r("x") * 1080 + Math.sin(f / 26 + i) * 16, top: y, width: d, height: d, borderRadius: "50%", background: "#C08F45", opacity: (0.5 + r("o") * 0.45) * (1 - Math.max(0, y) / 1500) }} />;
       })}
     </AbsoluteFill>
   );
@@ -380,7 +380,7 @@ export const Reel: React.FC = () => {
       })}
       <Dust from={T("v4", 20.4)} />
       <PrizeCard i={0} from={T("v2", 29.3)} prize={T("v2", 36.4)} to={seg("3a").from - 10} />
-      <PrizeCard i={1} from={T("v3", 9.7)} prize={T("v3", 14.8)} to={seg("4a").from - 10} />
+      <PrizeCard i={1} from={T("v3", 10.4)} prize={T("v3", 14.8)} to={seg("4a").from - 10} />
       <PrizeCard i={2} from={T("v4", 9.0)} prize={T("v4", 9.6)} to={T("v4", 16.4)} />
       <Recap from={T("v4", 16.9)} />
       <FlyingList />

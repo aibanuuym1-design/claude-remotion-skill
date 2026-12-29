@@ -4,6 +4,8 @@ import { loadFont } from "@remotion/fonts";
 
 loadFont({ family: "RA", url: staticFile("fonts/RA.ttf"), weight: "100 900" });
 
+import LIGHTS from "./tree.json";
+
 const FPS = 30;
 const OUT = Easing.bezier(0.16, 1, 0.3, 1);
 const INOUT = Easing.bezier(0.65, 0, 0.35, 1);
@@ -55,6 +57,26 @@ const WIN = [
   { n: "podolog.nails_satpaev", o: "Екінші", img: "img/w2.png", prize: "Sen Sulu румяна", ly: 1050 },
   { n: "aiman.jk", o: "Үшінші", img: "img/w3.png", prize: "Sen Sulu ерін қарындашы", ly: 1217 },
 ];
+
+// ---------- New Year tree: grows from its base, warm lights breathe ----------
+const Tree: React.FC<{ cx: number; base: number; h: number; from: number; to?: number; seed?: number; blur?: number }> = ({ cx, base, h, from, to, seed = 0, blur = 0 }) => {
+  const f = useCurrentFrame();
+  if (f < from) return null;
+  const k = at(f, from, 40) * (to === undefined ? 1 : 1 - at(f, to, 16, INOUT));
+  const w = (h * 900) / 1300;
+  const sway = Math.sin(f / 38 + seed) * 0.5;
+  return (
+    <div style={{ position: "absolute", left: cx - w / 2, top: base - h, width: w, height: h, transformOrigin: "50% 100%", transform: `translateY(${(1 - k) * h * 0.25}px) scale(${mix(0.72, 1, k)}) rotate(${sway}deg)`, opacity: Math.min(1, k * 1.5), filter: blur ? `blur(${blur}px)` : undefined }}>
+      <Img src={staticFile("tree/fir.png")} style={{ width: w, height: h }} />
+      {[[0.5, 0.058] as number[], ...LIGHTS].map(([x, y], i) => {
+        const on = at(f, from + 16 + (1 - y) * 26, 16);
+        const tw = i === 0 ? 0.55 : 0.5 + 0.5 * Math.sin(f / (13 + random(`p${i}`) * 12) + random(`q${i + seed}`) * 6.28);
+        const d = w * (i === 0 ? 0.42 : 0.075);
+        return <div key={i} style={{ position: "absolute", left: x * w - d / 2, top: y * h - d / 2, width: d, height: d, borderRadius: "50%", opacity: on * (0.3 + 0.7 * tw), background: i === 0 ? "radial-gradient(circle, rgba(255,226,160,0.65) 0%, rgba(255,210,130,0) 68%)" : "radial-gradient(circle, #FFF6DC 0%, #FFE2A0 16%, rgba(255,205,120,0.45) 34%, rgba(255,195,105,0) 70%)" }} />;
+      })}
+    </div>
+  );
+};
 
 // ---------- captions ----------
 type Pos = "card" | "wall" | "pill";
@@ -191,7 +213,7 @@ const Titles: React.FC = () => {
           </div>
         );
       })}
-      <div style={{ position: "absolute", top: 408, left: CARD.x, width: CARD.w * at(f, 8, 30), height: 2, background: GOLD }} />
+      <div style={{ position: "absolute", top: 408, left: CARD.x, width: (CARD.w + 130) * at(f, 8, 30), height: 2, background: GOLD }} />
     </>
   );
 };
@@ -203,6 +225,7 @@ const Part1: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: BG }}>
       <Titles />
+      <Tree cx={974} base={411} h={246} from={10} />
       <div style={{ position: "absolute", left: CARD.x, top: CARD.y, width: CARD.w, height: CARD.h, borderRadius: CARD.r, overflow: "hidden", opacity: k, transform: `translateY(${(1 - k) * 90}px)`, background: "#DCE8F3" }}>
         {segs.map((s) => (
           <Sequence key={s.id} from={s.from} durationInFrames={s.d + (s.id === "1e" ? 20 : XF)}><ScreenClip s={s} /></Sequence>
@@ -264,6 +287,9 @@ const WinnerPanel: React.FC<{ i: number }> = ({ i }) => {
   );
   return (
     <AbsoluteFill style={{ background: BG, alignItems: "center" }}>
+      <Tree cx={150} base={1935} h={560} from={2} seed={1} />
+      <Tree cx={935} base={1945} h={640} from={5} seed={2} />
+      <Tree cx={545} base={1950} h={430} from={8} seed={3} />
       <div style={{ position: "absolute", top: 330, right: 60 - f * 0.9, fontFamily: "RA", fontWeight: 900, fontSize: 1150, lineHeight: 1, color: "transparent", WebkitTextStroke: "3px rgba(176,138,87,0.7)", fontFeatureSettings: '"lnum"' }}>{i + 1}</div>
       <div style={{ position: "absolute", top: 610, left: 540 - 250, width: 500, height: 500 }}>
         <svg width={500} height={500} style={{ position: "absolute", transform: `rotate(${-90 + f * 0.8}deg)` }}>
@@ -378,6 +404,7 @@ export const Reel: React.FC = () => {
           </Sequence>
         );
       })}
+      <Tree cx={905} base={1950} h={900} from={T("v4", 17.0)} seed={4} />
       <Dust from={T("v4", 20.4)} />
       <PrizeCard i={0} from={T("v2", 29.3)} prize={T("v2", 36.4)} to={seg("3a").from - 10} />
       <PrizeCard i={1} from={T("v3", 10.4)} prize={T("v3", 14.8)} to={seg("4a").from - 10} />
